@@ -16,6 +16,12 @@ export function limpiar(contenedor){
 export function pintarListaPlaylists(contenedor, playlists, generos, playlistPulsada) {
     limpiar(contenedor);
 
+    if(playlists.length === 0){
+        const mensajeInfo = document.createElement(`strong`);
+        mensajeInfo.textContent = "No hay ninguna playlist que cumpla los requisitos de tu filtrado"
+        contenedor.appendChild(mensajeInfo);
+    }
+
     for (const playlist of playlists) {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'tarjeta-playlist';
@@ -52,6 +58,8 @@ export function pintarListaPlaylists(contenedor, playlists, generos, playlistPul
 
         contenedor.appendChild(tarjeta);
     }
+
+    
 }
 
 export function crearDetallesPlaylist(modal, playlist, generos){

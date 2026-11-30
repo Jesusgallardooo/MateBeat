@@ -12,12 +12,42 @@ import { validarCampoRegistro, validarCampoContacto } from "./validacion.js";
 
 
 // Hito 1
+
 const contenedor = document.querySelector("#listado-musica");
 const popUpDetalle = document.querySelector("#modal-detalle");
 const contenidoDetalle = document.querySelector("#contenido-detalle");
 
+//const playlistsId5 = playlists.filter(playlist => playlist.generoId === 5);
+
+//const generoConcretoId = 1
+//const playlistGeneroConcreto = playlists.filter(playlist => playlist.generoId === generoConcretoId)
+
+function buscarPlaylistsPorGenero(generoConcretoId){
+    const playlistsGeneroConcreto = playlists.filter(playlist=>playlist.generoId === generoConcretoId)
+
+    if (!playlistsGeneroConcreto){
+            console.warn("No existe ninguna playlist de ese género musical");
+            return;
+        }
+
+    return playlistsGeneroConcreto
+}
+
+/*
+function buscarPlaylistPorId(playlistID){
+    const playlistConcreta = playlists.find(playlist=>playlist.id === playlistID)
+
+    if (!playlistConcreta){
+            console.warn("No existe ninguna playlist con ese id");
+            return;
+        }
+
+    mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistConcreta, generosMusicales)
+}
+*/
+
 if (contenedor) {
-    pintarListaPlaylists(contenedor, playlists, generosMusicales, (playlistPulsada) => {
+    pintarListaPlaylists(contenedor, buscarPlaylistsPorGenero(20), generosMusicales, (playlistPulsada) => {
         mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosMusicales);
     });
 }
