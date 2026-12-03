@@ -1,54 +1,78 @@
-export function obtenerGenero(generos, generoId){
-    for (const genero of generos){
-        if (genero.id === generoId){
+function limpiar(contenedor) {
+    while (contenedor.firstChild) {
+        contenedor.removeChild(contenedor.firstChild);
+    }
+}
+
+function obtenerGenero(generos, generoId) {
+    for (const genero of generos) {
+        if (genero.id === generoId) {
             return genero.nombre;
         }
     }
     return 'Género desconocido';
 }
 
-export function limpiar(contenedor){
-    while(contenedor.firstChild){
-        contenedor.removeChild(contenedor.firstChild);
+
+// Playlists y detalle
+
+export function pintarSelectGeneros(contenedor, generos) {
+    limpiar(contenedor);
+
+    const select = document.createElement('select');
+    select.className = "select-genero"
+
+    const opcionTodos = document.createElement('option');
+    opcionTodos.value = '';
+    opcionTodos.textContent = 'Todos los géneros';
+    select.appendChild(opcionTodos);
+
+    for (const genero of generos) {
+        const opcion = document.createElement('option');
+        opcion.value = genero.id;
+        opcion.textContent = genero.nombre;
+        select.appendChild(opcion);
     }
+
+    contenedor.appendChild(select);
+}
+
+function crearTarjetaPlaylist(playlist, generos) {
+    const tarjeta = document.createElement('article');
+    tarjeta.className = 'tarjeta-playlist';
+
+    const info = document.createElement('div');
+
+    const titulo = document.createElement('h3');
+    titulo.textContent = playlist.titulo;
+
+    const detalle = document.createElement('p');
+    const autor = document.createElement('strong');
+    autor.textContent = playlist.creador;
+    detalle.append('Por ', autor, ` - ${playlist.numCanciones} canciones (${playlist.duracion})`);
+
+    info.append(titulo, detalle);
+
+    const genero = document.createElement('span');
+    genero.className = 'badge-genero';
+    genero.textContent = obtenerGenero(generos, playlist.generoId);
+
+    tarjeta.append(info, genero);
+    return tarjeta;
 }
 
 export function pintarListaPlaylists(contenedor, playlists, generos, playlistPulsada) {
     limpiar(contenedor);
 
-    if(playlists.length === 0){
-        const mensajeInfo = document.createElement(`strong`);
-        mensajeInfo.textContent = "No hay ninguna playlist que cumpla los requisitos de tu filtrado"
+    if (playlists.length === 0) {
+        const mensajeInfo = document.createElement('strong');
+        mensajeInfo.textContent = "No hay ninguna playlist que cumpla los requisitos de tu filtrado";
         contenedor.appendChild(mensajeInfo);
+        return;
     }
 
     for (const playlist of playlists) {
-        const tarjeta = document.createElement('article');
-        tarjeta.className = 'tarjeta-playlist';
-
-        const info = document.createElement('div');
-
-        const titulo = document.createElement('h3');
-        titulo.textContent = playlist.titulo;
-
-        const detalle = document.createElement('p');
-
-        const autor = document.createElement('strong');
-        autor.textContent = playlist.creador;
-
-        detalle.append(
-                'Por ', autor,` - ${playlist.numCanciones} canciones (${playlist.duracion})`
-            );
-
-        info.appendChild(titulo);
-        info.appendChild(detalle);
-
-        const genero = document.createElement('span');
-        genero.className = 'badge-genero';
-        genero.textContent = obtenerGenero(generos, playlist.generoId);
-
-        tarjeta.appendChild(info);
-        tarjeta.appendChild(genero);
+        const tarjeta = crearTarjetaPlaylist(playlist, generos);
 
         tarjeta.addEventListener('click', () => {
             if (playlistPulsada) {
@@ -58,17 +82,17 @@ export function pintarListaPlaylists(contenedor, playlists, generos, playlistPul
 
         contenedor.appendChild(tarjeta);
     }
-
-    
 }
 
-export function crearDetallesPlaylist(modal, playlist, generos){
-
-    const contenedorDetalles = document.createElement(`div`)
+function crearDetallesPlaylist(modal, playlist, generos) {
+    const contenedorDetalles = document.createElement('div');
     const genero = obtenerGenero(generos, playlist.generoId);
 
-    const cabecera = document.createElement(`div`);
-    cabecera.className = `detalle-cabecera`;
+    const cabecera = document.createElement('div');
+    cabecera.className = 'detalle-cabecera';
+
+    const titulo = document.createElement('h2');
+    titulo.textContent = playlist.titulo;
 
     const btnCerrar = document.createElement('button');
     btnCerrar.type = 'button';
@@ -76,53 +100,42 @@ export function crearDetallesPlaylist(modal, playlist, generos){
     btnCerrar.textContent = '✕';
     btnCerrar.addEventListener('click', () => modal.close());
 
-    const titulo = document.createElement(`h2`);
-    titulo.textContent = playlist.titulo;
-
     cabecera.append(titulo, btnCerrar);
+
+    const etiquetaGenero = document.createElement('span');
+    etiquetaGenero.className = 'badge-genero';
+    etiquetaGenero.textContent = genero;
 
     const infoPlaylist = document.createElement('div');
     infoPlaylist.className = 'detalle-meta';
 
-    const etiquetaGenero = document.createElement(`span`);
-    etiquetaGenero.className = `badge-genero`;
-    etiquetaGenero.textContent = genero;
-
-    const autor = document.createElement(`strong`);
+    const autor = document.createElement('strong');
     autor.textContent = playlist.creador;
 
-    const duracion = document.createElement(`span`);
-    duracion.textContent = playlist.duracion
+    const duracion = document.createElement('span');
+    duracion.textContent = playlist.duracion;
 
-    const likes = document.createElement(`p`);
+    const likes = document.createElement('p');
     likes.textContent = `${playlist.likes} me gusta <3`;
 
-    infoPlaylist.appendChild(autor);
-    infoPlaylist.appendChild(duracion);
-    infoPlaylist.appendChild(likes);
+    infoPlaylist.append(autor, duracion, likes);
 
-    const detalles = document.createElement(`div`);
-    detalles.className = `detalle-resena`;
+    const detalles = document.createElement('div');
+    detalles.className = 'detalle-resena';
 
-    const descripcion = document.createElement(`strong`);
-    descripcion.textContent = playlist.descripcion
+    const descripcion = document.createElement('strong');
+    descripcion.textContent = playlist.descripcion;
 
-    const listaCancionesIniciales = document.createElement(`ul`);
-
-    for (const cancion of playlist.cancionesIniciales){
-        const elemento = document.createElement(`li`);
-        elemento.textContent = cancion
-        listaCancionesIniciales.appendChild(elemento)
+    const listaCancionesIniciales = document.createElement('ul');
+    for (const cancion of playlist.cancionesIniciales) {
+        const elemento = document.createElement('li');
+        elemento.textContent = cancion;
+        listaCancionesIniciales.appendChild(elemento);
     }
 
-    detalles.appendChild(descripcion);
-    detalles.appendChild(listaCancionesIniciales)
+    detalles.append(descripcion, listaCancionesIniciales);
 
-    contenedorDetalles.appendChild(cabecera);
-    contenedorDetalles.appendChild(etiquetaGenero);
-    contenedorDetalles.appendChild(infoPlaylist);
-    contenedorDetalles.appendChild(detalles);
-
+    contenedorDetalles.append(cabecera, etiquetaGenero, infoPlaylist, detalles);
     return contenedorDetalles;
 }
 
@@ -134,21 +147,21 @@ export function mostrarDetallesPlaylist(modal, contenedor, playlist, generos) {
 }
 
 
-// Formulario de registro 
+// Formulario de registro
 
 // Muestra cada error correspondiente
 export function mostrarError(input, mensaje) {
-        const idSpan = input.getAttribute("aria-describedby");
-        const spanError = document.getElementById(idSpan);
+    const idSpan = input.getAttribute("aria-describedby");
+    const spanError = document.getElementById(idSpan);
 
-        if (mensaje !== null) {
-            input.setAttribute("aria-invalid", "true");
-            spanError.textContent = mensaje;
-        } else {
-            input.removeAttribute("aria-invalid");
-            spanError.textContent = "";
-        }
+    if (mensaje !== null) {
+        input.setAttribute("aria-invalid", "true");
+        spanError.textContent = mensaje;
+    } else {
+        input.removeAttribute("aria-invalid");
+        spanError.textContent = "";
     }
+}
 
 // Rellena el formulario dentro de la edición de cada usuario
 export function rellenarFormularioEditar(usuario) {
@@ -161,14 +174,14 @@ export function rellenarFormularioEditar(usuario) {
     document.getElementById("registro-condiciones").checked = Boolean(usuario.condiciones);
 }
 
-// Pinta los usuarios 
+// Pinta los usuarios
 export function pintarUsuarios(listaUsuarios, usuarios) {
     if (!listaUsuarios) {
         return;
     }
 
     // Vaciamos la lista antes de volver a pintarla
-    listaUsuarios.textContent = "";
+    limpiar(listaUsuarios);
 
     if (usuarios.length === 0) {
         const liVacio = document.createElement("li");
@@ -177,8 +190,7 @@ export function pintarUsuarios(listaUsuarios, usuarios) {
         return;
     }
 
-    for (let i = 0; i < usuarios.length; i++) {
-        const usuario = usuarios[i];
+    for (const usuario of usuarios) {
         const li = document.createElement("li");
 
         const nombre = document.createElement("h3");
@@ -204,20 +216,16 @@ export function pintarUsuarios(listaUsuarios, usuarios) {
         btnBorrar.dataset.accion = "borrar";
         btnBorrar.dataset.id = usuario.id;
 
-        cajaBotones.appendChild(btnEditar);
-        cajaBotones.appendChild(btnBorrar);
-
-        li.appendChild(nombre);
-        li.appendChild(correo);
-        li.appendChild(fecha);
-        li.appendChild(cajaBotones);
+        cajaBotones.append(btnEditar, btnBorrar);
+        li.append(nombre, correo, fecha, cajaBotones);
         listaUsuarios.appendChild(li);
     }
 }
 
+
 // Contacto y mensajes
 
-// Actualiza el contador de caracteres " 0/300" 
+// Actualiza el contador de caracteres " 0/300"
 export function actualizarContadorCaracteres(textarea, elementoContador) {
     const actual = textarea.value.length;
     const maximo = textarea.maxLength;
@@ -239,8 +247,7 @@ export function pintarMensajes(listaMensajes, mensajes) {
         return;
     }
 
-    for (let i = 0; i < mensajes.length; i++) {
-        const msg = mensajes[i];
+    for (const msg of mensajes) {
         const li = document.createElement("li");
 
         const titulo = document.createElement("h3");

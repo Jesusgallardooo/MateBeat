@@ -1,5 +1,7 @@
 import { generosMusicales, playlists } from './datos.js';
-import { pintarListaPlaylists,
+import {
+    pintarListaPlaylists,
+    pintarSelectGeneros,
     mostrarDetallesPlaylist,
     mostrarError,
     rellenarFormularioEditar,
@@ -14,40 +16,16 @@ import { validarCampoRegistro, validarCampoContacto } from "./validacion.js";
 // Hito 1
 
 const contenedor = document.querySelector("#listado-musica");
+const contenedorFiltro = document.querySelector("#filtro-genero");
 const popUpDetalle = document.querySelector("#modal-detalle");
 const contenidoDetalle = document.querySelector("#contenido-detalle");
 
-//const playlistsId5 = playlists.filter(playlist => playlist.generoId === 5);
-
-//const generoConcretoId = 1
-//const playlistGeneroConcreto = playlists.filter(playlist => playlist.generoId === generoConcretoId)
-
-function buscarPlaylistsPorGenero(generoConcretoId){
-    const playlistsGeneroConcreto = playlists.filter(playlist=>playlist.generoId === generoConcretoId)
-
-    if (!playlistsGeneroConcreto){
-            console.warn("No existe ninguna playlist de ese género musical");
-            return;
-        }
-
-    return playlistsGeneroConcreto
+if (contenedorFiltro) {
+    pintarSelectGeneros(contenedorFiltro, generosMusicales);
 }
-
-/*
-function buscarPlaylistPorId(playlistID){
-    const playlistConcreta = playlists.find(playlist=>playlist.id === playlistID)
-
-    if (!playlistConcreta){
-            console.warn("No existe ninguna playlist con ese id");
-            return;
-        }
-
-    mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistConcreta, generosMusicales)
-}
-*/
 
 if (contenedor) {
-    pintarListaPlaylists(contenedor, buscarPlaylistsPorGenero(20), generosMusicales, (playlistPulsada) => {
+    pintarListaPlaylists(contenedor, playlists, generosMusicales, (playlistPulsada) => {
         mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosMusicales);
     });
 }
@@ -55,7 +33,7 @@ if (contenedor) {
 
 // Hito 2
 
-    // Formulario registro
+// Formulario registro
 const formularioRegistro = document.getElementById("form-registro");
 
 if (formularioRegistro) {
@@ -78,23 +56,22 @@ if (formularioRegistro) {
     // Campos que hemos cambiado / intentado cambiar
     const camposModificadosReg = {};
 
-    // Compruebo si la url tiene alguna id asignada, si sí editamos un usuario ya existente y si no lo creamso
+    // Compruebo si la url tiene alguna id asignada, si sí editamos un usuario ya existente y si no lo creamos
     const parametros = new URLSearchParams(window.location.search);
     const idEditar = parametros.get("id");
     const editando = idEditar !== null;
 
-    
     if (editando) {
         const usuario = obtenerPorId("usuarios", idEditar);
 
         if (usuario !== null) {
             rellenarFormularioEditar(usuario);
             inputPassword.required = false; // no vuelvo a pedir la contraseña para editar datos
-            inputRepetir.required = false;  
+            inputRepetir.required = false;
         }
     }
 
-    // valido cada campo al salir de dicho campo 
+    // valido cada campo al salir de dicho campo
     for (const campo of campos) {
         campo.addEventListener("blur", function () {
             camposModificadosReg[campo.id] = true;
@@ -152,8 +129,8 @@ if (formularioRegistro) {
     });
 }
 
-    //Vista Usuarios
 
+// Vista Usuarios
 const listaUsuarios = document.getElementById("lista-usuarios");
 
 if (listaUsuarios) {
@@ -183,11 +160,11 @@ if (listaUsuarios) {
     });
 }
 
-//  Formulario contacto
 
-const formularioContacto = document.getElementById(`form-contacto`);
+// Formulario contacto
+const formularioContacto = document.getElementById("form-contacto");
 
-if (formularioContacto){
+if (formularioContacto) {
     const inputNombre = document.getElementById("contacto-nombre");
     const inputEmail = document.getElementById("contacto-email");
     const inputTelefono = document.getElementById("contacto-telefono");
@@ -212,7 +189,7 @@ if (formularioContacto){
         actualizarContadorCaracteres(textareaMensaje, contadorMensaje);
     });
 
-    // Valida el contenido del telefono en funcion se maruqe el checkbox
+    // Valida el contenido del telefono en funcion se marque el checkbox
     llamarOno.addEventListener("change", function () {
         camposModificadosCont[inputTelefono.id] = true;
         const errorTel = validarCampoContacto(inputTelefono, llamarOno.checked);
@@ -273,7 +250,7 @@ if (formularioContacto){
 }
 
 
-// Vista de los mensajes enviados 
+// Vista de los mensajes enviados
 const listaMensajes = document.getElementById("lista-mensajes");
 
 if (listaMensajes) {

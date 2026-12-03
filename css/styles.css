@@ -1155,3 +1155,24 @@ body:has(> header) > main > section[aria-labelledby="titulo-mensajes"] > a:hover
     overflow-wrap: break-word;
     word-break: break-word;
 }
+
+.filtro-genero {
+    margin-bottom: 1rem;
+}
+
+.select-genero {
+    background-color: #2b193d;
+    color: #ffffff;
+    border: 1px solid #6b3fa0;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    outline: none;
+}
+
+.select-genero:hover,
+.select-genero:focus {
+    border-color: #a855f7;
+}
