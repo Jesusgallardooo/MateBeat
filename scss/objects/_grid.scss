@@ -1,0 +1,17 @@
+@use "../settings/breakpoints" as *;
+@use "../tools/mixins" as *;
+
+body:has(> header) > main > div {
+    display: grid;
+    gap: var(--space-6);
+}
+
+section[aria-labelledby="titulo-acceso-rapido"] > ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+
+    @include from($bp-md) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

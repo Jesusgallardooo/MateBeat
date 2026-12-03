@@ -1,0 +1,21 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+label:empty {
+    display: none;
+}
+
+button {
+    cursor: pointer;
+    background: none;
+    border: none;
+}

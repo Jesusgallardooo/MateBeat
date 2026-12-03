@@ -1,0 +1,52 @@
+@use "../tools/mixins" as *;
+
+.button,
+button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-align: center;
+  border: 1px solid var(--button-border, transparent);
+  background-color: var(--button-bg, var(--color-surface));
+  color: var(--button-color, var(--color-text));
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+
+  &:hover {
+    background-color: var(--button-bg-hover, var(--color-panel));
+    color: var(--button-color, var(--color-text));
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+// Los botones de envío del HTML no llevan clase: les damos el estilo principal.
+button[type="submit"] {
+    --button-bg: var(--color-primary);
+    --button-bg-hover: var(--color-primary-hover);
+}
+
+.button--primary {
+    --button-bg: var(--color-primary);
+    --button-bg-hover: var(--color-primary-hover);
+}
+
+.button--secondary {
+    --button-bg: transparent;
+    --button-border: var(--color-border);
+    --button-bg-hover: rgba(255, 255, 255, 0.06);
+}
+
+.button--full {
+    width: 100%;
+}

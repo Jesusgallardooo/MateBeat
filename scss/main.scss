@@ -1,0 +1,40 @@
+@use "sass:meta";
+
+// 1. Declaramos la jerarquía oficial de cascada (de menos a más específico)
+@layer settings, generic, elements, objects, components, utilities;
+
+// 2. Cargamos cada carpeta en su capa correspondiente
+@layer settings {
+    @include meta.load-css("settings/custom-properties");
+}
+
+@layer generic {
+    @include meta.load-css("generic/reset");
+}
+
+@layer elements {
+    @include meta.load-css("elements/page");
+    @include meta.load-css("elements/headings");
+    @include meta.load-css("elements/links");
+    @include meta.load-css("elements/forms");
+}
+
+@layer objects {
+    @include meta.load-css("objects/app-layout");
+    @include meta.load-css("objects/stack");
+    @include meta.load-css("objects/grid");
+}
+
+@layer components {
+    @include meta.load-css("components/badge");
+    @include meta.load-css("components/button");
+    @include meta.load-css("components/field");
+    @include meta.load-css("components/card");
+    @include meta.load-css("components/auth-card");
+    @include meta.load-css("components/sidebar");
+    @include meta.load-css("components/faq");
+}
+
+@layer utilities {
+    @include meta.load-css("utilities/visually-hidden");
+}
