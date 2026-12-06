@@ -16,11 +16,11 @@ function obtenerGenero(generos, generoId) {
 
 // Playlists y detalle
 
-export function pintarSelectGeneros(contenedor, generos) {
+export function pintarSelectGeneros(contenedor, generos, alCambiar) {
     limpiar(contenedor);
 
     const select = document.createElement('select');
-    select.className = "select-genero"
+    select.className = 'select-genero';
 
     const opcionTodos = document.createElement('option');
     opcionTodos.value = '';
@@ -33,6 +33,12 @@ export function pintarSelectGeneros(contenedor, generos) {
         opcion.textContent = genero.nombre;
         select.appendChild(opcion);
     }
+
+    select.addEventListener('change', () => {
+        if (alCambiar) {
+            alCambiar(select.value);
+        }
+    });
 
     contenedor.appendChild(select);
 }
@@ -290,4 +296,37 @@ export function pintarMensajes(listaMensajes, mensajes) {
         li.append(textoMensaje, fecha, btnBorrar);
         listaMensajes.appendChild(li);
     }
+}
+
+function crearFilaResumenGenero(genero, playlistsTotales, playlistEjemplo){
+    const fila = document.createElement(`li`);
+
+    if (playlistsTotales === 0) {
+        fila.textContent = `${genero.nombre}: Sin playlists todavía`;
+        return fila
+    }
+    
+    const contadorPlaylists = playlistsTotales;
+
+
+    if (playlistEjemplo) {
+        fila.textContent = `${genero.nombre}: ${contadorPlaylists} playlists (ej. "${playlistEjemplo.titulo}")`;
+    }else {
+        fila.textContent = `${genero.nombre}: ${contadorPlaylists} playlists`;
+    }
+
+    return fila;
+}
+
+export function pintarResumenGeneros(contenedor, generos, playlists){
+
+    limpiar(contenedor);
+
+    for (const genero of generos){
+        const playlistsTotales = playlists.filter(playlist => playlist.generoId == genero.id).length
+        const playlistEjemplo = playlists.find(playlist => playlist.generoId == genero.id)
+        const fila = crearFilaResumenGenero(genero, playlistsTotales, playlistEjemplo)
+        contenedor.appendChild(fila)
+    }
+
 }

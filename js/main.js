@@ -7,11 +7,13 @@ import {
     rellenarFormularioEditar,
     pintarUsuarios,
     pintarMensajes,
-    actualizarContadorCaracteres
+    actualizarContadorCaracteres,
+    pintarResumenGeneros
 } from './ui.js';
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from "./almacen.js";
 import { validarCampoRegistro, validarCampoContacto } from "./validacion.js";
 
+// Hito 1
 
 // Hito 1
 
@@ -19,17 +21,30 @@ const contenedor = document.querySelector("#listado-musica");
 const contenedorFiltro = document.querySelector("#filtro-genero");
 const popUpDetalle = document.querySelector("#modal-detalle");
 const contenidoDetalle = document.querySelector("#contenido-detalle");
+const contenedorResumenGeneros = document.querySelector("#resumen-generos")
 
-if (contenedorFiltro) {
-    pintarSelectGeneros(contenedorFiltro, generosMusicales);
+function abrirDetalle(playlistPulsada) {
+    mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosMusicales);
 }
 
 if (contenedor) {
-    pintarListaPlaylists(contenedor, playlists, generosMusicales, (playlistPulsada) => {
-        mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosMusicales);
-    });
-}
+    pintarListaPlaylists(contenedor, playlists, generosMusicales, abrirDetalle);
 
+    if (contenedorFiltro) {
+        pintarSelectGeneros(contenedorFiltro, generosMusicales, (generoSeleccionado) => {
+            const playlistsFiltradas = generoSeleccionado === ''
+                ? playlists
+                : playlists.filter(playlist => playlist.generoId === Number(generoSeleccionado));
+
+            pintarListaPlaylists(contenedor, playlistsFiltradas, generosMusicales, abrirDetalle);
+        });
+    }
+
+    if (contenedorResumenGeneros){
+        pintarResumenGeneros(contenedorResumenGeneros, generosMusicales, playlists);
+    }
+
+}
 
 // Hito 2
 
