@@ -18,6 +18,9 @@
             <p>Únete a MateBeat para compartir tu música</p>
 
             <form id="form-registro" action="usuarios.html" method="get" novalidate>
+
+                <p id="estado-servidor" role="status"></p>
+
                 <label for="registro-usuario">Nombre de usuario</label>
                 <input type="text" name="usuario" id="registro-usuario" placeholder="pacopepe" autocomplete="username" minlength="3" maxlength="20" required aria-describedby="error-usuario">
                 <span id="error-usuario"></span>

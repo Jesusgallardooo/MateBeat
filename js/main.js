@@ -1,4 +1,3 @@
-import { generosMusicales, playlists } from './datos.js';
 import {
     pintarListaPlaylists,
     pintarSelectGeneros,
@@ -8,56 +7,84 @@ import {
     pintarUsuarios,
     pintarMensajes,
     actualizarContadorCaracteres,
-    pintarResumenGeneros
+    pintarResumenGeneros,
+    mostrarEstadoCargando,
+    mostrarEstadoError
 } from './ui.js';
-import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from "./almacen.js";
-import { validarCampoRegistro, validarCampoContacto } from "./validacion.js";
+import {
+    obtenerTodos,
+    obtenerPorId,
+    crear,
+    actualizar,
+    borrar,
+    obtenerTexto
+} from './almacen.js';
+import { validarCampoRegistro, validarCampoContacto } from './validacion.js';
 
-// Hito 1
+// Vista Principal: playlists y géneros desde json-server
+const contenedor = document.querySelector('#listado-musica');
+const contenedorFiltro = document.querySelector('#filtro-genero');
+const popUpDetalle = document.querySelector('#modal-detalle');
+const contenidoDetalle = document.querySelector('#contenido-detalle');
+const contenedorResumenGeneros = document.querySelector('#resumen-generos');
 
-// Hito 1
-
-const contenedor = document.querySelector("#listado-musica");
-const contenedorFiltro = document.querySelector("#filtro-genero");
-const popUpDetalle = document.querySelector("#modal-detalle");
-const contenidoDetalle = document.querySelector("#contenido-detalle");
-const contenedorResumenGeneros = document.querySelector("#resumen-generos")
+let generosCargados = [];
 
 function abrirDetalle(playlistPulsada) {
-    mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosMusicales);
+    mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosCargados);
+}
+
+async function iniciarMenuPrincipal() {
+    mostrarEstadoCargando(contenedor, 'Cargando playlists...');
+
+    try {
+        const [generos, playlists] = await Promise.all([
+            obtenerTodos('generosMusicales'),
+            obtenerTodos('playlists')
+        ]);
+
+        generosCargados = generos;
+        pintarListaPlaylists(contenedor, playlists, generosCargados, abrirDetalle);
+
+        if (contenedorFiltro) {
+            pintarSelectGeneros(contenedorFiltro, generosCargados, async (generoSeleccionado) => {
+                mostrarEstadoCargando(contenedor, 'Filtrando playlists...');
+                try {
+                    const parametros = new URLSearchParams();
+                    if (generoSeleccionado !== '') {
+                        parametros.set('generoId', generoSeleccionado);
+                    }
+                    const filtradas = await obtenerTodos('playlists', parametros);
+                    pintarListaPlaylists(contenedor, filtradas, generosCargados, abrirDetalle);
+                } catch {
+                    mostrarEstadoError(contenedor, 'Error al filtrar las playlists en el servidor.');
+                }
+            });
+        }
+
+        if (contenedorResumenGeneros) {
+            pintarResumenGeneros(contenedorResumenGeneros, generosCargados, playlists);
+        }
+    } catch {
+        mostrarEstadoError(contenedor, 'No se pudo conectar con el servidor. Comprueba que json-server está arrancado.');
+    }
 }
 
 if (contenedor) {
-    pintarListaPlaylists(contenedor, playlists, generosMusicales, abrirDetalle);
-
-    if (contenedorFiltro) {
-        pintarSelectGeneros(contenedorFiltro, generosMusicales, (generoSeleccionado) => {
-            const playlistsFiltradas = generoSeleccionado === ''
-                ? playlists
-                : playlists.filter(playlist => playlist.generoId === Number(generoSeleccionado));
-
-            pintarListaPlaylists(contenedor, playlistsFiltradas, generosMusicales, abrirDetalle);
-        });
-    }
-
-    if (contenedorResumenGeneros){
-        pintarResumenGeneros(contenedorResumenGeneros, generosMusicales, playlists);
-    }
-
+    iniciarMenuPrincipal();
 }
 
-// Hito 2
-
-// Formulario registro
-const formularioRegistro = document.getElementById("form-registro");
+// Formulario de registro y edición
+const formularioRegistro = document.getElementById('form-registro');
 
 if (formularioRegistro) {
-    const inputUsuario = document.getElementById("registro-usuario");
-    const inputEmail = document.getElementById("registro-email");
-    const inputPassword = document.getElementById("registro-password");
-    const inputRepetir = document.getElementById("registro-repetir-password");
-    const inputFecha = document.getElementById("registro-fecha");
-    const inputCondiciones = document.getElementById("registro-condiciones");
+    const inputUsuario = document.getElementById('registro-usuario');
+    const inputEmail = document.getElementById('registro-email');
+    const inputPassword = document.getElementById('registro-password');
+    const inputRepetir = document.getElementById('registro-repetir-password');
+    const inputFecha = document.getElementById('registro-fecha');
+    const inputCondiciones = document.getElementById('registro-condiciones');
+    const estadoServidor = document.getElementById('estado-servidor');
 
     const campos = [
         inputUsuario,
@@ -68,47 +95,50 @@ if (formularioRegistro) {
         inputCondiciones
     ];
 
-    // Campos que hemos cambiado / intentado cambiar
     const camposModificadosReg = {};
-
-    // Compruebo si la url tiene alguna id asignada, si sí editamos un usuario ya existente y si no lo creamos
     const parametros = new URLSearchParams(window.location.search);
-    const idEditar = parametros.get("id");
+    const idEditar = parametros.get('id');
     const editando = idEditar !== null;
 
     if (editando) {
-        const usuario = obtenerPorId("usuarios", idEditar);
+        (async () => {
+            try {
+                if (estadoServidor) estadoServidor.textContent = 'Cargando datos del usuario...';
+                const usuario = await obtenerPorId('usuarios', idEditar);
+                if (estadoServidor) estadoServidor.textContent = '';
 
-        if (usuario !== null) {
-            rellenarFormularioEditar(usuario);
-            inputPassword.required = false; // no vuelvo a pedir la contraseña para editar datos
-            inputRepetir.required = false;
-        }
+                if (usuario !== null) {
+                    rellenarFormularioEditar(usuario);
+                    inputPassword.required = false;
+                    inputRepetir.required = false;
+                } else if (estadoServidor) {
+                    estadoServidor.textContent = 'No se encontró el usuario a editar.';
+                }
+            } catch {
+                if (estadoServidor) {
+                    estadoServidor.textContent = 'Error al cargar el usuario desde el servidor.';
+                }
+            }
+        })();
     }
 
-    // valido cada campo al salir de dicho campo
     for (const campo of campos) {
-        campo.addEventListener("blur", function () {
+        campo.addEventListener('blur', () => {
             camposModificadosReg[campo.id] = true;
-            const error = validarCampoRegistro(campo, inputPassword.value, editando);
-            mostrarError(campo, error);
+            mostrarError(campo, validarCampoRegistro(campo, inputPassword.value, editando));
         });
 
-        campo.addEventListener("input", function () {
+        campo.addEventListener('input', () => {
             if (camposModificadosReg[campo.id]) {
-                const error = validarCampoRegistro(campo, inputPassword.value, editando);
-                mostrarError(campo, error);
+                mostrarError(campo, validarCampoRegistro(campo, inputPassword.value, editando));
             }
         });
     }
 
-    // validar formulario
-    formularioRegistro.addEventListener("submit", function (evento) {
+    formularioRegistro.addEventListener('submit', async (evento) => {
         evento.preventDefault();
 
         let primerError = null;
-
-        // campo a campo
         for (const campo of campos) {
             camposModificadosReg[campo.id] = true;
             const error = validarCampoRegistro(campo, inputPassword.value, editando);
@@ -119,13 +149,11 @@ if (formularioRegistro) {
             }
         }
 
-        // Si encuentro algún fallo, vamos al primer campo fallido y no enviamos nada.
         if (primerError !== null) {
             primerError.focus();
             return;
         }
 
-        // No guardo la contraseña
         const datosUsuario = {
             usuario: inputUsuario.value.trim(),
             email: inputEmail.value.trim(),
@@ -133,60 +161,102 @@ if (formularioRegistro) {
             condiciones: Boolean(inputCondiciones.checked)
         };
 
-        if (editando) {
-            actualizar("usuarios", idEditar, datosUsuario);
-        } else {
-            crear("usuarios", datosUsuario);
-        }
+        try {
+            if (estadoServidor) estadoServidor.textContent = 'Guardando usuario...';
 
-        formularioRegistro.reset();
-        window.location.href = "usuarios.html";
-    });
-}
+            if (editando) {
+                await actualizar('usuarios', idEditar, datosUsuario);
+            } else {
+                await crear('usuarios', datosUsuario);
+            }
 
-
-// Vista Usuarios
-const listaUsuarios = document.getElementById("lista-usuarios");
-
-if (listaUsuarios) {
-    pintarUsuarios(listaUsuarios, obtenerTodos("usuarios"));
-
-    listaUsuarios.addEventListener("click", function (evento) {
-        const elemento = evento.target;
-
-        if (elemento.tagName !== "BUTTON") {
-            return;
-        }
-
-        const accion = elemento.getAttribute("data-accion");
-        const id = elemento.getAttribute("data-id");
-
-        if (accion === "editar") {
-            window.location.href = "registro.html?id=" + id;
-        }
-
-        if (accion === "borrar") {
-            const seguro = confirm("¿Seguro que quieres borrar este usuario?");
-            if (seguro) {
-                borrar("usuarios", id);
-                pintarUsuarios(listaUsuarios, obtenerTodos("usuarios"));
+            formularioRegistro.reset();
+            window.location.href = 'usuarios.html';
+        } catch {
+            if (estadoServidor) {
+                estadoServidor.textContent = 'Error al guardar en el servidor. Tus datos siguen en el formulario.';
             }
         }
     });
 }
 
+// Vista Usuarios
+const listaUsuarios = document.getElementById('lista-usuarios');
+
+async function cargarUsuarios() {
+    const estadoServidor = document.getElementById('estado-servidor');
+    mostrarEstadoCargando(listaUsuarios, 'Cargando usuarios...');
+
+    try {
+        const usuarios = await obtenerTodos('usuarios');
+        if (estadoServidor) estadoServidor.textContent = '';
+        pintarUsuarios(listaUsuarios, usuarios);
+    } catch {
+        mostrarEstadoError(listaUsuarios, 'No se pudieron cargar los usuarios. El servidor no responde.');
+    }
+}
+
+if (listaUsuarios) {
+    cargarUsuarios();
+
+    listaUsuarios.addEventListener('click', async (evento) => {
+        const elemento = evento.target;
+        if (elemento.tagName !== 'BUTTON') {
+            return;
+        }
+
+        const accion = elemento.getAttribute('data-accion');
+        const id = elemento.getAttribute('data-id');
+
+        if (accion === 'editar') {
+            window.location.href = `registro.html?id=${id}`;
+        }
+
+        if (accion === 'borrar') {
+            const seguro = confirm('¿Seguro que quieres borrar este usuario?');
+            if (!seguro) return;
+
+            const estadoServidor = document.getElementById('estado-servidor');
+            try {
+                if (estadoServidor) estadoServidor.textContent = 'Borrando usuario...';
+                await borrar('usuarios', id);
+                await cargarUsuarios();
+            } catch {
+                if (estadoServidor) {
+                    estadoServidor.textContent = 'Error al borrar el usuario en el servidor.';
+                }
+            }
+        }
+    });
+}
+
+// Ayuda: lectura de archivo de texto con response.text()
+const contenedorAyudaTxt = document.getElementById('contenido-ayuda-txt');
+
+if (contenedorAyudaTxt) {
+    (async () => {
+        contenedorAyudaTxt.textContent = 'Cargando normas de la comunidad...';
+        try {
+            const texto = await obtenerTexto('../assets/ayuda.txt');
+            contenedorAyudaTxt.textContent = texto;
+        } catch {
+            contenedorAyudaTxt.textContent = 'No se pudo cargar el archivo de ayuda.';
+        }
+    })();
+}
 
 // Formulario contacto
-const formularioContacto = document.getElementById("form-contacto");
+const formularioContacto = document.getElementById('form-contacto');
 
 if (formularioContacto) {
-    const inputNombre = document.getElementById("contacto-nombre");
-    const inputEmail = document.getElementById("contacto-email");
-    const inputTelefono = document.getElementById("contacto-telefono");
-    const llamarOno = document.getElementById("contacto-llamar");
-    const selectMotivo = document.getElementById("contacto-motivo");
-    const textareaMensaje = document.getElementById("contacto-mensaje");
-    const contadorMensaje = document.getElementById("contador-mensaje");
+    const inputNombre = document.getElementById('contacto-nombre');
+    const inputEmail = document.getElementById('contacto-email');
+    const inputTelefono = document.getElementById('contacto-telefono');
+    const llamarOno = document.getElementById('contacto-llamar');
+    const selectMotivo = document.getElementById('contacto-motivo');
+    const textareaMensaje = document.getElementById('contacto-mensaje');
+    const contadorMensaje = document.getElementById('contador-mensaje');
+    const estadoServidor = document.getElementById('estado-servidor');
 
     const campos = [
         inputNombre,
@@ -198,39 +268,33 @@ if (formularioContacto) {
 
     const camposModificadosCont = {};
 
-    // Iniciamos el contador en 0 / 300 y lo actualizamos al escribir
     actualizarContadorCaracteres(textareaMensaje, contadorMensaje);
-    textareaMensaje.addEventListener("input", function () {
+    textareaMensaje.addEventListener('input', () => {
         actualizarContadorCaracteres(textareaMensaje, contadorMensaje);
     });
 
-    // Valida el contenido del telefono en funcion se marque el checkbox
-    llamarOno.addEventListener("change", function () {
+    llamarOno.addEventListener('change', () => {
         camposModificadosCont[inputTelefono.id] = true;
-        const errorTel = validarCampoContacto(inputTelefono, llamarOno.checked);
-        mostrarError(inputTelefono, errorTel);
+        mostrarError(inputTelefono, validarCampoContacto(inputTelefono, llamarOno.checked));
     });
 
     for (const campo of campos) {
-        campo.addEventListener("blur", function () {
+        campo.addEventListener('blur', () => {
             camposModificadosCont[campo.id] = true;
-            const error = validarCampoContacto(campo, llamarOno.checked);
-            mostrarError(campo, error);
+            mostrarError(campo, validarCampoContacto(campo, llamarOno.checked));
         });
 
-        campo.addEventListener("input", function () {
+        campo.addEventListener('input', () => {
             if (camposModificadosCont[campo.id]) {
-                const error = validarCampoContacto(campo, llamarOno.checked);
-                mostrarError(campo, error);
+                mostrarError(campo, validarCampoContacto(campo, llamarOno.checked));
             }
         });
     }
 
-    formularioContacto.addEventListener("submit", function (evento) {
+    formularioContacto.addEventListener('submit', async (evento) => {
         evento.preventDefault();
 
         let primerError = null;
-
         for (const campo of campos) {
             camposModificadosCont[campo.id] = true;
             const error = validarCampoContacto(campo, llamarOno.checked);
@@ -254,38 +318,63 @@ if (formularioContacto) {
             motivo: selectMotivo.value,
             motivoTexto: selectMotivo.options[selectMotivo.selectedIndex].textContent,
             mensaje: textareaMensaje.value.trim(),
-            fecha: new Date().toLocaleDateString("es-ES")
+            fecha: new Date().toLocaleDateString('es-ES')
         };
 
-        crear("mensajes", datosMensaje);
-
-        formularioContacto.reset();
-        window.location.href = "mensajes.html";
+        try {
+            if (estadoServidor) estadoServidor.textContent = 'Enviando mensaje...';
+            await crear('mensajes', datosMensaje);
+            formularioContacto.reset();
+            window.location.href = 'mensajes.html';
+        } catch {
+            if (estadoServidor) {
+                estadoServidor.textContent = 'Error al enviar el mensaje. Comprueba que el servidor está encendido.';
+            }
+        }
     });
 }
 
-
 // Vista de los mensajes enviados
-const listaMensajes = document.getElementById("lista-mensajes");
+const listaMensajes = document.getElementById('lista-mensajes');
+
+async function cargarMensajes() {
+    const estadoServidor = document.getElementById('estado-servidor');
+    mostrarEstadoCargando(listaMensajes, 'Cargando mensajes...');
+
+    try {
+        const mensajes = await obtenerTodos('mensajes');
+        if (estadoServidor) estadoServidor.textContent = '';
+        pintarMensajes(listaMensajes, mensajes);
+    } catch {
+        mostrarEstadoError(listaMensajes, 'No se pudieron cargar los mensajes desde el servidor.');
+    }
+}
 
 if (listaMensajes) {
-    pintarMensajes(listaMensajes, obtenerTodos("mensajes"));
+    cargarMensajes();
 
-    listaMensajes.addEventListener("click", function (evento) {
+    listaMensajes.addEventListener('click', async (evento) => {
         const elemento = evento.target;
-
-        if (elemento.tagName !== "BUTTON") {
+        if (elemento.tagName !== 'BUTTON') {
             return;
         }
 
-        const accion = elemento.getAttribute("data-accion");
-        const id = elemento.getAttribute("data-id");
+        const accion = elemento.getAttribute('data-accion');
+        const id = elemento.getAttribute('data-id');
 
-        if (accion === "borrar") {
-            const seguro = confirm("¿Seguro que quieres borrar este mensaje?");
-            if (seguro) {
-                borrar("mensajes", id);
-                pintarMensajes(listaMensajes, obtenerTodos("mensajes"));
+        if (accion === 'borrar') {
+            const seguro = confirm('¿Seguro que quieres borrar este mensaje?');
+            if (!seguro) return;
+
+            const estadoServidor = document.getElementById('estado-servidor');
+            try {
+                if (estadoServidor) estadoServidor.textContent = 'Borrando mensaje...';
+                await borrar('mensajes', id);
+                await cargarMensajes();
+            } catch {
+                if (estadoServidor) {
+                    estadoServidor.textContent = 'Error al borrar el mensaje en el servidor.';
+                }
             }
         }
     });

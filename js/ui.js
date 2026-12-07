@@ -330,3 +330,20 @@ export function pintarResumenGeneros(contenedor, generos, playlists){
     }
 
 }
+
+export function mostrarEstadoCargando(contenedor, texto = 'Cargando datos...') {
+    if (!contenedor) return;
+    limpiar(contenedor);
+    const p = document.createElement('p');
+    p.textContent = texto;
+    contenedor.appendChild(p);
+}
+
+export function mostrarEstadoError(contenedor, mensaje) {
+    if (!contenedor) return;
+    limpiar(contenedor);
+    const p = document.createElement('p');
+    p.setAttribute('role', 'alert');
+    p.textContent = mensaje;
+    contenedor.appendChild(p);
+}
