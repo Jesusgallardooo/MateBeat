@@ -1,6 +1,7 @@
 import {
     pintarListaPlaylists,
     pintarSelectGeneros,
+    pintarSelectOrden,
     mostrarDetallesPlaylist,
     mostrarError,
     rellenarFormularioEditar,
@@ -24,14 +25,46 @@ import { validarCampoRegistro, validarCampoContacto } from './validacion.js';
 // Vista Principal: playlists y géneros desde json-server
 const contenedor = document.querySelector('#listado-musica');
 const contenedorFiltro = document.querySelector('#filtro-genero');
+const buscadorGlobal = document.querySelector('#buscador-global');
+let generoSeleccionadoActual = '';
+let ordenSeleccionadoActual = '';
 const popUpDetalle = document.querySelector('#modal-detalle');
 const contenidoDetalle = document.querySelector('#contenido-detalle');
 const contenedorResumenGeneros = document.querySelector('#resumen-generos');
+
 
 let generosCargados = [];
 
 function abrirDetalle(playlistPulsada) {
     mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosCargados);
+}
+
+async function consultarPlaylistsServidor() {
+    mostrarEstadoCargando(contenedor, 'Buscando playlists...');
+
+    try {
+        const parametros = new URLSearchParams();
+        const texto = buscadorGlobal ? buscadorGlobal.value.trim() : '';
+
+        if (texto !== '') {
+            parametros.set('q', texto);
+        }
+
+        if (generoSeleccionadoActual !== '') {
+            parametros.set('generoId', generoSeleccionadoActual);
+        }
+
+        if (ordenSeleccionadoActual !== '') {
+            const [campo, direccion] = ordenSeleccionadoActual.split('-');
+            parametros.set('_sort', campo);
+            parametros.set('_order', direccion);
+        }
+
+        const filtradas = await obtenerTodos('playlists', parametros);
+        pintarListaPlaylists(contenedor, filtradas, generosCargados, abrirDetalle);
+    } catch {
+        mostrarEstadoError(contenedor, 'Error al buscar o filtrar las playlists en el servidor.');
+    }
 }
 
 async function iniciarMenuPrincipal() {
@@ -47,19 +80,24 @@ async function iniciarMenuPrincipal() {
         pintarListaPlaylists(contenedor, playlists, generosCargados, abrirDetalle);
 
         if (contenedorFiltro) {
-            pintarSelectGeneros(contenedorFiltro, generosCargados, async (generoSeleccionado) => {
-                mostrarEstadoCargando(contenedor, 'Filtrando playlists...');
-                try {
-                    const parametros = new URLSearchParams();
-                    if (generoSeleccionado !== '') {
-                        parametros.set('generoId', generoSeleccionado);
-                    }
-                    const filtradas = await obtenerTodos('playlists', parametros);
-                    pintarListaPlaylists(contenedor, filtradas, generosCargados, abrirDetalle);
-                } catch {
-                    mostrarEstadoError(contenedor, 'Error al filtrar las playlists en el servidor.');
-                }
+            pintarSelectGeneros(contenedorFiltro, generosCargados, (generoSeleccionado) => {
+                generoSeleccionadoActual = generoSeleccionado;
+                consultarPlaylistsServidor();
             });
+
+            pintarSelectOrden(contenedorFiltro, (ordenSeleccionado) => {
+                ordenSeleccionadoActual = ordenSeleccionado;
+                consultarPlaylistsServidor();
+            });
+        }
+
+        if (buscadorGlobal) {
+            if (buscadorGlobal.form) {
+                buscadorGlobal.form.addEventListener('submit', (evento) => {
+                    evento.preventDefault();
+                });
+            }
+            buscadorGlobal.addEventListener('input', consultarPlaylistsServidor);
         }
 
         if (contenedorResumenGeneros) {

@@ -43,6 +43,45 @@ export function pintarSelectGeneros(contenedor, generos, alCambiar) {
     contenedor.appendChild(select);
 }
 
+export function pintarSelectOrden(contenedor, alCambiar) {
+    if (!contenedor) {
+        return;
+    }
+
+    const label = document.createElement('label');
+    label.setAttribute('for', 'ordenar-playlists');
+    label.className = 'visually-hidden';
+    label.textContent = 'Ordenar por';
+
+    const select = document.createElement('select');
+    select.id = 'ordenar-playlists';
+    select.className = `select-genero`
+
+    const opciones = [
+        { valor: '', texto: 'Orden por defecto' },
+        { valor: 'likes-desc', texto: 'Más likes primero' },
+        { valor: 'likes-asc', texto: 'Menos likes primero' },
+        { valor: 'numCanciones-desc', texto: 'Más canciones primero' },
+        { valor: 'titulo-asc', texto: 'Título (A - Z)' }
+    ];
+
+    opciones.forEach((op) => {
+        const option = document.createElement('option');
+        option.value = op.valor;
+        option.textContent = op.texto;
+        select.appendChild(option);
+    });
+
+    select.addEventListener('change', () => {
+        if (typeof alCambiar === 'function') {
+            alCambiar(select.value);
+        }
+    });
+
+    contenedor.appendChild(label);
+    contenedor.appendChild(select);
+}
+
 function crearTarjetaPlaylist(playlist, generos) {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'tarjeta-playlist';
