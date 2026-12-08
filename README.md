@@ -2,6 +2,12 @@
 
 ## Backlog:
 
+- [x] **Hito 1:** Maquetación base, listado dinámico de playlists desde datos en memoria y modal de detalle accesible (`<dialog>`).
+- [x] **Hito 2:** Formularios de registro/edición y contacto con validación personalizada en tiempo real (`blur`, `input`, `submit`), gestión de errores accesibles (`aria-invalid`) y persistencia CRUD inicial.
+- [x] **Hito 3:** Conexión con `json-server`, peticiones asíncronas con `fetch` y `async/await`, buscador y filtros desde servidor, inicio de sesión con `sessionStorage` y control de botones según sesión.
+
+---
+
 ### Hito 1: 
 
 #### Funcionalidades:
@@ -18,6 +24,8 @@
 - [**perfil.html**](/html/perfil.html)
 - [**ayuda.html**](/html/ayuda.html)
 - [**index.html**](/index.html) (menú principal y única página implementada con js en este hito)
+
+---
 
 ### Hito 2:
 
@@ -56,3 +64,50 @@
 #### Qué falta:
 
 - No he añadido las cookies para recordar datos en el formulario de contacto porque todavía no lo hemos visto en clase en profundidad y no me da tiempo a mirarlo por mi cuenta antes de la entrega.
+
+---
+
+### Hito 3:
+
+#### 1. Cargar datos de forma asíncrona frente a tenerlos en el código
+En los hitos anteriores los datos estaban en `datos.js` o en `localStorage`, así que cada navegador tenía sus propios datos sueltos. Al pasarlos a `json-server` (`db.json`), todos los datos están en un mismo sitio, no se pierden al limpiar el navegador y es el propio servidor el que filtra por género o busca texto sin tener que hacerlo todo a mano en JavaScript.
+
+La parte mala es que los datos ya no están al instante y el servidor puede tardar o estar apagado. Por eso he tenido que cambiar varias cosas:
+
+- Pasar las funciones de `almacen.js` y `main.js` a `async`/`await` con `try...catch` para esperar a que el servidor responda sin bloquear la pantalla.
+- Poner textos de carga (`"Cargando playlists..."`) y mensajes de error en la propia página si `json-server` no está encendido, en lugar de usar `alert()`.
+
+#### 2. Por qué `fetch` con `async/await` y no `XMLHttpRequest` o `.then()`
+No he usado `XMLHttpRequest` porque es mucho más antiguo, largo de escribir y va con eventos (`onload`, `onerror`) según hemos sido informados en clase muy tediosos. Y entre usar `fetch` con `.then()` o con `async/await`, me quedo con `async/await` porque se lee de arriba abajo como el código normal, es mucho más claro cuando hay que hacer una petición detrás de otra (como comprobar si un usuario existe antes de registrarlo) y los errores se controlan en un único `try...catch`.
+
+Por ejemplo, en `almacen.js` pido los datos filtrados así:
+
+```javascript
+export async function obtenerTodos(recurso, parametros = new URLSearchParams()) {
+    const query = parametros.toString();
+    const url = query !== "" ? `${URL_BASE}/${recurso}?${query}` : `${URL_BASE}/${recurso}`;
+
+    const respuesta = await fetch(url);
+    if (!respuesta.ok) {
+        throw new Error(`Error al obtener ${recurso}:${respuesta.status}`);
+    }
+    return await respuesta.json();
+}
+```
+
+#### 3. Qué protege y qué no mi inicio de sesión simulado
+El login de `inicioSesion.html` comprueba que el usuario y el correo existan en `json-server` y guarda ese usuario en `sessionStorage`. Con esto consigo personalizar la cabecera con el nombre del usuario, cerrar sesión sin recargar la página y ocultar los botones de crear, editar o borrar en `usuarios.html` y `mensajes.html` si nadie ha iniciado sesión.
+
+Pero esto solo oculta botones en pantalla, no protege los datos de verdad. Si alguien abre la consola del navegador puede cambiar `sessionStorage` a mano o mandar una petición `DELETE` directa a `http://localhost:3000/usuarios/1` y `json-server` lo borrará igualmente. En una web real haría falta:
+- Comprobar usuario y contraseña en el servidor (guardando la contraseña encriptada con hash, nunca en texto plano ni en el navegador).
+- Que el servidor devuelva un token o una cookie segura al iniciar sesión.
+- Que el servidor compruebe ese token antes de dejar crear, editar o borrar nada en la base de datos.
+
+#### 4. Una petición real de mi app frente a un fichero de texto
+Cuando inicio sesión o busco en `menuPrincipal.html`, mi código hace una petición HTTP real al servidor:
+
+- **En la URL:** `GET http://localhost:3000/usuarios?usuario=emm4&email=emma%40matebeat.com`. Aquí van la dirección del servidor, la tabla (`/usuarios`) y los filtros de búsqueda detrás del `?`.
+- **En el cuerpo (*body*):** Nada, porque en las peticiones `GET` no se envía cuerpo. Cuando hago un `POST` para registrar un usuario nuevo, en el cuerpo va el objeto convertido a JSON (`{"usuario": "emm4", "email": "emma@matebeat.com", ...}`)
+- **En la respuesta:** El servidor devuelve un estado `200 OK` y un array en formato JSON (`[{"id": "1", "usuario": "emm4", ...}]`, o `[]` si no encuentra nada).
+
+La diferencia frente a leer un fichero de texto es que con un fichero de texto te lo tienes que descargar entero y partir las líneas y las comas a mano con un `.split)()`, mientras que con la API en JSON le pides al servidor justo lo que necesitas por la URL y con `respuesta.json()` ya tienes directamente un array de objetos listo para recorrer.
