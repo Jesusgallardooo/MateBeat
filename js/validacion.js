@@ -128,6 +128,19 @@ export function validarCampoRegistro(input, passwordOriginal, editando) {
     return null;
 }
 
+// Valida los campos del formulario de inicio de sesión
+export function validarCampoLogin(campo) {
+    if (campo.id === "login-usuario") {
+        return validarUsuario(campo.value, campo.minLength, campo.maxLength);
+    }
+
+    if (campo.id === "login-email") {
+        return validarCorreo(campo.value);
+    }
+
+    return null;
+}
+
 // Validaciones formulario de contacto
 
 // Comprueba que el nombre no esté vacío y cumpla cpm el numero de caracteres requerido

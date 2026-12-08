@@ -10,7 +10,8 @@ import {
     actualizarContadorCaracteres,
     pintarResumenGeneros,
     mostrarEstadoCargando,
-    mostrarEstadoError
+    mostrarEstadoError,
+    pintarCabeceraSesion
 } from './ui.js';
 import {
     obtenerTodos,
@@ -20,7 +21,33 @@ import {
     borrar,
     obtenerTexto
 } from './almacen.js';
-import { validarCampoRegistro, validarCampoContacto } from './validacion.js';
+import { validarCampoRegistro, validarCampoContacto, validarCampoLogin } from './validacion.js';
+
+// Sesión simulada con sessionStorage
+const CLAVE_SESION = 'usuarioActivo';
+
+function obtenerUsuarioSesion() {
+    const texto = sessionStorage.getItem(CLAVE_SESION);
+
+    if (texto === null) {
+        return null;
+    }
+
+    try {
+        return JSON.parse(texto);
+    } catch {
+        return null;
+    }
+}
+
+function guardarUsuarioSesion(usuario) {
+    sessionStorage.setItem(CLAVE_SESION, JSON.stringify(usuario));
+}
+
+function cerrarSesion() {
+    sessionStorage.removeItem(CLAVE_SESION);
+    actualizarInterfazSesion();
+}
 
 // Vista Principal: playlists y géneros desde json-server
 const contenedor = document.querySelector('#listado-musica');
@@ -218,8 +245,80 @@ if (formularioRegistro) {
     });
 }
 
+// Formulario de inicio de sesión
+const formularioLogin = document.getElementById('form-login');
+
+if (formularioLogin) {
+    const inputUsuario = document.getElementById('login-usuario');
+    const inputEmail = document.getElementById('login-email');
+    const estadoLogin = document.getElementById('estado-login');
+
+    const campos = [inputUsuario, inputEmail];
+    const camposModificadosLogin = {};
+
+    for (const campo of campos) {
+        campo.addEventListener('blur', () => {
+            camposModificadosLogin[campo.id] = true;
+            mostrarError(campo, validarCampoLogin(campo));
+        });
+
+        campo.addEventListener('input', () => {
+            if (camposModificadosLogin[campo.id]) {
+                mostrarError(campo, validarCampoLogin(campo));
+            }
+        });
+    }
+
+    formularioLogin.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+
+        let primerError = null;
+        for (const campo of campos) {
+            camposModificadosLogin[campo.id] = true;
+            const error = validarCampoLogin(campo);
+            mostrarError(campo, error);
+
+            if (error !== null && primerError === null) {
+                primerError = campo;
+            }
+        }
+
+        if (primerError !== null) {
+            primerError.focus();
+            return;
+        }
+
+        if (estadoLogin) {
+            estadoLogin.textContent = 'Comprobando usuario...';
+        }
+
+        try {
+            const parametros = new URLSearchParams();
+            parametros.set('usuario', inputUsuario.value.trim());
+            parametros.set('email', inputEmail.value.trim());
+
+            const resultados = await obtenerTodos('usuarios', parametros);
+
+            if (resultados.length === 0) {
+                if (estadoLogin) {
+                    estadoLogin.textContent = 'Usuario o correo incorrectos.';
+                }
+                return;
+            }
+
+            guardarUsuarioSesion(resultados[0]);
+            window.location.href = 'menuPrincipal.html';
+        } catch {
+            if (estadoLogin) {
+                estadoLogin.textContent = 'Error al conectar con el servidor. Inténtalo de nuevo.';
+            }
+        }
+    });
+}
+
 // Vista Usuarios
 const listaUsuarios = document.getElementById('lista-usuarios');
+let usuariosCargados = null;
 
 async function cargarUsuarios() {
     const estadoServidor = document.getElementById('estado-servidor');
@@ -227,8 +326,14 @@ async function cargarUsuarios() {
 
     try {
         const usuarios = await obtenerTodos('usuarios');
-        if (estadoServidor) estadoServidor.textContent = '';
-        pintarUsuarios(listaUsuarios, usuarios);
+        usuariosCargados = usuarios;
+
+        const haySesion = Boolean(obtenerUsuarioSesion());
+        if (estadoServidor) {
+            estadoServidor.textContent = haySesion ? '' : 'Inicia sesión para crear, editar o borrar usuarios.';
+        }
+
+        pintarUsuarios(listaUsuarios, usuarios, haySesion);
     } catch {
         mostrarEstadoError(listaUsuarios, 'No se pudieron cargar los usuarios. El servidor no responde.');
     }
@@ -258,6 +363,12 @@ if (listaUsuarios) {
             try {
                 if (estadoServidor) estadoServidor.textContent = 'Borrando usuario...';
                 await borrar('usuarios', id);
+
+                const usuarioActivo = obtenerUsuarioSesion();
+                if (usuarioActivo && String(usuarioActivo.id) === String(id)) {
+                    cerrarSesion();
+                }
+
                 await cargarUsuarios();
             } catch {
                 if (estadoServidor) {
@@ -374,6 +485,7 @@ if (formularioContacto) {
 
 // Vista de los mensajes enviados
 const listaMensajes = document.getElementById('lista-mensajes');
+let mensajesCargados = null;
 
 async function cargarMensajes() {
     const estadoServidor = document.getElementById('estado-servidor');
@@ -381,8 +493,14 @@ async function cargarMensajes() {
 
     try {
         const mensajes = await obtenerTodos('mensajes');
-        if (estadoServidor) estadoServidor.textContent = '';
-        pintarMensajes(listaMensajes, mensajes);
+        mensajesCargados = mensajes;
+
+        const haySesion = Boolean(obtenerUsuarioSesion());
+        if (estadoServidor) {
+            estadoServidor.textContent = haySesion ? '' : 'Inicia sesión para borrar mensajes.';
+        }
+
+        pintarMensajes(listaMensajes, mensajes, haySesion);
     } catch {
         mostrarEstadoError(listaMensajes, 'No se pudieron cargar los mensajes desde el servidor.');
     }
@@ -417,3 +535,36 @@ if (listaMensajes) {
         }
     });
 }
+
+// Actualiza la cabecera y las vistas según la sesión guardada
+function actualizarInterfazSesion() {
+    const usuarioActivo = obtenerUsuarioSesion();
+    const haySesion = usuarioActivo !== null;
+
+    pintarCabeceraSesion(usuarioActivo, cerrarSesion);
+
+    const enlaceNuevoUsuario = document.querySelector('section[aria-labelledby="titulo-usuarios"] > a');
+    if (enlaceNuevoUsuario) {
+        enlaceNuevoUsuario.hidden = !haySesion;
+    }
+
+    if (listaUsuarios && usuariosCargados !== null) {
+        pintarUsuarios(listaUsuarios, usuariosCargados, haySesion);
+    }
+
+    if (listaMensajes && mensajesCargados !== null) {
+        pintarMensajes(listaMensajes, mensajesCargados, haySesion);
+    }
+
+    const estadoServidor = document.getElementById('estado-servidor');
+
+    if (estadoServidor && listaUsuarios) {
+        estadoServidor.textContent = haySesion ? '' : 'Inicia sesión para crear, editar o borrar usuarios.';
+    }
+
+    if (estadoServidor && listaMensajes) {
+        estadoServidor.textContent = haySesion ? '' : 'Inicia sesión para borrar mensajes.';
+    }
+}
+
+actualizarInterfazSesion();

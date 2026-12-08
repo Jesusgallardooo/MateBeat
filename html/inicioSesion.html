@@ -17,13 +17,17 @@
             <h1>Inicia sesión</h1>
             <p>¡Disfruta la música como nunca antes!</p>
 
-            <form action="menuPrincipal.html" method="get">
-                <label for="login-usuario">Email/usuario</label>
-                <input type="text" name="usuario" id="login-usuario" placeholder="tucorreo@gmail.com" autocomplete="username">
+            <form id="form-login" action="menuPrincipal.html" method="get" novalidate>
+                <label for="login-usuario">Nombre de usuario</label>
+                <input type="text" name="usuario" id="login-usuario" placeholder="pacopepe" autocomplete="username" minlength="3" maxlength="20" required aria-describedby="error-login-usuario">
+                <span id="error-login-usuario"></span>
 
-                <label for="registro-password">Contraseña</label>
-                <input type="text" name="password" id="login-password" placeholder="••••••••••" autocomplete="current-password">
-            
+                <label for="login-email">Correo electrónico</label>
+                <input type="email" name="email" id="login-email" placeholder="tucorreo@gmail.com" autocomplete="email" required aria-describedby="error-login-email">
+                <span id="error-login-email"></span>
+
+                <p id="estado-login" role="alert"></p>
+
                 <button type="submit">¡Vamos!</button>
             </form>
 
@@ -32,5 +36,7 @@
         </section>
 
     </main>
+    
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>

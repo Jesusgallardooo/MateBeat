@@ -208,6 +208,59 @@ export function mostrarError(input, mensaje) {
     }
 }
 
+// Pinta el bloque de sesión en la cabecera y actualiza el saludo del menú principal
+export function pintarCabeceraSesion(usuarioActivo, alCerrarSesion) {
+    const cabecera = document.querySelector('body > header');
+
+    if (cabecera) {
+        let bloqueSesion = document.getElementById('bloque-sesion-header');
+
+        if (bloqueSesion === null) {
+            bloqueSesion = document.createElement('div');
+            bloqueSesion.id = 'bloque-sesion-header';
+            bloqueSesion.className = 'bloque-sesion-header';
+            cabecera.appendChild(bloqueSesion);
+        } else {
+            limpiar(bloqueSesion);
+        }
+
+        if (usuarioActivo) {
+            const nombre = document.createElement('span');
+            nombre.className = 'nombre-usuario-sesion';
+            nombre.textContent = `Sesión: ${usuarioActivo.usuario}`;
+
+            const btnCerrar = document.createElement('button');
+            btnCerrar.type = 'button';
+            btnCerrar.className = 'btn-cerrar-sesion';
+            btnCerrar.textContent = 'Cerrar sesión';
+            btnCerrar.addEventListener('click', () => {
+                if (alCerrarSesion) {
+                    alCerrarSesion();
+                }
+            });
+
+            bloqueSesion.append(nombre, btnCerrar);
+        } else {
+            const enlace = document.createElement('a');
+            enlace.href = 'inicioSesion.html';
+            enlace.textContent = 'Iniciar sesión';
+            bloqueSesion.appendChild(enlace);
+        }
+    }
+
+    if (document.getElementById('listado-musica')) {
+        const titulo = document.querySelector('body:has(> header) > main > h1');
+
+        if (titulo) {
+            if (usuarioActivo) {
+                titulo.textContent = `¡Hola, ${usuarioActivo.usuario}!`;
+            } else {
+                titulo.textContent = '¡Hola, invitado!';
+            }
+        }
+    }
+}
+
 // Rellena el formulario dentro de la edición de cada usuario
 export function rellenarFormularioEditar(usuario) {
     document.getElementById("titulo-registro").textContent = "Editar usuario";
@@ -220,7 +273,7 @@ export function rellenarFormularioEditar(usuario) {
 }
 
 // Pinta los usuarios
-export function pintarUsuarios(listaUsuarios, usuarios) {
+export function pintarUsuarios(listaUsuarios, usuarios, haySesion = false) {
     if (!listaUsuarios) {
         return;
     }
@@ -247,22 +300,27 @@ export function pintarUsuarios(listaUsuarios, usuarios) {
         const fecha = document.createElement("p");
         fecha.textContent = usuario.fechaNacimiento;
 
-        const cajaBotones = document.createElement("div");
+        li.append(nombre, correo, fecha);
 
-        const btnEditar = document.createElement("button");
-        btnEditar.type = "button";
-        btnEditar.textContent = "Editar";
-        btnEditar.dataset.accion = "editar";
-        btnEditar.dataset.id = usuario.id;
+        if (haySesion) {
+            const cajaBotones = document.createElement("div");
 
-        const btnBorrar = document.createElement("button");
-        btnBorrar.type = "button";
-        btnBorrar.textContent = "Borrar";
-        btnBorrar.dataset.accion = "borrar";
-        btnBorrar.dataset.id = usuario.id;
+            const btnEditar = document.createElement("button");
+            btnEditar.type = "button";
+            btnEditar.textContent = "Editar";
+            btnEditar.dataset.accion = "editar";
+            btnEditar.dataset.id = usuario.id;
 
-        cajaBotones.append(btnEditar, btnBorrar);
-        li.append(nombre, correo, fecha, cajaBotones);
+            const btnBorrar = document.createElement("button");
+            btnBorrar.type = "button";
+            btnBorrar.textContent = "Borrar";
+            btnBorrar.dataset.accion = "borrar";
+            btnBorrar.dataset.id = usuario.id;
+
+            cajaBotones.append(btnEditar, btnBorrar);
+            li.appendChild(cajaBotones);
+        }
+
         listaUsuarios.appendChild(li);
     }
 }
@@ -278,7 +336,7 @@ export function actualizarContadorCaracteres(textarea, elementoContador) {
 }
 
 // Pinta los mensajes enviados
-export function pintarMensajes(listaMensajes, mensajes) {
+export function pintarMensajes(listaMensajes, mensajes, haySesion = false) {
     if (!listaMensajes) {
         return;
     }
@@ -316,12 +374,6 @@ export function pintarMensajes(listaMensajes, mensajes) {
         const fecha = document.createElement("small");
         fecha.textContent = "Enviado el " + msg.fecha;
 
-        const btnBorrar = document.createElement("button");
-        btnBorrar.type = "button";
-        btnBorrar.textContent = "Borrar";
-        btnBorrar.dataset.accion = "borrar";
-        btnBorrar.dataset.id = msg.id;
-
         li.append(titulo, nombre, correo);
 
         if (msg.telefono) {
@@ -332,7 +384,17 @@ export function pintarMensajes(listaMensajes, mensajes) {
             li.appendChild(telefono);
         }
 
-        li.append(textoMensaje, fecha, btnBorrar);
+        li.append(textoMensaje, fecha);
+
+        if (haySesion) {
+            const btnBorrar = document.createElement("button");
+            btnBorrar.type = "button";
+            btnBorrar.textContent = "Borrar";
+            btnBorrar.dataset.accion = "borrar";
+            btnBorrar.dataset.id = msg.id;
+            li.appendChild(btnBorrar);
+        }
+
         listaMensajes.appendChild(li);
     }
 }

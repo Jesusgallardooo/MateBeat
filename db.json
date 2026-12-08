@@ -209,6 +209,14 @@
       ]
     }
   ],
-  "usuarios": [],
+  "usuarios": [
+    {
+      "usuario": "jesusgallardoo",
+      "email": "gadoje38@gmail.com",
+      "fechaNacimiento": "2005-01-07",
+      "condiciones": true,
+      "id": 1
+    }
+  ],
   "mensajes": []
 }

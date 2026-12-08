@@ -1261,3 +1261,57 @@ body:has(> header) > main > section[aria-labelledby="titulo-mensajes"] > a:hover
 #ordenar-playlists:focus {
     border-color: #a855f7;
 }
+
+/* Bloque de sesión en la cabecera */
+.bloque-sesion-header {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--borde-suave);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+}
+
+.bloque-sesion-header .nombre-usuario-sesion {
+    color: var(--texto-secundario);
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+.bloque-sesion-header a,
+.bloque-sesion-header button {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-primario);
+    border-radius: var(--radio-pildora);
+    background-color: var(--color-primario);
+    color: var(--texto-principal);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bloque-sesion-header a:hover,
+.bloque-sesion-header button:hover {
+    background-color: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+}
+
+.bloque-sesion-header .btn-cerrar-sesion {
+    background-color: transparent;
+    color: var(--texto-secundario);
+}
+
+.bloque-sesion-header .btn-cerrar-sesion:hover {
+    background-color: rgba(155, 53, 136, 0.25);
+    border-color: var(--color-primario-hover);
+    color: var(--texto-principal);
+}
