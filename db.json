@@ -216,6 +216,13 @@
       "fechaNacimiento": "2005-01-07",
       "condiciones": true,
       "id": 1
+    },
+    {
+      "usuario": "jezus",
+      "email": "jezus@gmail.com",
+      "fechaNacimiento": "2010-11-11",
+      "condiciones": true,
+      "id": 2
     }
   ],
   "mensajes": []

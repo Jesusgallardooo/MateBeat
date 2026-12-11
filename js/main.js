@@ -23,6 +23,10 @@ import {
 } from './almacen.js';
 import { validarCampoRegistro, validarCampoContacto, validarCampoLogin } from './validacion.js';
 
+// regex del archivo de validacion
+const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
 // Sesión simulada con sessionStorage
 const CLAVE_SESION = 'usuarioActivo';
 
@@ -47,6 +51,31 @@ function guardarUsuarioSesion(usuario) {
 function cerrarSesion() {
     sessionStorage.removeItem(CLAVE_SESION);
     actualizarInterfazSesion();
+}
+
+const USUARIO_CONTACTO = `datosContacto`;
+
+function obtenerDatosContacto(){
+    const texto = localStorage.getItem(USUARIO_CONTACTO);
+
+    if (texto === null){
+        return null
+    }
+
+    try{
+        const datos = JSON.parse(texto);
+        return datos;
+    }catch{
+        return null
+    }
+}
+
+function guardarDatosContacto(nombre, email){
+    const datos =   {
+        nombre: nombre,
+        email: REGEX_EMAIL.test(email)
+    };
+    localStorage.setItem(USUARIO_CONTACTO, JSON.stringify(datos))
 }
 
 // Vista Principal: playlists y géneros desde json-server
@@ -406,6 +435,12 @@ if (formularioContacto) {
     const textareaMensaje = document.getElementById('contacto-mensaje');
     const contadorMensaje = document.getElementById('contador-mensaje');
     const estadoServidor = document.getElementById('estado-servidor');
+    const datosGuardados = obtenerDatosContacto();
+
+    if(datosGuardados){
+        inputNombre.value = datosGuardados.nombre;
+        inputEmail.value = datosGuardados.email
+    }
 
     const campos = [
         inputNombre,
