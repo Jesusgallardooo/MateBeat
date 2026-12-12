@@ -18,10 +18,10 @@
   border-radius: 0;
   background-color: transparent;
   color: var(--color-on-secondary);
-  font-size: 1rem;
+  font-size: var(--font-size-400);
   font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--duration-base) ease;
 
   &:hover {
     color: var(--color-on-surface);

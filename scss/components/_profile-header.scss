@@ -17,15 +17,15 @@
 }
 
 .profile-header__avatar {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: var(--avatar-size-sm);
+  height: var(--avatar-size-sm);
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--color-outline-active);
+  border: 2px solid var(--color-outline-active);
 
   @include from($bp-md) {
-    width: 7.5rem;
-    height: 7.5rem;
+    width: var(--avatar-size-lg);
+    height: var(--avatar-size-lg);
   }
 }
 
@@ -37,7 +37,7 @@
 }
 
 .profile-header__name {
-  font-size: 1.8rem;
+  font-size: var(--font-size-800);
 }
 
 .profile-header__stats {
@@ -60,13 +60,13 @@
 }
 
 .profile-header__stat-label {
-  font-size: 0.85rem;
+  font-size: var(--font-size-300);
   color: var(--color-text-secondary);
 }
 
 .profile-header__stat-value {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--font-size-700);
   font-weight: 700;
   color: var(--color-on-surface);
 }

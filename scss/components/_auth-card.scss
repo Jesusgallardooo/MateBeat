@@ -21,7 +21,7 @@
 }
 
 .auth-card__title {
-  font-size: 1.6rem;
+  font-size: var(--font-size-700);
   color: var(--color-on-surface);
 }
 
@@ -56,7 +56,7 @@
   color: var(--color-on-secondary);
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 0.125rem;
 
   &:hover {
     color: var(--color-outline-active);

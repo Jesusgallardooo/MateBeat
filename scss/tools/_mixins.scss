@@ -6,5 +6,5 @@
 
 @mixin focus-ring {
   outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: 0.125rem;
 }

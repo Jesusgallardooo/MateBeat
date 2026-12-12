@@ -3,12 +3,25 @@ body {
   background-color: var(--color-surface);
   color: var(--color-on-surface);
   min-height: 100vh;
-  line-height: 1.5;
+  line-height: var(--line-height-base);
 }
 
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
   body {
     background-color: var(--color-surface);
     color: var(--color-on-surface);
+  }
+
+  .sidebar,
+  .mobile-nav {
+    display: none;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
   }
 }

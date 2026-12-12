@@ -14,7 +14,7 @@
 }
 
 .home-panel__title {
-  font-size: 1.1rem;
+  font-size: var(--font-size-500);
   font-weight: 600;
   color: var(--color-on-surface);
   text-align: center;
@@ -52,13 +52,13 @@
 }
 
 .card__title {
-  font-size: 1.05rem;
+  font-size: var(--font-size-500);
   font-weight: 700;
   color: var(--color-on-surface);
 }
 
 .card__text {
-  font-size: 0.9rem;
+  font-size: var(--font-size-300);
   color: var(--color-text-secondary);
 }
 
@@ -73,13 +73,13 @@
   height: 100%;
   padding-top: var(--space-5);
   text-align: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease, transform var(--duration-fast) ease;
 }
 
 .card--action:hover {
   background-color: var(--card-bg-hover);
   border-color: var(--card-border-hover);
-  transform: translateY(-2px);
+  transform: translateY(-0.125rem);
 }
 
 .panel-card {
@@ -94,7 +94,7 @@
 }
 
 .panel-card__title {
-  font-size: 1.1rem;
+  font-size: var(--font-size-500);
   font-weight: 700;
   color: var(--color-on-surface);
   text-align: center;
