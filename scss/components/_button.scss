@@ -1,13 +1,23 @@
 @use "../tools/mixins" as *;
 
 .button {
+  --button-bg: transparent;
+  --button-fg: var(--color-on-surface);
+  --button-border: transparent;
+  --button-bg-hover: var(--color-state-hover);
+  --button-bg-active: var(--color-state-pressed);
+  --button-fg-disabled: var(--color-text-secondary);
+  --button-border-disabled: var(--color-primary-disabled);
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);
-  border: 1px solid transparent;
+  border: 1px solid var(--button-border);
   border-radius: var(--radius-pill);
+  background-color: var(--button-bg);
+  color: var(--button-fg);
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1.2;
@@ -17,6 +27,9 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
 
   &:hover {
+    background-color: var(--button-bg-hover);
+    border-color: var(--button-border);
+    color: var(--button-fg);
     text-decoration: none;
   }
 
@@ -25,69 +38,33 @@
   }
 
   &:active {
+    background-color: var(--button-bg-active);
     transform: scale(0.98);
   }
 
   &:disabled,
   &[aria-disabled="true"] {
+    background-color: var(--button-bg-disabled, var(--button-bg));
+    border-color: var(--button-border-disabled);
+    color: var(--button-fg-disabled);
     cursor: not-allowed;
   }
 }
 
 .button--primary {
-  background-color: var(--color-primary);
-  color: var(--color-text);
-  border-color: var(--color-primary);
-
-  &:hover {
-    background-color: var(--color-primary-hover);
-    border-color: var(--color-primary-hover);
-    color: var(--color-text);
-  }
-
-  &:active {
-    background-color: var(--color-primary-active);
-    border-color: var(--color-primary-active);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-
-  &:disabled,
-  &[aria-disabled="true"] {
-    background-color: var(--color-primary-disabled);
-    border-color: var(--color-primary-disabled);
-    color: var(--color-text-muted);
-  }
+  --button-bg: var(--color-primary);
+  --button-border: var(--color-primary);
+  --button-bg-hover: var(--color-primary-hover);
+  --button-bg-active: var(--color-primary-active);
+  --button-bg-disabled: var(--color-primary-disabled);
 }
 
 .button--secondary {
-  background-color: transparent;
-  color: var(--color-text);
-  border-color: var(--color-border);
-
-  &:hover {
-    background-color: var(--color-surface);
-    border-color: var(--color-primary-hover);
-    color: var(--color-text);
-  }
-
-  &:active {
-    background-color: var(--color-input-bg);
-    border-color: var(--color-primary-active);
-  }
-
-  &:focus-visible {
-    @include focus-ring;
-  }
-
-  &:disabled,
-  &[aria-disabled="true"] {
-    background-color: transparent;
-    border-color: var(--color-primary-disabled);
-    color: var(--color-text-muted);
-  }
+  --button-bg: transparent;
+  --button-border: var(--color-outline);
+  --button-bg-hover: var(--color-surface-raised);
+  --button-bg-active: var(--color-input);
+  --button-bg-disabled: transparent;
 }
 
 .button--full {

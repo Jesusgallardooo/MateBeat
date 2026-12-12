@@ -6,33 +6,43 @@
   gap: var(--space-2);
 }
 
+.field:has(.field__input--textarea) {
+  flex: 1;
+  min-height: 0;
+}
+
 .field__label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .field__input {
+  --field-min-height: auto;
+  --field-radius: var(--radius-pill);
+  --field-resize: none;
+
   width: 100%;
+  min-height: var(--field-min-height);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-input-bg);
-  color: var(--color-text);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--field-radius);
+  background-color: var(--color-input);
+  color: var(--color-on-surface);
+  resize: var(--field-resize);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.85;
+    color: var(--color-text-placeholder);
   }
 
   &:hover {
-    border-color: var(--color-primary-hover);
+    border-color: var(--color-outline-active);
   }
 
   &:focus {
     outline: none;
-    border-color: var(--color-focus);
+    border-color: var(--color-outline-active);
   }
 
   &:focus-visible {
@@ -41,9 +51,12 @@
 }
 
 .field__input--textarea {
-  min-height: 110px;
-  border-radius: var(--radius-md);
-  resize: vertical;
+  --field-min-height: 7rem;
+  --field-radius: var(--radius-md);
+  --field-resize: vertical;
+
+  flex: 1;
+  height: 100%;
 }
 
 .field__error {
@@ -54,30 +67,28 @@
 
 .search-bar {
   width: 100%;
-  max-width: 34rem;
 }
 
 .search-bar__input {
   width: 100%;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--color-input-bg);
-  color: var(--color-text);
+  border: 1px solid var(--color-outline);
+  border-radius: 8px;
+  background-color: var(--color-input);
+  color: var(--color-on-surface);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
   &::placeholder {
-    color: var(--color-text-muted);
-    opacity: 0.85;
+    color: var(--color-text-placeholder);
   }
 
   &:hover {
-    border-color: var(--color-primary-hover);
+    border-color: var(--color-outline-active);
   }
 
   &:focus {
     outline: none;
-    border-color: var(--color-focus);
+    border-color: var(--color-outline-active);
   }
 
   &:focus-visible {

@@ -1,27 +1,67 @@
 :root {
-  /* Superficies */
-  --color-bg: #1d1f33;
-  --color-sidebar: #25273d;
-  --color-surface: #362f49;
-  --color-panel: #3e1e48;
-  --color-input-bg: #26283e;
+  /* Soporte de color */
+  color-scheme: dark light;
 
-  /* Marca y estados */
-  --color-primary: #9b3588;
-  --color-primary-hover: #b44da1;
-  --color-primary-active: #822871;
-  --color-primary-disabled: #4a294d;
+  /* Primitivos */
+  --purple-500: #9b3588;
+  --purple-500-alpha-8: rgb(155 53 136 / 8%);
+  --purple-500-alpha-15: rgb(155 53 136 / 15%);
+  --purple-500-alpha-30: rgb(155 53 136 / 30%);
+  --purple-300: #9980b7;
+  --purple-300-alpha-15: rgb(153 128 183 / 15%);
+  --pink-200: #e0b5d7;
+  --indigo-900: #1d1f33;
+  --indigo-800: #26283e;
+  --snow-50: #fff8f8;
+  --neutral-white: #ffffff;
+  --white-alpha-12: rgb(255 255 255 / 12%);
+  --black-alpha-13: rgb(0 0 0 / 13%);
+  --rose-500: #ff7b9c;
 
-  /* Bordes y foco */
-  --color-border: #4d4563;
-  --color-focus: #e0a3d5;
+  /* Semánticos (Figma) */
+  --color-primary: light-dark(var(--purple-500), var(--purple-500));
+  --color-on-primary: light-dark(var(--snow-50), var(--snow-50));
+  --color-surface-variant: light-dark(var(--purple-500-alpha-8), var(--purple-500-alpha-30));
+  --color-on-surface: light-dark(var(--indigo-900), var(--snow-50));
+  --color-surface: light-dark(var(--neutral-white), var(--indigo-900));
+  --color-background: light-dark(var(--snow-50), var(--indigo-800));
+  --color-text-secondary: light-dark(var(--purple-500), var(--pink-200));
+  --color-hover-on-primary: light-dark(var(--white-alpha-12), var(--white-alpha-12));
+  --color-outline-active: light-dark(var(--purple-500), var(--pink-200));
+  --color-pressed-on-primary: light-dark(var(--black-alpha-13), var(--black-alpha-13));
+  --color-focus: light-dark(var(--indigo-900), var(--pink-200));
+  --color-outline: light-dark(var(--purple-300), var(--purple-300));
+  --color-on-secondary: light-dark(var(--purple-500), var(--pink-200));
+  --color-state-hover-soft: light-dark(var(--purple-500-alpha-8), var(--purple-300-alpha-15));
+  --color-on-secondary-active: light-dark(var(--indigo-900), var(--snow-50));
+  --color-state-pressed-strong: light-dark(var(--purple-500-alpha-15), var(--purple-500-alpha-30));
+  --color-state-hover: light-dark(var(--purple-500-alpha-8), var(--purple-500-alpha-30));
+  --color-state-pressed: light-dark(var(--purple-500-alpha-15), var(--purple-300-alpha-15));
+  --color-icon: light-dark(var(--purple-500), var(--purple-300));
+  --color-divider: light-dark(var(--purple-300-alpha-15), var(--indigo-900));
+  --color-background-auth: light-dark(var(--snow-50), var(--indigo-900));
+  --color-surface-auth: light-dark(var(--neutral-white), var(--purple-300-alpha-15));
+  --color-text-placeholder: color-mix(in srgb, var(--color-on-surface) 65%, transparent);
+  --color-input: light-dark(var(--neutral-white), var(--indigo-800));
+  --color-outline-accent: light-dark(var(--purple-300), var(--purple-500));
+  --color-surface-variant-mobile: light-dark(var(--purple-500-alpha-8), rgb(155 53 136 / 30.2%));
+  --color-icon-accent: light-dark(var(--purple-500), var(--pink-200));
+  --color-surface-auth-mobile: light-dark(var(--neutral-white), rgb(180 77 161 / 14.9%));
+  --color-brand-surface: light-dark(var(--indigo-900), transparent);
+  --color-error: var(--rose-500);
 
-  /* Texto */
-  --color-text: #ffffff;
-  --color-text-muted: #b8b2c8;
-
-  /* Feedback */
-  --color-error: #ff7b9c;
+  /* Alias de compatibilidad (preservan el aspecto oscuro actual) */
+  --color-bg: var(--color-surface);
+  --color-sidebar: var(--color-background);
+  --color-surface-raised: light-dark(var(--neutral-white), #362f49);
+  --color-panel: light-dark(#f3e6f1, #3e1e48);
+  --color-input-bg: var(--color-input);
+  --color-text: var(--color-on-surface);
+  --color-text-muted: var(--color-text-secondary);
+  --color-border: var(--color-outline);
+  --color-primary-hover: color-mix(in srgb, var(--color-primary) 82%, var(--snow-50));
+  --color-primary-active: color-mix(in srgb, var(--color-primary) 78%, var(--indigo-900));
+  --color-primary-disabled: color-mix(in srgb, var(--color-primary) 35%, var(--color-background));
 
   /* Radios */
   --radius-sm: 10px;
@@ -40,4 +80,12 @@
 
   /* Tipografía */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
