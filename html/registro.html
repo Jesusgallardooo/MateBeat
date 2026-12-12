@@ -8,26 +8,26 @@
     <meta name="description" content="Registrate en MateBeat.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
-    <main>
+<body class="auth-layout">
+    <main class="auth-layout__main">
 
-        <section>
+        <section class="auth-card">
 
-            <img src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="200" height="200">
-            <h1>Crear cuenta</h1>
-            <p>Únete a MateBeat para compartir tu música</p>
+            <img class="auth-card__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="200" height="200">
+            <h1 class="auth-card__title">Crear cuenta</h1>
+            <p class="auth-card__subtitle">Únete a MateBeat para compartir tu música</p>
 
-            <form action="#" method="post">
-                <label for="registro-usuario">Email/usuario</label>
-                <input type="text" name="usuario" id="registro-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" required>
+            <form class="auth-card__form" action="#" method="post">
+                <label class="field__label" for="registro-usuario">Email/usuario</label>
+                <input class="field__input" type="text" name="usuario" id="registro-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" required>
 
-                <label for="registro-password">Contraseña</label>
-                <input type="text" name="password" id="registro-password" placeholder="••••••••••" autocomplete="new-password" required>
+                <label class="field__label" for="registro-password">Contraseña</label>
+                <input class="field__input" type="text" name="password" id="registro-password" placeholder="••••••••••" autocomplete="new-password" required>
             
-                <button type="submit">¡Vamos!</button>
+                <button class="button button--primary button--full" type="submit">¡Vamos!</button>
             </form>
     
-            <p>¿Ya tienes cuenta? <a href="inicioSesion.html">Inicia sesión</a></p>
+            <p class="auth-card__footer">¿Ya tienes cuenta? <a class="auth-card__link" href="inicioSesion.html">Inicia sesión</a></p>
 
         </section>
 

@@ -1,72 +1,88 @@
 @use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
-body > header {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    padding: var(--space-4);
-    background-color: var(--color-sidebar);
-    border-bottom: 1px solid var(--color-border);
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-4);
+  background-color: var(--color-sidebar);
+  border-bottom: 1px solid var(--color-border);
 
-    @include from($bp-md) {
+  @include from($bp-md) {
     min-height: 100vh;
     padding: var(--space-6) var(--space-4);
     border-bottom: none;
     border-right: 1px solid var(--color-border);
-    }
+  }
+}
 
-    > a {
-    display: flex;
-    justify-content: center;
-    }
+.sidebar__brand {
+  display: flex;
+  justify-content: center;
+}
 
-    img {
-    width: 90px;
-    height: auto;
+.sidebar__logo {
+  width: 90px;
+  height: auto;
 
-    @include from($bp-md) {
-        width: 130px;
-        }
-    }
+  @include from($bp-md) {
+    width: 140px;
+  }
+}
 
-    nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+.sidebar__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 
-    @include from($bp-md) {
-        flex-direction: column;
-        }
-    }
+  @include from($bp-md) {
+    flex-direction: column;
+  }
+}
 
-    nav a {
-    display: flex;
-    align-items: center;
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    font-size: 0.95rem;
-    color: var(--color-text-muted);
-    transition: background-color 0.2s ease, color 0.2s ease;
+.sidebar__link {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-input-bg);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 
-    &:hover {
-        background-color: rgba(255, 255, 255, 0.06);
-        color: var(--color-text);
-    }
+  &:hover {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
 
-    &:focus-visible {
-        @include focus-ring;
-    }
+  &:focus-visible {
+    @include focus-ring;
+  }
 
-    &[aria-label="pagina-actual"],
-    &[aria-current="page"] {
-        background-color: var(--color-primary);
-        color: var(--color-text);
+  &:active {
+    background-color: var(--color-primary-active);
+    color: var(--color-text);
+  }
+}
 
-        &:hover {
-            background-color: var(--color-primary-hover);
-            }
-        }
-    }
+.sidebar__link--active,
+.sidebar__link[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
+
+  &:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-text);
+  }
+
+  &:active {
+    background-color: var(--color-primary-active);
+  }
 }

@@ -8,71 +8,71 @@
     <meta name="description" content="Consulta las dudas y los problemas con MateBeat">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
+<body class="app-layout">
     
-    <header>
+    <header class="sidebar">
 
-        <a href="menuPrincipal.html">
-            <img src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
         </a>
 
-        <nav aria-label="navegación principal">
-            <ul>
-                <li><a href="menuPrincipal.html">Inicio</a></li>
-                <li><a href="actividad.html">Actividad</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
-                <li><a href="ayuda.html" aria-label="pagina-actual">Ayuda</a></li>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link sidebar__link--active" href="ayuda.html" aria-label="pagina-actual">Ayuda</a></li>
             </ul>
         </nav>
 
     </header>
 
-    <main>
-        <h1>Centro de ayuda y contacto</h1>
+    <main class="app-layout__main help">
+        <h1 class="help__title">Centro de ayuda y contacto</h1>
 
-        <form action="#" method="get">
-            <label for="buscador-ayuda"></label>
-            <input type="search" id="buscador-ayuda" placeholder="¿Qué duda tienes sobre nosotros?">
+        <form class="search-bar" action="#" method="get">
+            <label class="visually-hidden" for="buscador-ayuda"></label>
+            <input class="search-bar__input" type="search" id="buscador-ayuda" placeholder="¿Qué duda tienes sobre nosotros?">
         </form>
 
-        <div>
-            <section aria-labelledby="titulo-preguntas-frecuentes">
-                <h2 id="titulo-preguntas-frecuentes"></h2>
+        <div class="help__content">
+            <section class="help-faq" aria-labelledby="titulo-preguntas-frecuentes">
+                <h2 class="help-faq__title" id="titulo-preguntas-frecuentes"></h2>
 
-                <ul>
-                    <li>
-                        <details>
-                            <summary>¿Qué es MateBeat?</summary>
-                            <p>MateBeat es una plataforma social para descubrir música, compartir playlists y conectar con amigos según tus gustos musicales.</p>                        </details>
+                <ul class="faq">
+                    <li class="faq__item-wrap">
+                        <details class="faq__item">
+                            <summary class="faq__question">¿Qué es MateBeat?</summary>
+                            <p class="faq__answer">MateBeat es una plataforma social para descubrir música, compartir playlists y conectar con amigos según tus gustos musicales.</p>                        </details>
                     </li>
-                    <li>
-                        <details>
-                            <summary>¿Cómo funcionan las recomendaciones y el feed principal?</summary>
-                            <p>El feed muestra canciones, álbumes y actividad reciente basada en tus escuchas semanales y en las interacciones de las personas a las que sigues.</p>
+                    <li class="faq__item-wrap">
+                        <details class="faq__item">
+                            <summary class="faq__question">¿Cómo funcionan las recomendaciones y el feed principal?</summary>
+                            <p class="faq__answer">El feed muestra canciones, álbumes y actividad reciente basada en tus escuchas semanales y en las interacciones de las personas a las que sigues.</p>
                         </details>
                     </li>
-                    <li>
-                        <details>
-                            <summary>¿Qué hago si una canción o un artista no aparece en la app?</summary>
-                            <p>Puedes enviarnos el nombre del artista o tema a través del formulario de contacto de esta misma página para que nuestro equipo lo revise.</p>
+                    <li class="faq__item-wrap">
+                        <details class="faq__item">
+                            <summary class="faq__question">¿Qué hago si una canción o un artista no aparece en la app?</summary>
+                            <p class="faq__answer">Puedes enviarnos el nombre del artista o tema a través del formulario de contacto de esta misma página para que nuestro equipo lo revise.</p>
                         </details>
                     </li>
                 </ul>
 
             </section>
 
-            <section aria-labelledby="titulo-contacto">
-                <h2 id="titulo-contacto">Formulario de contacto</h2>
+            <section class="contact-card" aria-labelledby="titulo-contacto">
+                <h2 class="contact-card__title" id="titulo-contacto">Formulario de contacto</h2>
 
-                <form action="#" method="post">
+                <form class="contact-card__form" action="#" method="post">
 
-                    <label for="contacto-asunto">Asunto:</label>
-                    <textarea name="asunto" id="contacto-asunto" placeholder="Escribe aquí tu asunto" required></textarea>
+                    <label class="field__label" for="contacto-asunto">Asunto:</label>
+                    <textarea class="field__input field__input--textarea" name="asunto" id="contacto-asunto" placeholder="Escribe aquí tu asunto" required></textarea>
 
-                    <label for="contacto-mensaje">Mensaje</label>
-                    <textarea name="mensaje" id="contacto-mensaje" placeholder="Escribe aquí tu mensaje" required></textarea>
+                    <label class="field__label" for="contacto-mensaje">Mensaje</label>
+                    <textarea class="field__input field__input--textarea" name="mensaje" id="contacto-mensaje" placeholder="Escribe aquí tu mensaje" required></textarea>
 
-                    <button type="submit">Enviar mensaje</button>
+                    <button class="button button--primary" type="submit">Enviar mensaje</button>
                 </form>
             </section>
         </div>

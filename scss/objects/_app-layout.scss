@@ -1,31 +1,35 @@
 @use "../settings/breakpoints" as *;
 @use "../tools/mixins" as *;
 
-body:has(> header) {
-    display: grid;
-    grid-template-columns: 1fr;
-    min-height: 100vh;
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
 
-    @include from($bp-md) {
-        grid-template-columns: 230px 1fr;
-    }
+  @include from($bp-md) {
+    grid-template-columns: 240px 1fr;
+  }
 }
 
-body:has(> header) > main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    padding: var(--space-5) var(--space-4);
+.app-layout__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-4);
+  min-width: 0;
 
-    @include from($bp-md) {
-        padding: var(--space-6) var(--space-8);
-    }
+  @include from($bp-md) {
+    padding: var(--space-6) var(--space-8);
+  }
 }
 
-// Pantallas sin barra lateral (acceso, registro y bienvenida)
-body:not(:has(> header)) > main {
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    padding: var(--space-6) var(--space-4);
+.auth-layout {
+  min-height: 100vh;
+}
+
+.auth-layout__main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-4);
 }

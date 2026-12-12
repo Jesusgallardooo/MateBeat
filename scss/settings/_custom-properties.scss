@@ -1,36 +1,43 @@
 :root {
-  /* 1. Paleta de superficies (fondos de Figma) */
-    --color-bg: #23273d;
-    --color-surface: #3a324b;
-    --color-panel: #3d2147;
-    --color-sidebar: #1c2033;
-    --color-input-bg: rgba(28, 32, 51, 0.45);
+  /* Superficies */
+  --color-bg: #1d1f33;
+  --color-sidebar: #25273d;
+  --color-surface: #362f49;
+  --color-panel: #3e1e48;
+  --color-input-bg: #26283e;
 
-  /* 2. Marca, bordes y estados */
-    --color-primary: #9b3588;
-    --color-primary-hover: #b3429e;
-    --color-border: #564a6d;
-    --color-error: #ff7b9c;
+  /* Marca y estados */
+  --color-primary: #9b3588;
+  --color-primary-hover: #b44da1;
+  --color-primary-active: #822871;
+  --color-primary-disabled: #4a294d;
 
-  /* 3. Texto */
-    --color-text: #ffffff;
-    --color-text-muted: #c4bed1;
+  /* Bordes y foco */
+  --color-border: #4d4563;
+  --color-focus: #e0a3d5;
 
-  /* 4. Escala de espaciado (múltiplos de 4px / 0.25rem) */
-  --space-1: 0.25rem;  // 4px
-  --space-2: 0.5rem;   // 8px
-  --space-3: 0.75rem;  // 12px
-  --space-4: 1rem;     // 16px
-  --space-5: 1.25rem;  // 20px
-  --space-6: 1.5rem;   // 24px
-  --space-8: 2rem;     // 32px
+  /* Texto */
+  --color-text: #ffffff;
+  --color-text-muted: #b8b2c8;
 
-  /* 5. Radios de borde */
-    --radius-sm: 10px;
-    --radius-md: 12px;
-    --radius-card: 16px;
-    --radius-pill: 999px;
+  /* Feedback */
+  --color-error: #ff7b9c;
 
-  /* 6. Tipografía */
-    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Radios */
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Tipografía */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }

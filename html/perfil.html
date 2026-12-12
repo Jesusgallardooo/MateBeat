@@ -8,67 +8,67 @@
     <meta name="description" content="Explora música, descubre recomendaciones y accede rápido a tu actividad en MateBeat.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
+<body class="app-layout">
     
-    <header>
+    <header class="sidebar">
 
-        <a href="menuPrincipal.html">
-            <img src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
         </a>
 
-        <nav aria-label="navegación principal">
-            <ul>
-                <li><a href="menuPrincipal.html">Inicio</a></li>
-                <li><a href="actividad.html">Actividad</a></li>
-                <li><a href="perfil.html" aria-label="pagina-actual">Perfil</a></li>
-                <li><a href="ayuda.html">Ayuda</a></li>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link sidebar__link--active" href="perfil.html" aria-label="pagina-actual">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="ayuda.html">Ayuda</a></li>
             </ul>
         </nav>
 
     </header>
 
-    <main>
+    <main class="app-layout__main profile">
         
-        <section aria-labelledby="nombre-perfil">
-            <img src="../assets/avatarPerfil.png" alt="">
+        <section class="profile-header" aria-labelledby="nombre-perfil">
+            <img class="profile-header__avatar" src="../assets/avatarPerfil.png" alt="">
 
-            <div>
-                <h1 id="nombre-perfil">[Nombre de usuario]</h1>
+            <div class="profile-header__info">
+                <h1 class="profile-header__name" id="nombre-perfil">[Nombre de usuario]</h1>
 
-                <ul>
-                    <li><a href="playlists.html">Playlists</a></li>
-                    <li><a href="artistas.html">Artistas</a></li>
-                    <li><a href="diario.html">Diario</a></li>
+                <ul class="tabs">
+                    <li class="tabs__item"><a class="tabs__link tabs__link--active" href="playlists.html">Playlists</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="artistas.html">Artistas</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="diario.html">Diario</a></li>
                 </ul>
             </div>
 
-            <dl>
-                <div>
-                    <dt>Seguidores</dt>
-                    <dd>148</dd>
+            <dl class="profile-header__stats">
+                <div class="profile-header__stat">
+                    <dt class="profile-header__stat-label">Seguidores</dt>
+                    <dd class="profile-header__stat-value">148</dd>
                 </div>
-                <div>
-                    <dt>Playlists</dt>
-                    <dd>8</dd>
+                <div class="profile-header__stat">
+                    <dt class="profile-header__stat-label">Playlists</dt>
+                    <dd class="profile-header__stat-value">8</dd>
                 </div>
             </dl>
         </section>
 
-        <section aria-label="Resumen muical">
-            <ul>
-                <li>
-                    <article>
-                        <h2>Playlists más escuchadas</h2>
+        <section class="profile-summary" aria-label="Resumen muical">
+            <ul class="profile-summary__grid">
+                <li class="profile-summary__item">
+                    <article class="panel-card">
+                        <h2 class="panel-card__title">Playlists más escuchadas</h2>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h2>Artistas favoritos</h2>
+                <li class="profile-summary__item">
+                    <article class="panel-card">
+                        <h2 class="panel-card__title">Artistas favoritos</h2>
                     </article>
                 </li>
-                <li>
-                    <article>
-                        <h2>Último resumen semanal</h2>
+                <li class="profile-summary__item">
+                    <article class="panel-card">
+                        <h2 class="panel-card__title">Último resumen semanal</h2>
                     </article>
                 </li>
             </ul>

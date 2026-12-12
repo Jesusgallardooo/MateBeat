@@ -8,62 +8,62 @@
     <meta name="description" content="Explora música, descubre recomendaciones y accede rápido a tu actividad en MateBeat.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
+<body class="app-layout">
     
-    <header>
+    <header class="sidebar">
 
-        <a href="menuPrincipal.html">
-            <img src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
         </a>
 
-        <nav aria-label="navegación principal">
-            <ul>
-                <li><a href="menuPrincipal.html" aria-label="pagina-actual">Inicio</a></li>
-                <li><a href="actividad.html">Actividad</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
-                <li><a href="ayuda.html">Ayuda</a></li>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link sidebar__link--active" href="menuPrincipal.html" aria-label="pagina-actual">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="ayuda.html">Ayuda</a></li>
             </ul>
         </nav>
 
     </header>
 
-    <main>
+    <main class="app-layout__main home">
 
-        <h1>¡Hola [Nombre de usuario]!</h1>
+        <h1 class="home__title">¡Hola [Nombre de usuario]!</h1>
 
-        <form action="#" method="get">
-            <label for="buscador-global"></label>
-            <input type="search" id="buscador-global" placeholder="Buscar canción, artista o amigo...">
+        <form class="search-bar" action="#" method="get">
+            <label class="visually-hidden" for="buscador-global"></label>
+            <input class="search-bar__input" type="search" id="buscador-global" placeholder="Buscar canción, artista o amigo...">
         </form>
 
-        <div>
-            <section aria-label="Musica e interacciones">
-                <p>Música e interacciones que podrían interesarte</p>
+        <div class="home__content">
+            <section class="home-panel" aria-label="Musica e interacciones">
+                <p class="home-panel__title">Música e interacciones que podrían interesarte</p>
             </section>
 
-            <section aria-labelledby="titulo-acceso-rapido">
-                <h2 id="titulo-acceso-rapido">Acceso rápido</h2>
+            <section class="quick-access" aria-labelledby="titulo-acceso-rapido">
+                <h2 class="quick-access__title" id="titulo-acceso-rapido">Acceso rápido</h2>
 
-                <ul>
-                    <li>
-                        <article>
-                            <h3>Amigos</h3>
+                <ul class="quick-access__grid">
+                    <li class="quick-access__item">
+                        <article class="card card--action">
+                            <h3 class="card__title">Amigos</h3>
                         </article>
                     </li>
-                    <li>
-                        <article>
-                            <h3>Reproducciones recientes</h3>
+                    <li class="quick-access__item">
+                        <article class="card card--action">
+                            <h3 class="card__title">Reproducciones recientes</h3>
                         </article>
                     </li>
-                    <li>
-                        <article>
-                            <h3>Diario de escucha</h3>
+                    <li class="quick-access__item">
+                        <article class="card card--action">
+                            <h3 class="card__title">Diario de escucha</h3>
                         </article>
                     </li>
-                    <li>
-                        <article>
-                            <h3>BackStage</h3>
-                            <p>Echa un vstazo a la opinion del resto de oyentes</p>
+                    <li class="quick-access__item">
+                        <article class="card card--action">
+                            <h3 class="card__title">BackStage</h3>
+                            <p class="card__text">Echa un vstazo a la opinion del resto de oyentes</p>
                         </article>
                     </li>
                 </ul>
