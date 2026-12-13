@@ -454,7 +454,11 @@
   }
   @media (width >= 48rem) {
     .sidebar {
-      min-height: 100vh;
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      overflow-y: auto;
       padding: var(--space-6) var(--space-4);
       border-bottom: none;
       border-right: var(--border-width-thin) solid var(--color-divider);
@@ -477,6 +481,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+    width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -487,10 +492,10 @@
     }
   }
   .sidebar__link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: var(--space-3) var(--space-4);
+    width: 100%;
+    padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-md);
     background-color: transparent;
     color: var(--color-text-secondary);
