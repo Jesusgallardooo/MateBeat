@@ -50,3 +50,15 @@
   --badge-fg: var(--color-on-secondary);
   --badge-border: var(--color-outline);
 }
+
+.badge--purple {
+  --badge-bg: var(--color-state-pressed-strong);
+  --badge-fg: var(--color-on-surface);
+  --badge-border: var(--color-outline-active);
+}
+
+.badge--mauve {
+  --badge-bg: var(--color-state-hover-soft);
+  --badge-fg: var(--color-text-secondary);
+  --badge-border: var(--color-outline);
+}
