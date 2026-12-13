@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Perfil · MateBeat</title>
-    <meta name="description" content="Explora música, descubre recomendaciones y accede rápido a tu actividad en MateBeat.">
+    <meta name="description" content="Tu perfil en MateBeat: playlists, artistas favoritos y resumen semanal.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body class="app-layout">
@@ -30,15 +30,16 @@
     <main class="app-layout__main profile">
         
         <section class="profile-header" aria-labelledby="nombre-perfil">
-            <img class="profile-header__avatar" src="../assets/avatarPerfil.png" alt="">
+            <img class="profile-header__avatar" src="../assets/avatarPerfil.png" alt="Avatar de Lucía">
 
             <div class="profile-header__info">
-                <h1 class="profile-header__name" id="nombre-perfil">[Nombre de usuario]</h1>
+                <p class="profile-header__eyebrow">Tu perfil</p>
+                <h1 class="profile-header__name" id="nombre-perfil">Lucía Martín</h1>
 
-                <ul class="tabs">
-                    <li class="tabs__item"><a class="tabs__link" href="playlists.html" aria-current="page">Playlists</a></li>
-                    <li class="tabs__item"><a class="tabs__link" href="artistas.html">Artistas</a></li>
-                    <li class="tabs__item"><a class="tabs__link" href="diario.html">Diario</a></li>
+                <ul class="tabs" aria-label="Secciones del perfil">
+                    <li class="tabs__item"><a class="tabs__link" href="perfil.html" aria-current="page">Playlists</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="actividad.html">Artistas</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="actividad.html">Diario</a></li>
                 </ul>
             </div>
 
@@ -54,21 +55,45 @@
             </dl>
         </section>
 
-        <section class="profile-summary" aria-label="Resumen muical">
+        <section class="profile-summary" aria-label="Resumen musical">
             <ul class="profile-summary__grid">
                 <li class="profile-summary__item">
                     <article class="panel-card">
-                        <h2 class="panel-card__title">Playlists más escuchadas</h2>
+                        <header class="panel-card__header">
+                            <p class="panel-card__eyebrow">Lo más sonado</p>
+                            <h2 class="panel-card__title">Playlists más escuchadas</h2>
+                        </header>
+                        <ul class="panel-card__list">
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Favoritas 2026</span><span class="panel-card__item-meta">32 canciones</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Indie para estudiar</span><span class="panel-card__item-meta">18 canciones</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Pop en español</span><span class="panel-card__item-meta">24 canciones</span></li>
+                        </ul>
                     </article>
                 </li>
                 <li class="profile-summary__item">
                     <article class="panel-card">
-                        <h2 class="panel-card__title">Artistas favoritos</h2>
+                        <header class="panel-card__header">
+                            <p class="panel-card__eyebrow">Este mes</p>
+                            <h2 class="panel-card__title">Artistas favoritos</h2>
+                        </header>
+                        <ul class="panel-card__list">
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Arde Bogotá</span><span class="badge">Top 1</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Lola Índigo</span><span class="badge">Top 2</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Judeline</span><span class="badge">Top 3</span></li>
+                        </ul>
                     </article>
                 </li>
                 <li class="profile-summary__item">
                     <article class="panel-card">
-                        <h2 class="panel-card__title">Último resumen semanal</h2>
+                        <header class="panel-card__header">
+                            <p class="panel-card__eyebrow">Semana 15</p>
+                            <h2 class="panel-card__title">Último resumen semanal</h2>
+                        </header>
+                        <ul class="panel-card__list">
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Minutos escuchados</span><span class="panel-card__item-meta">842 min</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Canción más repetida</span><span class="panel-card__item-meta">“La Salvación”</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Estado de ánimo</span><span class="panel-card__item-meta">Energía alta</span></li>
+                        </ul>
                     </article>
                 </li>
             </ul>

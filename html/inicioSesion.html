@@ -17,12 +17,18 @@
             <h1 class="auth-card__title">Inicia sesión</h1>
             <p class="auth-card__subtitle">¡Disfruta la música como nunca antes!</p>
 
-            <form class="auth-card__form" action="#" method="post">
-                <label class="field__label" for="login-usuario">Email/usuario</label>
-                <input class="field__input" type="text" name="usuario" id="login-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" required>
+            <form class="auth-card__form" action="menuPrincipal.html" method="get">
+                <div class="field">
+                    <label class="field__label" for="login-usuario">Email/usuario</label>
+                    <input class="field__input" type="text" name="usuario" id="login-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" aria-describedby="login-usuario-error" required>
+                    <p class="field__error" id="login-usuario-error">Introduce tu email o nombre de usuario.</p>
+                </div>
 
-                <label class="field__label" for="login-password">Contraseña</label>
-                <input class="field__input" type="password" name="password" id="login-password" placeholder="••••••••••" autocomplete="current-password" required>
+                <div class="field">
+                    <label class="field__label" for="login-password">Contraseña</label>
+                    <input class="field__input" type="password" name="password" id="login-password" placeholder="••••••••••" autocomplete="current-password" aria-describedby="login-password-error" required>
+                    <p class="field__error" id="login-password-error">Introduce tu contraseña para continuar.</p>
+                </div>
             
                 <button class="button button--primary button--full" type="submit">¡Vamos!</button>
             </form>

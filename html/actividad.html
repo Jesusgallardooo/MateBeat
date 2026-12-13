@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Actividad · MateBeat</title>
+    <meta name="description" content="Consulta la actividad musical reciente de tus amigos en MateBeat.">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="app-layout">
+    <header class="sidebar">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+        </a>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html" aria-current="page">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="ayuda.html">Ayuda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-layout__main activity">
+        <header class="activity__header">
+            <p class="activity__eyebrow">Tu círculo</p>
+            <h1 class="activity__title">Actividad reciente</h1>
+            <p class="activity__text">Lo que tus amigos están escuchando, guardando y comentando hoy.</p>
+        </header>
+
+        <section class="showcase" aria-labelledby="titulo-actividad-amigos">
+            <h2 class="showcase__title" id="titulo-actividad-amigos">Amigos</h2>
+            <ul class="feed-list">
+                <li class="feed-list__item">
+                    <article class="feed-item">
+                        <p class="feed-item__meta"><span class="badge badge--primary">Escuchando</span> Marta · hace 5 min</p>
+                        <h3 class="feed-item__title">“La Salvación” — Arde Bogotá</h3>
+                        <p class="feed-item__text">La añadió a <a class="feed-item__link" href="perfil.html">Favoritas 2026</a>.</p>
+                    </article>
+                </li>
+                <li class="feed-list__item">
+                    <article class="feed-item">
+                        <p class="feed-item__meta"><span class="badge badge--soft">Playlist</span> Dani · hace 20 min</p>
+                        <h3 class="feed-item__title">Creó la playlist “Indie para estudiar”</h3>
+                        <p class="feed-item__text">18 canciones para concentrarse sin distracciones.</p>
+                    </article>
+                </li>
+                <li class="feed-list__item">
+                    <article class="feed-item">
+                        <p class="feed-item__meta"><span class="badge">Diario</span> Sara · hace 1 h</p>
+                        <h3 class="feed-item__title">Registró cómo se sintió con “Noche de estudio”</h3>
+                        <p class="feed-item__text">Estado de ánimo: motivada. <a class="feed-item__link" href="ayuda.html">Ver cómo funciona el diario</a>.</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section class="showcase" aria-labelledby="titulo-recomendado-hoy">
+            <h2 class="showcase__title" id="titulo-recomendado-hoy">Recomendado para hoy</h2>
+            <div class="alert alert--info" role="status">
+                <div class="alert__content">
+                    <p class="alert__title">Tu resumen semanal está listo</p>
+                    <p class="alert__text">Has escuchado 842 minutos esta semana. Revisa tu perfil para ver tus artistas y playlists más repetidas.</p>
+                </div>
+            </div>
+            <p><a class="button button--primary" href="perfil.html">Ir a mi perfil</a></p>
+        </section>
+    </main>
+</body>
+</html>

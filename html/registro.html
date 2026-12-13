@@ -17,12 +17,18 @@
             <h1 class="auth-card__title">Crear cuenta</h1>
             <p class="auth-card__subtitle">Únete a MateBeat para compartir tu música</p>
 
-            <form class="auth-card__form" action="#" method="post">
-                <label class="field__label" for="registro-usuario">Email/usuario</label>
-                <input class="field__input" type="text" name="usuario" id="registro-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" required>
+            <form class="auth-card__form" action="menuPrincipal.html" method="get">
+                <div class="field">
+                    <label class="field__label" for="registro-usuario">Email/usuario</label>
+                    <input class="field__input" type="text" name="usuario" id="registro-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" aria-describedby="registro-usuario-error" required>
+                    <p class="field__error" id="registro-usuario-error">El email o usuario es obligatorio.</p>
+                </div>
 
-                <label class="field__label" for="registro-password">Contraseña</label>
-                <input class="field__input" type="text" name="password" id="registro-password" placeholder="••••••••••" autocomplete="new-password" required>
+                <div class="field">
+                    <label class="field__label" for="registro-password">Contraseña</label>
+                    <input class="field__input" type="password" name="password" id="registro-password" placeholder="••••••••••" autocomplete="new-password" aria-describedby="registro-password-error" required>
+                    <p class="field__error" id="registro-password-error">Crea una contraseña para tu cuenta.</p>
+                </div>
             
                 <button class="button button--primary button--full" type="submit">¡Vamos!</button>
             </form>

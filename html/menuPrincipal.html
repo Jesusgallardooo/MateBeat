@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <title>Menu principal · MateBeat</title>
-    
     <meta name="description" content="Explora música, descubre recomendaciones y accede rápido a tu actividad en MateBeat.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
@@ -30,16 +29,42 @@
 
     <main class="app-layout__main home">
 
-        <h1 class="home__title">¡Hola [Nombre de usuario]!</h1>
+        <h1 class="home__title">¡Hola, Lucía!</h1>
 
-        <form class="search-bar" action="#" method="get">
-            <label class="visually-hidden" for="buscador-global"></label>
-            <input class="search-bar__input" type="search" id="buscador-global" placeholder="Buscar canción, artista o amigo...">
+        <form class="search-bar" action="actividad.html" method="get">
+            <label class="visually-hidden" for="buscador-global">Buscar en MateBeat</label>
+            <input class="search-bar__input" type="search" id="buscador-global" name="q" placeholder="Buscar canción, artista o amigo...">
         </form>
 
         <div class="home__content">
-            <section class="home-panel" aria-label="Musica e interacciones">
-                <p class="home-panel__title">Música e interacciones que podrían interesarte</p>
+            <section class="home-panel" aria-labelledby="titulo-recomendaciones">
+                <div class="home-panel__content">
+                    <p class="home-panel__eyebrow">Para ti</p>
+                    <h2 class="home-panel__title" id="titulo-recomendaciones">Música e interacciones que podrían interesarte</h2>
+                    <ul class="feed-list">
+                        <li class="feed-list__item">
+                            <article class="feed-item">
+                                <p class="feed-item__meta"><span class="badge badge--primary">Nuevo</span> Recomendación</p>
+                                <h3 class="feed-item__title">“Noche de estudio” — Lola Índigo</h3>
+                                <p class="feed-item__text">Porque escuchaste pop español esta semana.</p>
+                            </article>
+                        </li>
+                        <li class="feed-list__item">
+                            <article class="feed-item">
+                                <p class="feed-item__meta">Actividad de amigos</p>
+                                <h3 class="feed-item__title">Marta añadió “La Salvación” a su playlist</h3>
+                                <p class="feed-item__text">Hace 12 min · Playlist <a class="feed-item__link" href="perfil.html">Favoritas 2026</a></p>
+                            </article>
+                        </li>
+                        <li class="feed-list__item">
+                            <article class="feed-item">
+                                <p class="feed-item__meta">Tendencia en tu círculo</p>
+                                <h3 class="feed-item__title">Arde Bogotá está sonando mucho entre tus amigos</h3>
+                                <p class="feed-item__text">5 reproducciones compartidas hoy.</p>
+                            </article>
+                        </li>
+                    </ul>
+                </div>
             </section>
 
             <section class="quick-access" aria-labelledby="titulo-acceso-rapido">
@@ -47,25 +72,28 @@
 
                 <ul class="quick-access__grid">
                     <li class="quick-access__item">
-                        <article class="card card--action">
+                        <a class="card card--action card--link" href="actividad.html">
                             <h3 class="card__title">Amigos</h3>
-                        </article>
+                            <p class="card__text">Mira lo que están escuchando ahora.</p>
+                        </a>
                     </li>
                     <li class="quick-access__item">
-                        <article class="card card--action">
+                        <a class="card card--action card--link" href="actividad.html">
                             <h3 class="card__title">Reproducciones recientes</h3>
-                        </article>
+                            <p class="card__text">Vuelve a tus últimas canciones.</p>
+                        </a>
                     </li>
                     <li class="quick-access__item">
-                        <article class="card card--action">
+                        <a class="card card--action card--link" href="perfil.html">
                             <h3 class="card__title">Diario de escucha</h3>
-                        </article>
+                            <p class="card__text">Registra cómo te hizo sentir la música.</p>
+                        </a>
                     </li>
                     <li class="quick-access__item">
-                        <article class="card card--action">
+                        <a class="card card--action card--link" href="ayuda.html">
                             <h3 class="card__title">BackStage</h3>
-                            <p class="card__text">Echa un vstazo a la opinion del resto de oyentes</p>
-                        </article>
+                            <p class="card__text">Echa un vistazo a la opinión del resto de oyentes.</p>
+                        </a>
                     </li>
                 </ul>
             </section>

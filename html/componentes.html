@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>Componentes · MateBeat</title>
+    <meta name="description" content="Catálogo de componentes del sistema de diseño de MateBeat.">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="app-layout">
+    <header class="sidebar">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+        </a>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="ayuda.html">Ayuda</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="componentes.html" aria-current="page">Componentes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="app-layout__main components-page">
+        <header class="components-page__header">
+            <div class="components-page__intro">
+                <p class="components-page__eyebrow">Sistema de diseño</p>
+                <h1 class="components-page__title">Catálogo de componentes</h1>
+                <p class="components-page__text">Variantes y estados de los componentes de MateBeat en un solo lugar.</p>
+            </div>
+            <button class="button button--secondary" type="button" id="theme-toggle" aria-pressed="false">Cambiar a modo claro</button>
+        </header>
+
+        <section class="showcase" aria-labelledby="showcase-botones">
+            <h2 class="showcase__title" id="showcase-botones">Botones</h2>
+            <div class="showcase__row">
+                <button class="button button--primary" type="button">Primario</button>
+                <button class="button button--secondary" type="button">Secundario</button>
+                <button class="button button--primary" type="button" disabled>Primario deshabilitado</button>
+                <a class="button button--secondary" href="menuPrincipal.html">Enlace como botón</a>
+            </div>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-badges">
+            <h2 class="showcase__title" id="showcase-badges">Badges y avisos</h2>
+            <div class="showcase__row">
+                <span class="badge badge--primary">Nuevo</span>
+                <span class="badge">Top 1</span>
+                <span class="badge badge--soft">Playlist pública</span>
+            </div>
+            <div class="alert alert--info" role="status">
+                <div class="alert__content">
+                    <p class="alert__title">Tu resumen semanal está listo</p>
+                    <p class="alert__text">Has escuchado 842 minutos esta semana. Revisa tu perfil para ver tus artistas favoritos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-campos">
+            <h2 class="showcase__title" id="showcase-campos">Campos de formulario</h2>
+            <form class="showcase__form" action="#" method="post">
+                <div class="field">
+                    <label class="field__label" for="demo-email">Email</label>
+                    <input class="field__input" type="email" id="demo-email" name="demo-email" placeholder="tucorreo@matebeat.com" aria-describedby="demo-email-error" required>
+                    <p class="field__error" id="demo-email-error">Introduce un email válido.</p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="demo-mensaje">Mensaje</label>
+                    <textarea class="field__input field__input--textarea" id="demo-mensaje" name="demo-mensaje" placeholder="Escribe un mensaje" aria-describedby="demo-mensaje-error" required></textarea>
+                    <p class="field__error" id="demo-mensaje-error">El mensaje es obligatorio.</p>
+                </div>
+                <div class="showcase__row">
+                    <button class="button button--primary" type="submit">Enviar</button>
+                    <p class="showcase__hint">Prueba el estado <code>:user-invalid</code> enviando vacío o saliendo de un campo requerido.</p>
+                </div>
+            </form>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-navegacion">
+            <h2 class="showcase__title" id="showcase-navegacion">Navegación y pestañas</h2>
+            <nav aria-label="Ejemplo de navegación">
+                <ul class="sidebar__list">
+                    <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html" aria-current="page">Inicio</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                    <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                </ul>
+            </nav>
+            <ul class="tabs" aria-label="Ejemplo de pestañas">
+                <li class="tabs__item"><a class="tabs__link" href="perfil.html" aria-current="page">Playlists</a></li>
+                <li class="tabs__item"><a class="tabs__link" href="actividad.html">Artistas</a></li>
+                <li class="tabs__item"><a class="tabs__link" href="actividad.html">Diario</a></li>
+            </ul>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-cards">
+            <h2 class="showcase__title" id="showcase-cards">Tarjetas</h2>
+            <ul class="quick-access__grid">
+                <li class="quick-access__item">
+                    <a class="card card--action card--link" href="actividad.html">
+                        <h3 class="card__title">Amigos</h3>
+                        <p class="card__text">Mira lo que están escuchando ahora.</p>
+                    </a>
+                </li>
+                <li class="quick-access__item">
+                    <article class="card">
+                        <p class="feed-item__meta"><span class="badge badge--primary">Nuevo</span> Recomendación</p>
+                        <h3 class="card__title">“Noche de estudio”</h3>
+                        <p class="card__text">Lola Índigo · Recomendada por tu actividad reciente.</p>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section class="showcase" aria-labelledby="showcase-faq">
+            <h2 class="showcase__title" id="showcase-faq">FAQ / acordeón</h2>
+            <ul class="faq">
+                <li class="faq__item-wrap">
+                    <details class="faq__item">
+                        <summary class="faq__question">¿Qué es MateBeat?</summary>
+                        <p class="faq__answer">MateBeat es una plataforma social para descubrir música y conectar con amigos.</p>
+                    </details>
+                </li>
+                <li class="faq__item-wrap">
+                    <details class="faq__item" open>
+                        <summary class="faq__question">¿Puedo guardar mi estado de ánimo?</summary>
+                        <p class="faq__answer">Sí. En el diario de escucha puedes registrar cómo te hizo sentir una canción.</p>
+                    </details>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var button = document.getElementById('theme-toggle');
+            var root = document.documentElement;
+            function currentTheme() {
+                return root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            }
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                var next = theme === 'dark' ? 'claro' : 'oscuro';
+                button.textContent = 'Cambiar a modo ' + next;
+                button.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+            }
+            applyTheme(currentTheme());
+            button.addEventListener('click', function () {
+                applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+            });
+        }());
+    </script>
+</body>
+</html>

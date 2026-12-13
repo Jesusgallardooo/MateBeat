@@ -36,6 +36,11 @@
   min-width: 0;
 }
 
+.profile-header__eyebrow {
+  font-size: var(--font-size-300);
+  color: var(--color-text-secondary);
+}
+
 .profile-header__name {
   font-size: var(--font-size-800);
 }

@@ -45,8 +45,9 @@
 }
 
 .sidebar__link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  min-height: 2.75rem;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background-color: transparent;

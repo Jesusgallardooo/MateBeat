@@ -8,11 +8,13 @@
   --button-bg-active: var(--color-state-pressed);
   --button-fg-disabled: var(--color-text-secondary);
   --button-border-disabled: var(--color-primary-disabled);
+  --button-bg-disabled: transparent;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-height: 2.75rem;
   padding: var(--space-3) var(--space-5);
   border: 1px solid var(--button-border);
   border-radius: var(--radius-pill);
@@ -44,7 +46,7 @@
 
   &:disabled,
   &[aria-disabled="true"] {
-    background-color: var(--button-bg-disabled, var(--button-bg));
+    background-color: var(--button-bg-disabled);
     border-color: var(--button-border-disabled);
     color: var(--button-fg-disabled);
     cursor: not-allowed;

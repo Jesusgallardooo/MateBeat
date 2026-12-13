@@ -12,13 +12,13 @@
 }
 
 .field__label {
-  font-size: 0.9rem;
+  font-size: var(--font-size-300);
   font-weight: 600;
   color: var(--color-text-secondary);
 }
 
 .field__input {
-  --field-min-height: auto;
+  --field-min-height: 2.75rem;
   --field-radius: var(--radius-pill);
   --field-resize: none;
 
@@ -52,6 +52,11 @@
   &:user-invalid {
     border-color: var(--color-error);
   }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
 }
 
 .field__input--textarea {
@@ -64,9 +69,14 @@
 }
 
 .field__error {
+  display: none;
   min-height: 1.25em;
   font-size: var(--font-size-300);
   color: var(--color-error);
+}
+
+.field:has(:user-invalid) .field__error {
+  display: block;
 }
 
 .search-bar {
@@ -75,6 +85,7 @@
 
 .search-bar__input {
   width: 100%;
+  min-height: 2.75rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-outline);
   border-radius: var(--radius-sm);
@@ -101,5 +112,10 @@
 
   &:user-invalid {
     border-color: var(--color-error);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
   }
 }

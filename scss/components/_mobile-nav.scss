@@ -19,7 +19,10 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
+  min-height: 2.75rem;
+  min-width: 2.75rem;
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--color-text-secondary);
@@ -36,10 +39,13 @@
   &:focus-visible {
     @include focus-ring;
   }
+
+  &:active {
+    background-color: var(--color-state-pressed);
+  }
 }
 
-.mobile-nav__link--active,
 .mobile-nav__link[aria-current="page"] {
   background-color: var(--color-primary);
-  color: var(--color-on-surface);
+  color: var(--color-on-primary);
 }
