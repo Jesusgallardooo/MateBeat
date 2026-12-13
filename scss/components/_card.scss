@@ -395,7 +395,9 @@
 
 .panel-card__list {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-3);
   margin: 0;
   padding: 0;

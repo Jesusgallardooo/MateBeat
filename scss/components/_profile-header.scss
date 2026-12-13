@@ -2,17 +2,19 @@
 @use "../tools/mixins" as *;
 
 .profile-header {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4);
+  justify-content: center;
+  gap: var(--space-5);
   padding: 0;
   background-color: transparent;
   border: 0;
 
   @include from($bp-md) {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--space-6);
+    justify-content: center;
+    gap: var(--space-8);
+    padding-inline: var(--space-6);
   }
 }
 
@@ -32,36 +34,40 @@
 .profile-header__info {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
   min-width: 0;
-}
-
-.profile-header__eyebrow {
-  font-size: var(--font-size-300);
-  color: var(--color-text-secondary);
+  text-align: center;
 }
 
 .profile-header__name {
   font-size: var(--font-size-800);
+  line-height: var(--line-height-snug);
+}
+
+.profile-header__handle {
+  font-size: var(--font-size-400);
+  color: var(--color-text-secondary);
 }
 
 .profile-header__stats {
-  grid-column: 1 / -1;
   display: flex;
-  gap: var(--space-8);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
   margin: 0;
 
   @include from($bp-md) {
-    grid-column: auto;
-    justify-self: end;
-    align-self: start;
+    justify-content: center;
   }
 }
 
 .profile-header__stat {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: var(--space-1);
+  text-align: center;
 }
 
 .profile-header__stat-label {
