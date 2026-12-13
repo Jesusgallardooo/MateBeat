@@ -24,6 +24,16 @@
   }
 }
 
+@media (width >= $bp-lg) and (height >= 44rem) {
+  .home {
+    min-height: 100dvh;
+    max-height: 100dvh;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    overflow: hidden;
+  }
+}
+
 .auth-layout {
   min-height: 100vh;
 }

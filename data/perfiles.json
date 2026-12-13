@@ -1,0 +1,38 @@
+{
+  "perfiles": [
+    {
+      "id": "1",
+      "nombre": "Lucía Martín",
+      "usuario": "@lucia.martin",
+      "seguidores": 148,
+      "playlists": 8,
+      "avatar": "assets/avatarPerfil.png",
+      "estado": "Escuchando “Café en la Ventana”",
+      "amigos": ["2", "3", "4", "5"]
+    },
+    {
+      "id": "2",
+      "nombre": "Marta",
+      "usuario": "@marta",
+      "estado": "Escuchando “La Falda”"
+    },
+    {
+      "id": "3",
+      "nombre": "Dani",
+      "usuario": "@dani",
+      "estado": "Guardó “Diluvio”"
+    },
+    {
+      "id": "4",
+      "nombre": "Sara",
+      "usuario": "@sara",
+      "estado": "Diario: “Sunday Morning Rain”"
+    },
+    {
+      "id": "5",
+      "nombre": "Jesús",
+      "usuario": "@jesusgallardoo",
+      "estado": "Escuchando “Código & Lluvia Lo-Fi”"
+    }
+  ]
+}

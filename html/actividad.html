@@ -27,32 +27,86 @@
         <header class="activity__header">
             <p class="activity__eyebrow">Tu círculo</p>
             <h1 class="activity__title">Actividad reciente</h1>
-            <p class="activity__text">Lo que tus amigos están escuchando, guardando y comentando hoy.</p>
+            <p class="activity__text">Lo que Marta, Dani y Sara están escuchando, guardando y comentando hoy.</p>
         </header>
 
-        <section class="showcase" aria-labelledby="titulo-actividad-amigos">
+        <section class="showcase" id="amigos" aria-labelledby="titulo-actividad-amigos">
             <h2 class="showcase__title" id="titulo-actividad-amigos">Amigos</h2>
             <ul class="feed-list">
                 <li class="feed-list__item">
                     <article class="feed-item">
-                        <p class="feed-item__meta"><span class="badge badge--primary">Escuchando</span> Marta · hace 5 min</p>
-                        <h3 class="feed-item__title">“La Salvación” — Arde Bogotá</h3>
-                        <p class="feed-item__text">La añadió a <a class="feed-item__link" href="perfil.html">Favoritas 2026</a>.</p>
+                        <p class="feed-item__meta"><span class="badge badge--primary">Escuchando</span> Marta · Hace 5 min</p>
+                        <h3 class="feed-item__title">Myke Towers — “La Falda”</h3>
+                        <p class="feed-item__text">La añadió a <a class="feed-item__link" href="perfil.html">Favoritas 2026</a> después de escucharla.</p>
                     </article>
                 </li>
                 <li class="feed-list__item">
                     <article class="feed-item">
-                        <p class="feed-item__meta"><span class="badge badge--soft">Playlist</span> Dani · hace 20 min</p>
-                        <h3 class="feed-item__title">Creó la playlist “Indie para estudiar”</h3>
-                        <p class="feed-item__text">18 canciones para concentrarse sin distracciones.</p>
+                        <p class="feed-item__meta"><span class="badge badge--soft">Guardada</span> Dani · Hace 18 min</p>
+                        <h3 class="feed-item__title">Rauw Alejandro — “Diluvio”</h3>
+                        <p class="feed-item__text">Añadida desde el álbum <em>Playa Saturno</em> a su playlist de reproducciones recientes.</p>
                     </article>
                 </li>
                 <li class="feed-list__item">
                     <article class="feed-item">
-                        <p class="feed-item__meta"><span class="badge">Diario</span> Sara · hace 1 h</p>
-                        <h3 class="feed-item__title">Registró cómo se sintió con “Noche de estudio”</h3>
-                        <p class="feed-item__text">Estado de ánimo: motivada. <a class="feed-item__link" href="ayuda.html">Ver cómo funciona el diario</a>.</p>
+                        <p class="feed-item__meta"><span class="badge">Diario</span> Sara · Hace 42 min</p>
+                        <h3 class="feed-item__title">Lofi Fruits Music — “Sunday Morning Rain”</h3>
+                        <p class="feed-item__text">Nueva entrada en su diario de escucha. <a class="feed-item__link" href="perfil.html#diario">Ver diario</a>.</p>
                     </article>
+                </li>
+            </ul>
+        </section>
+
+        <section class="showcase" id="reproducciones-recientes" aria-labelledby="titulo-reproducciones">
+            <h2 class="showcase__title" id="titulo-reproducciones">Reproducciones recientes</h2>
+            <ul class="track-list" role="list">
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">La Falda</h3>
+                        <p class="track-item__artist">Myke Towers · LVEU: Vive La Tuya... No La Mía</p>
+                    </div>
+                    <p class="track-item__meta">2:54 · Hace 5 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Diluvio</h3>
+                        <p class="track-item__artist">Rauw Alejandro · Playa Saturno</p>
+                    </div>
+                    <p class="track-item__meta">3:12 · Hace 18 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Sunday Morning Rain</h3>
+                        <p class="track-item__artist">Lofi Fruits Music · Chill Sundays</p>
+                    </div>
+                    <p class="track-item__meta">2:18 · Hace 42 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Café en la Ventana</h3>
+                        <p class="track-item__artist">Kupla · Kingdom in Blue</p>
+                    </div>
+                    <p class="track-item__meta">2:41 · Hace 1 hora</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Wake Up in the Sky</h3>
+                        <p class="track-item__artist">Gucci Mane, Bruno Mars, Kodak Black · Evil Genius</p>
+                    </div>
+                    <p class="track-item__meta">3:23 · Hace 2 horas</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1526218626217-dc65a29bb444?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">N.Y. State of Mind</h3>
+                        <p class="track-item__artist">Nas · Illmatic</p>
+                    </div>
+                    <p class="track-item__meta">4:54 · Hace 3 horas</p>
                 </li>
             </ul>
         </section>
@@ -62,10 +116,21 @@
             <div class="alert alert--info" role="status">
                 <div class="alert__content">
                     <p class="alert__title">Tu resumen semanal está listo</p>
-                    <p class="alert__text">Has escuchado 842 minutos esta semana. Revisa tu perfil para ver tus artistas y playlists más repetidas.</p>
+                    <p class="alert__text">Has escuchado 842 minutos esta semana. Tu canción más repetida es “La Falda” de Myke Towers.</p>
                 </div>
             </div>
-            <p><a class="button button--primary" href="perfil.html">Ir a mi perfil</a></p>
+            <p><a class="button button--primary" href="perfil.html#resumen">Ver resumen semanal</a></p>
+        </section>
+
+        <section class="showcase" id="backstage" aria-labelledby="titulo-backstage">
+            <h2 class="showcase__title" id="titulo-backstage">BackStage</h2>
+            <div class="alert alert--info" role="status">
+                <div class="alert__content">
+                    <p class="alert__title">Próximamente disponible</p>
+                    <p class="alert__text">Estamos preparando un espacio para compartir opiniones y descubrir lo que opina el resto de oyentes.</p>
+                </div>
+            </div>
+            <p><a class="button button--secondary" href="perfil.html">Mientras tanto, visita tu perfil</a></p>
         </section>
     </main>
 </body>

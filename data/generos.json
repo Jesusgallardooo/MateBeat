@@ -1,0 +1,36 @@
+{
+  "generosMusicales": [
+    {
+      "id": "1",
+      "nombre": "Urbana / Reguetón"
+    },
+    {
+      "id": "2",
+      "nombre": "Pop"
+    },
+    {
+      "id": "3",
+      "nombre": "Rap"
+    },
+    {
+      "id": "4",
+      "nombre": "Indie / Rock"
+    },
+    {
+      "id": "5",
+      "nombre": "Lo-Fi / Chill"
+    },
+    {
+      "id": "6",
+      "nombre": "Electrónica"
+    },
+    {
+      "id": "7",
+      "nombre": "Flamenco"
+    },
+    {
+      "id": "8",
+      "nombre": "Country"
+    }
+  ]
+}

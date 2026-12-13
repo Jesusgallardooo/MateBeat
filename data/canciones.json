@@ -1,0 +1,124 @@
+{
+  "canciones": [
+    {
+      "id": "1",
+      "titulo": "La Falda",
+      "artista": "Myke Towers",
+      "album": "LVEU: Vive La Tuya... No La Mía",
+      "duracion": "2:54",
+      "generoId": "1",
+      "escuchadaHace": "Hace 5 min",
+      "portada": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "2",
+      "titulo": "Diluvio",
+      "artista": "Rauw Alejandro",
+      "album": "Playa Saturno",
+      "duracion": "3:12",
+      "generoId": "1",
+      "escuchadaHace": "Hace 18 min",
+      "portada": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "3",
+      "titulo": "Sunday Morning Rain",
+      "artista": "Lofi Fruits Music",
+      "album": "Chill Sundays",
+      "duracion": "2:18",
+      "generoId": "5",
+      "escuchadaHace": "Hace 42 min",
+      "portada": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "4",
+      "titulo": "Café en la Ventana",
+      "artista": "Kupla",
+      "album": "Kingdom in Blue",
+      "duracion": "2:41",
+      "generoId": "5",
+      "escuchadaHace": "Hace 1 hora",
+      "portada": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "5",
+      "titulo": "Wake Up in the Sky",
+      "artista": "Gucci Mane, Bruno Mars, Kodak Black",
+      "album": "Evil Genius",
+      "duracion": "3:23",
+      "generoId": "3",
+      "escuchadaHace": "Hace 2 horas",
+      "portada": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "6",
+      "titulo": "N.Y. State of Mind",
+      "artista": "Nas",
+      "album": "Illmatic",
+      "duracion": "4:54",
+      "generoId": "3",
+      "escuchadaHace": "Hace 3 horas",
+      "portada": "https://images.unsplash.com/photo-1526218626217-dc65a29bb444?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "7",
+      "titulo": "Apocalypse",
+      "artista": "Cigarettes After Sex",
+      "album": "Cigarettes After Sex",
+      "duracion": "4:50",
+      "generoId": "4",
+      "escuchadaHace": "Ayer",
+      "portada": "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "8",
+      "titulo": "505",
+      "artista": "Arctic Monkeys",
+      "album": "Favourite Worst Nightmare",
+      "duracion": "4:13",
+      "generoId": "4",
+      "escuchadaHace": "Ayer",
+      "portada": "https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "9",
+      "titulo": "Entre Dos Aguas",
+      "artista": "Paco de Lucía",
+      "album": "Fuente y Caudal",
+      "duracion": "6:03",
+      "generoId": "7",
+      "escuchadaHace": "Ayer",
+      "portada": "https://images.unsplash.com/photo-1511192336575-5a79af67a629?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "10",
+      "titulo": "Midnight City",
+      "artista": "M83",
+      "album": "Hurry Up, We're Dreaming",
+      "duracion": "4:03",
+      "generoId": "6",
+      "escuchadaHace": "Hace 2 días",
+      "portada": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "11",
+      "titulo": "I Had Some Help",
+      "artista": "Post Malone, Morgan Wallen",
+      "album": "F-1 Trillion",
+      "duracion": "2:58",
+      "generoId": "8",
+      "escuchadaHace": "Hace 2 días",
+      "portada": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=300&q=80"
+    },
+    {
+      "id": "12",
+      "titulo": "Blinding Lights",
+      "artista": "The Weeknd",
+      "album": "After Hours",
+      "duracion": "3:20",
+      "generoId": "2",
+      "escuchadaHace": "Hace 3 días",
+      "portada": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=300&q=80"
+    }
+  ]
+}

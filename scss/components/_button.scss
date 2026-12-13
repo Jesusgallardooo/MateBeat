@@ -16,7 +16,7 @@
   gap: var(--space-2);
   min-height: 2.75rem;
   padding: var(--space-3) var(--space-5);
-  border: 1px solid var(--button-border);
+  border: var(--border-width-thin) solid var(--button-border);
   border-radius: var(--radius-pill);
   background-color: var(--button-bg);
   color: var(--button-fg);

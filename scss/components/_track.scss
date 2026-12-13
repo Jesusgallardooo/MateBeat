@@ -1,0 +1,58 @@
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: var(--border-width-thin) solid var(--color-divider);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-auth);
+}
+
+.track-item__cover {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.track-item__info {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.track-item__title {
+  overflow: hidden;
+  font-size: var(--font-size-400);
+  font-weight: 700;
+  color: var(--color-on-surface);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-item__artist {
+  overflow: hidden;
+  font-size: var(--font-size-300);
+  color: var(--color-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-item__meta {
+  margin-left: auto;
+  font-size: var(--font-size-300);
+  color: var(--color-text-secondary);
+  text-align: right;
+}

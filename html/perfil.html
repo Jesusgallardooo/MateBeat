@@ -30,16 +30,16 @@
     <main class="app-layout__main profile">
         
         <section class="profile-header" aria-labelledby="nombre-perfil">
-            <img class="profile-header__avatar" src="../assets/avatarPerfil.png" alt="Avatar de Lucía">
+            <img class="profile-header__avatar" src="../assets/avatarPerfil.png" alt="Avatar de [nombre de usuario]">
 
             <div class="profile-header__info">
                 <p class="profile-header__eyebrow">Tu perfil</p>
-                <h1 class="profile-header__name" id="nombre-perfil">Lucía Martín</h1>
+                <h1 class="profile-header__name" id="nombre-perfil">[nombre de usuario]</h1>
 
                 <ul class="tabs" aria-label="Secciones del perfil">
-                    <li class="tabs__item"><a class="tabs__link" href="perfil.html" aria-current="page">Playlists</a></li>
-                    <li class="tabs__item"><a class="tabs__link" href="actividad.html">Artistas</a></li>
-                    <li class="tabs__item"><a class="tabs__link" href="actividad.html">Diario</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="perfil.html#playlists" aria-current="page">Playlists</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="perfil.html#artistas">Artistas</a></li>
+                    <li class="tabs__item"><a class="tabs__link" href="perfil.html#diario">Diario</a></li>
                 </ul>
             </div>
 
@@ -58,45 +58,95 @@
         <section class="profile-summary" aria-label="Resumen musical">
             <ul class="profile-summary__grid">
                 <li class="profile-summary__item">
-                    <article class="panel-card">
+                    <article class="panel-card" id="playlists">
                         <header class="panel-card__header">
-                            <p class="panel-card__eyebrow">Lo más sonado</p>
+                            <p class="panel-card__eyebrow">Tus listas</p>
                             <h2 class="panel-card__title">Playlists más escuchadas</h2>
                         </header>
                         <ul class="panel-card__list">
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Favoritas 2026</span><span class="panel-card__item-meta">32 canciones</span></li>
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Indie para estudiar</span><span class="panel-card__item-meta">18 canciones</span></li>
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Pop en español</span><span class="panel-card__item-meta">24 canciones</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Pollo Largo</span><span class="panel-card__item-meta">139 canciones</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Código &amp; Lluvia Lo-Fi</span><span class="panel-card__item-meta">110 canciones</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">solo es domingo</span><span class="panel-card__item-meta">75 canciones</span></li>
                         </ul>
                     </article>
                 </li>
                 <li class="profile-summary__item">
-                    <article class="panel-card">
+                    <article class="panel-card" id="artistas">
                         <header class="panel-card__header">
                             <p class="panel-card__eyebrow">Este mes</p>
                             <h2 class="panel-card__title">Artistas favoritos</h2>
                         </header>
                         <ul class="panel-card__list">
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Arde Bogotá</span><span class="badge">Top 1</span></li>
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Lola Índigo</span><span class="badge">Top 2</span></li>
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Judeline</span><span class="badge">Top 3</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Myke Towers</span><span class="badge">Top 1</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Rauw Alejandro</span><span class="badge">Top 2</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Arctic Monkeys</span><span class="badge">Top 3</span></li>
                         </ul>
                     </article>
                 </li>
                 <li class="profile-summary__item">
-                    <article class="panel-card">
+                    <article class="panel-card" id="resumen">
                         <header class="panel-card__header">
                             <p class="panel-card__eyebrow">Semana 15</p>
                             <h2 class="panel-card__title">Último resumen semanal</h2>
                         </header>
                         <ul class="panel-card__list">
                             <li class="panel-card__list-item"><span class="panel-card__item-name">Minutos escuchados</span><span class="panel-card__item-meta">842 min</span></li>
-                            <li class="panel-card__list-item"><span class="panel-card__item-name">Canción más repetida</span><span class="panel-card__item-meta">“La Salvación”</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Canción más repetida</span><span class="panel-card__item-meta">“La Falda”</span></li>
+                            <li class="panel-card__list-item"><span class="panel-card__item-name">Género favorito</span><span class="panel-card__item-meta">Urbana / Reguetón</span></li>
                             <li class="panel-card__list-item"><span class="panel-card__item-name">Estado de ánimo</span><span class="panel-card__item-meta">Energía alta</span></li>
                         </ul>
                     </article>
                 </li>
             </ul>
+        </section>
+
+        <section class="showcase" aria-labelledby="titulo-escuchado-recientemente">
+            <h2 class="showcase__title" id="titulo-escuchado-recientemente">Escuchado recientemente</h2>
+            <ul class="track-list" role="list">
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">La Falda</h3>
+                        <p class="track-item__artist">Myke Towers · LVEU: Vive La Tuya... No La Mía</p>
+                    </div>
+                    <p class="track-item__meta">2:54 · Hace 5 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Diluvio</h3>
+                        <p class="track-item__artist">Rauw Alejandro · Playa Saturno</p>
+                    </div>
+                    <p class="track-item__meta">3:12 · Hace 18 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Sunday Morning Rain</h3>
+                        <p class="track-item__artist">Lofi Fruits Music · Chill Sundays</p>
+                    </div>
+                    <p class="track-item__meta">2:18 · Hace 42 min</p>
+                </li>
+                <li class="track-item">
+                    <img class="track-item__cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
+                    <div class="track-item__info">
+                        <h3 class="track-item__title">Café en la Ventana</h3>
+                        <p class="track-item__artist">Kupla · Kingdom in Blue</p>
+                    </div>
+                    <p class="track-item__meta">2:41 · Hace 1 hora</p>
+                </li>
+            </ul>
+        </section>
+
+        <section class="showcase" id="diario" aria-labelledby="titulo-diario">
+            <h2 class="showcase__title" id="titulo-diario">Diario de escucha</h2>
+            <div class="alert alert--info" role="status">
+                <div class="alert__content">
+                    <p class="alert__title">Próximamente disponible</p>
+                    <p class="alert__text">El diario completo estará disponible pronto. Última entrada registrada: “Sunday Morning Rain” · motivada.</p>
+                </div>
+            </div>
+            <p><a class="button button--secondary" href="#resumen">Ver resumen semanal</a></p>
         </section>
 
     </main>

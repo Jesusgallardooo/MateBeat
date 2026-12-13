@@ -22,7 +22,7 @@
   padding: var(--space-5);
   border-radius: var(--radius-card);
   background-color: var(--color-surface-auth);
-  border: 1px solid var(--color-outline);
+  border: var(--border-width-thin) solid var(--color-outline);
 }
 
 .help-faq__title {
@@ -47,7 +47,7 @@
 .faq__item {
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-variant);
-  border: 1px solid transparent;
+  border: var(--border-width-thin) solid transparent;
   overflow: hidden;
 }
 

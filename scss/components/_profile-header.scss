@@ -21,7 +21,7 @@
   height: var(--avatar-size-sm);
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--color-outline-active);
+  border: var(--border-width-strong) solid var(--color-outline-active);
 
   @include from($bp-md) {
     width: var(--avatar-size-lg);
