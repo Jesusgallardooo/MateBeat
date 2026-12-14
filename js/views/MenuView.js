@@ -10,6 +10,16 @@ import {
     mostrarEstadoError
 } from '../ui.js';
 
+function escaparHtml(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, (caracter) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[caracter]));
+}
+
 export class MenuView extends View {
     mount(container) {
         super.mount(container);
@@ -40,27 +50,59 @@ export class MenuView extends View {
 
                     <ul class="quick-access__grid" role="list">
                         <li class="quick-access__item">
-                            <a class="card card--action card--link" href="#/actividad">
+                            <a class="card card--action card--list card--link" href="#/actividad">
                                 <h3 class="card__title">Amigos</h3>
-                                <p class="card__text">Descubre qué está escuchando tu círculo.</p>
+                                <ul class="card__list" id="acceso-amigos" role="list">
+                                    <li class="card__list-item">
+                                        <div class="card__list-row">
+                                            <span class="card__list-body">
+                                                <span class="card__list-name">Cargando...</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </ul>
                             </a>
                         </li>
                         <li class="quick-access__item">
-                            <a class="card card--action card--link" href="#/perfil">
+                            <a class="card card--action card--list card--link" href="#/perfil">
                                 <h3 class="card__title">Reproducciones recientes</h3>
-                                <p class="card__text">Consulta los últimos temas que has escuchado.</p>
+                                <ul class="card__list" id="acceso-recientes" role="list">
+                                    <li class="card__list-item">
+                                        <div class="card__list-row">
+                                            <span class="card__list-body">
+                                                <span class="card__list-name">Cargando...</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </ul>
                             </a>
                         </li>
                         <li class="quick-access__item">
-                            <a class="card card--action card--link" href="#/perfil">
+                            <a class="card card--action card--list card--link" href="#/perfil">
                                 <h3 class="card__title">Playlists guardadas</h3>
-                                <p class="card__text">Accede rápidamente a tus listas favoritas.</p>
+                                <ul class="card__list" id="acceso-playlists" role="list">
+                                    <li class="card__list-item">
+                                        <div class="card__list-row">
+                                            <span class="card__list-body">
+                                                <span class="card__list-name">Cargando...</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </ul>
                             </a>
                         </li>
                         <li class="quick-access__item">
-                            <a class="card card--action card--link" href="#/actividad">
+                            <a class="card card--action card--list card--link" href="#/actividad">
                                 <h3 class="card__title">Actividad</h3>
-                                <p class="card__text">Mira lo que ha pasado recientemente en tu círculo.</p>
+                                <ul class="card__list" id="acceso-actividad" role="list">
+                                    <li class="card__list-item">
+                                        <div class="card__list-row">
+                                            <span class="card__list-body">
+                                                <span class="card__list-name">Cargando...</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </ul>
                             </a>
                         </li>
                     </ul>
@@ -77,6 +119,10 @@ export class MenuView extends View {
         const formBusqueda = container.querySelector('.search-bar');
         const contenedorFiltro = container.querySelector('#filtro-genero');
         const listadoMusica = container.querySelector('#listado-musica');
+        const listaAccesoAmigos = container.querySelector('#acceso-amigos');
+        const listaAccesoRecientes = container.querySelector('#acceso-recientes');
+        const listaAccesoPlaylists = container.querySelector('#acceso-playlists');
+        const listaAccesoActividad = container.querySelector('#acceso-actividad');
         const popUpDetalle = container.querySelector('#modal-detalle');
         const contenidoDetalle = container.querySelector('#contenido-detalle');
 
@@ -87,6 +133,8 @@ export class MenuView extends View {
         }
 
         let generosCargados = [];
+        let perfilesCargados = [];
+        let cancionesCargadas = [];
         let playlistsActivas = [];
         let generoSeleccionadoActual = '';
         let ordenSeleccionadoActual = '';
@@ -191,21 +239,157 @@ export class MenuView extends View {
             });
         }
 
+        const filaAcceso = (nombre, meta, badge) => `
+            <li class="card__list-item">
+                <div class="card__list-row">
+                    <span class="card__list-body">
+                        <span class="card__list-name">${escaparHtml(nombre)}</span>
+                        ${meta ? `<span class="card__list-meta">${escaparHtml(meta)}</span>` : ''}
+                    </span>
+                    ${badge ? `<span class="badge badge--compact badge--list">${escaparHtml(badge)}</span>` : ''}
+                </div>
+            </li>
+        `;
+
+        const pintarListaAcceso = (elemento, filas, vacio) => {
+            if (!elemento) {
+                return;
+            }
+
+            elemento.innerHTML = filas.length > 0 ? filas.join('') : filaAcceso(vacio, '', '');
+        };
+
+        const pintarErrorAcceso = () => {
+            for (const lista of [listaAccesoAmigos, listaAccesoRecientes, listaAccesoPlaylists, listaAccesoActividad]) {
+                pintarListaAcceso(lista, [], 'No disponible');
+            }
+        };
+
+        const obtenerEstadoPerfil = (perfil) => {
+            const estado = typeof perfil.estado === 'string' && perfil.estado.trim() !== ''
+                ? perfil.estado.trim()
+                : 'Escuchando “La Falda”';
+
+            if (estado.toLowerCase().startsWith('diario')) {
+                const coincidencia = estado.match(/[“"«]([^”"»]+)[”"»]/);
+                const titulo = coincidencia ? coincidencia[1] : 'una canción';
+                return `Compartió una reseña de “${titulo}”`;
+            }
+
+            return estado;
+        };
+
+        const obtenerBadgePerfil = (perfil) => {
+            const estado = typeof perfil.estado === 'string' && perfil.estado.trim() !== ''
+                ? perfil.estado.trim().toLowerCase()
+                : 'escuchando';
+
+            if (estado.startsWith('escuchando')) {
+                return 'Escuchando';
+            }
+
+            if (estado.startsWith('guardó') || estado.startsWith('guardo')) {
+                return 'Guardada';
+            }
+
+            if (estado.startsWith('diario')) {
+                return 'Reseña';
+            }
+
+            return 'Actividad';
+        };
+
+        const pintarAccesoRapido = () => {
+            const handleSesion = usuario ? `@${usuario.usuario}`.toLowerCase() : '';
+            const perfilActual = perfilesCargados.find((perfil) => {
+                return String(perfil.usuario || '').toLowerCase() === handleSesion;
+            });
+            let amigos;
+
+            if (perfilActual && Array.isArray(perfilActual.amigos)) {
+                amigos = perfilActual.amigos
+                    .map((id) => perfilesCargados.find((perfil) => String(perfil.id) === String(id)))
+                    .filter(Boolean);
+            } else {
+                amigos = perfilesCargados.filter((perfil) => {
+                    return String(perfil.usuario || '').toLowerCase() !== handleSesion;
+                });
+            }
+
+            amigos = amigos.slice(0, 4);
+            pintarListaAcceso(
+                listaAccesoAmigos,
+                amigos.map((perfil) => filaAcceso(
+                    perfil.nombre || 'Usuario',
+                    obtenerEstadoPerfil(perfil),
+                    perfil.usuario || '@usuario'
+                )),
+                'Sin amigos disponibles'
+            );
+
+            const recientes = cancionesCargadas.slice(0, 4);
+            pintarListaAcceso(
+                listaAccesoRecientes,
+                recientes.map((cancion) => filaAcceso(
+                    cancion.titulo || 'Canción',
+                    cancion.artista || '',
+                    cancion.duracion || '—'
+                )),
+                'Sin reproducciones'
+            );
+
+            const propias = playlistsActivas.filter((playlist) => {
+                return String(playlist.creador || '').toLowerCase() === handleSesion;
+            });
+            const resto = playlistsActivas.filter((playlist) => {
+                return String(playlist.creador || '').toLowerCase() !== handleSesion;
+            });
+            const playlistsAcceso = [...propias, ...resto].slice(0, 4);
+
+            pintarListaAcceso(
+                listaAccesoPlaylists,
+                playlistsAcceso.map((playlist) => filaAcceso(
+                    playlist.titulo || 'Playlist',
+                    `Por ${playlist.creador || '@usuario'} · ${playlist.numCanciones || 0} canciones`,
+                    playlist.generoTexto || 'Playlist'
+                )),
+                'Sin playlists guardadas'
+            );
+
+            const actividad = amigos.length > 0 ? amigos : perfilesCargados.slice(0, 4);
+            const filasActividad = actividad.map((perfil) => filaAcceso(
+                perfil.nombre || 'Usuario',
+                obtenerEstadoPerfil(perfil),
+                obtenerBadgePerfil(perfil)
+            ));
+
+            pintarListaAcceso(listaAccesoActividad, filasActividad, 'Sin actividad reciente');
+        };
+
         const iniciar = async () => {
             if (listadoMusica) {
                 mostrarEstadoCargando(listadoMusica, 'Cargando playlists...');
             }
 
             try {
-                generosCargados = await obtenerTodos('generosMusicales');
+                const [generos, perfiles, canciones] = await Promise.all([
+                    obtenerTodos('generosMusicales'),
+                    obtenerTodos('perfiles'),
+                    obtenerTodos('canciones')
+                ]);
+
+                if (container.isConnected === false || this.container === null) {
+                    return;
+                }
+
+                generosCargados = generos;
+                perfilesCargados = perfiles;
+                cancionesCargadas = canciones;
             } catch {
                 if (this.container !== null && listadoMusica) {
-                    mostrarEstadoError(listadoMusica, 'No se pudieron cargar los géneros desde json-server.');
+                    mostrarEstadoError(listadoMusica, 'No se pudieron cargar los datos del menú.');
                 }
-                return;
-            }
-
-            if (container.isConnected === false || this.container === null) {
+                pintarErrorAcceso();
                 return;
             }
 
@@ -222,6 +406,12 @@ export class MenuView extends View {
             }
 
             await cargarPlaylists();
+
+            if (container.isConnected === false || this.container === null) {
+                return;
+            }
+
+            pintarAccesoRapido();
         };
 
         iniciar();
