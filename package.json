@@ -1,0 +1,16 @@
+{
+    "name": "matebeat-dwec",
+    "version": "1.0.0",
+    "description": "Aplicación web social de música MateBeat - Proyecto SPA en JS",
+    "type": "module",
+    "scripts": {
+        "lint": "eslint js/",
+        "api": "json-server --watch db.json"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.4",
+        "eslint": "^9.39.4",
+        "globals": "^16.0.0",
+        "json-server": "^0.17.4"
+    }
+}
