@@ -1,4 +1,7 @@
 import { View } from './View.js';
+import { obtenerUsuarioSesion } from '../session.js';
+import { obtenerTodos } from '../almacen.js';
+import { mostrarEstadoCargando, mostrarEstadoError } from '../ui.js';
 
 export class PerfilView extends View {
     mount(container) {
@@ -10,22 +13,22 @@ export class PerfilView extends View {
                 <img class="profile-header__avatar" src="assets/avatarDefault.svg" alt="Avatar de usuario">
 
                 <div class="profile-header__info">
-                    <h1 class="profile-header__name" id="nombre-perfil">[nombre de usuario]</h1>
-                    <p class="profile-header__handle">@nombredeusuario</p>
+                    <h1 class="profile-header__name" id="nombre-perfil">Cargando perfil...</h1>
+                    <p class="profile-header__handle" id="handle-perfil"></p>
                 </div>
 
                 <dl class="profile-header__stats">
                     <div class="profile-header__stat">
                         <dt class="profile-header__stat-label">Seguidores</dt>
-                        <dd class="profile-header__stat-value">148</dd>
+                        <dd class="profile-header__stat-value" id="stat-seguidores">—</dd>
                     </div>
                     <div class="profile-header__stat">
                         <dt class="profile-header__stat-label">Seguidos</dt>
-                        <dd class="profile-header__stat-value">94</dd>
+                        <dd class="profile-header__stat-value" id="stat-seguidos">—</dd>
                     </div>
                     <div class="profile-header__stat">
                         <dt class="profile-header__stat-label">Playlists</dt>
-                        <dd class="profile-header__stat-value">8</dd>
+                        <dd class="profile-header__stat-value" id="stat-playlists">—</dd>
                     </div>
                 </dl>
             </section>
@@ -38,12 +41,7 @@ export class PerfilView extends View {
                                 <p class="panel-card__eyebrow">Tus listas</p>
                                 <h2 class="panel-card__title">Playlists más escuchadas</h2>
                             </header>
-                            <ul class="panel-card__list">
-                                <li class="panel-card__list-item"><span class="panel-card__item-name">Pollo Largo</span><span class="panel-card__item-meta">139 canciones</span></li>
-                                <li class="panel-card__list-item"><span class="panel-card__item-name">Código &amp; Lluvia Lo-Fi</span><span class="panel-card__item-meta">110 canciones</span></li>
-                                <li class="panel-card__list-item"><span class="panel-card__item-name">solo es domingo</span><span class="panel-card__item-meta">75 canciones</span></li>
-                                <li class="panel-card__list-item"><span class="panel-card__item-name">Esencia de El Barrio</span><span class="panel-card__item-meta">51 canciones</span></li>
-                            </ul>
+                            <ul class="panel-card__list" id="perfil-playlists"></ul>
                         </article>
                     </li>
                     <li class="profile-summary__item">
@@ -79,41 +77,119 @@ export class PerfilView extends View {
 
             <section class="showcase" aria-labelledby="titulo-escuchado-recientemente">
                 <h2 class="showcase__title" id="titulo-escuchado-recientemente">Escuchado recientemente</h2>
-                <ul class="track-list" role="list">
-                    <li class="track-item">
-                        <img class="track-item__cover" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
-                        <div class="track-item__info">
-                            <h3 class="track-item__title">La Falda</h3>
-                            <p class="track-item__artist">Myke Towers · LVEU: Vive La Tuya... No La Mía</p>
-                        </div>
-                        <p class="track-item__meta">2:54 · Hace 5 min</p>
-                    </li>
-                    <li class="track-item">
-                        <img class="track-item__cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
-                        <div class="track-item__info">
-                            <h3 class="track-item__title">Diluvio</h3>
-                            <p class="track-item__artist">Rauw Alejandro · Playa Saturno</p>
-                        </div>
-                        <p class="track-item__meta">3:12 · Hace 18 min</p>
-                    </li>
-                    <li class="track-item">
-                        <img class="track-item__cover" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
-                        <div class="track-item__info">
-                            <h3 class="track-item__title">Sunday Morning Rain</h3>
-                            <p class="track-item__artist">Lofi Fruits Music · Chill Sundays</p>
-                        </div>
-                        <p class="track-item__meta">2:18 · Hace 42 min</p>
-                    </li>
-                    <li class="track-item">
-                        <img class="track-item__cover" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="" width="56" height="56" loading="lazy">
-                        <div class="track-item__info">
-                            <h3 class="track-item__title">Café en la Ventana</h3>
-                            <p class="track-item__artist">Kupla · Kingdom in Blue</p>
-                        </div>
-                        <p class="track-item__meta">2:41 · Hace 1 hora</p>
-                    </li>
-                </ul>
+                <ul class="track-list" role="list" id="perfil-recientes"></ul>
             </section>
         `;
+
+        const nombrePerfil = container.querySelector('#nombre-perfil');
+        const handlePerfil = container.querySelector('#handle-perfil');
+        const statSeguidores = container.querySelector('#stat-seguidores');
+        const statSeguidos = container.querySelector('#stat-seguidos');
+        const statPlaylists = container.querySelector('#stat-playlists');
+        const listaPlaylists = container.querySelector('#perfil-playlists');
+        const listaRecientes = container.querySelector('#perfil-recientes');
+        const usuario = obtenerUsuarioSesion();
+
+        if (usuario) {
+            if (nombrePerfil) nombrePerfil.textContent = usuario.usuario;
+            if (handlePerfil) handlePerfil.textContent = `@${usuario.usuario}`;
+        }
+
+        const iniciar = async () => {
+            if (listaPlaylists) {
+                mostrarEstadoCargando(listaPlaylists, 'Cargando playlists...');
+            }
+
+            if (listaRecientes) {
+                mostrarEstadoCargando(listaRecientes, 'Cargando canciones...');
+            }
+
+            try {
+                const [perfiles, playlists, canciones] = await Promise.all([
+                    obtenerTodos('perfiles'),
+                    obtenerTodos('playlists'),
+                    obtenerTodos('canciones')
+                ]);
+
+                if (this.container === null || container.isConnected === false) {
+                    return;
+                }
+
+                const handleSesion = usuario ? `@${usuario.usuario}`.toLowerCase() : '';
+                const perfil = perfiles.find((elemento) => {
+                    return String(elemento.usuario || '').toLowerCase() === handleSesion;
+                });
+
+                if (nombrePerfil) {
+                    nombrePerfil.textContent = perfil && perfil.nombre ? perfil.nombre : usuario ? usuario.usuario : 'Invitado';
+                }
+
+                if (handlePerfil) {
+                    handlePerfil.textContent = perfil && perfil.usuario ? perfil.usuario : handleSesion || '@invitado';
+                }
+
+                const playlistsUsuario = playlists.filter((playlist) => {
+                    return String(playlist.creador || '').toLowerCase() === handleSesion;
+                });
+
+                if (statSeguidores) {
+                    statSeguidores.textContent = perfil && perfil.seguidores !== undefined ? perfil.seguidores : '—';
+                }
+
+                if (statSeguidos) {
+                    statSeguidos.textContent = perfil && Array.isArray(perfil.amigos) ? perfil.amigos.length : '—';
+                }
+
+                if (statPlaylists) {
+                    statPlaylists.textContent = perfil && perfil.playlists !== undefined
+                        ? perfil.playlists
+                        : playlistsUsuario.length;
+                }
+
+                if (listaPlaylists) {
+                    if (playlistsUsuario.length === 0) {
+                        listaPlaylists.innerHTML = '<li class="panel-card__list-item"><span class="panel-card__item-name">Todavía no tienes playlists.</span></li>';
+                    } else {
+                        listaPlaylists.innerHTML = playlistsUsuario.map((playlist) => `
+                            <li class="panel-card__list-item">
+                                <span class="panel-card__item-name">${playlist.titulo}</span>
+                                <span class="panel-card__item-meta">${playlist.numCanciones} canciones</span>
+                            </li>
+                        `).join('');
+                    }
+                }
+
+                if (listaRecientes) {
+                    if (canciones.length === 0) {
+                        listaRecientes.innerHTML = '<li class="track-item"><p class="track-item__artist">No hay canciones recientes.</p></li>';
+                    } else {
+                        listaRecientes.innerHTML = canciones.map((cancion) => `
+                            <li class="track-item">
+                                <img class="track-item__cover" src="${cancion.portada}" alt="" width="56" height="56" loading="lazy">
+                                <div class="track-item__info">
+                                    <h3 class="track-item__title">${cancion.titulo}</h3>
+                                    <p class="track-item__artist">${cancion.artista} · ${cancion.album}</p>
+                                </div>
+                                <p class="track-item__meta">${cancion.duracion} · ${cancion.escuchadaHace}</p>
+                            </li>
+                        `).join('');
+                    }
+                }
+            } catch {
+                if (this.container === null || container.isConnected === false) {
+                    return;
+                }
+
+                if (listaPlaylists) {
+                    mostrarEstadoError(listaPlaylists, 'No se pudieron cargar las playlists.');
+                }
+
+                if (listaRecientes) {
+                    mostrarEstadoError(listaRecientes, 'No se pudieron cargar las canciones.');
+                }
+            }
+        };
+
+        iniciar();
     }
 }

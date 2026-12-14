@@ -199,6 +199,64 @@ No se modifican `almacen.js`, `validacion.js`, `ui.js` ni el CSS.
 11. Probar con json-server apagado y comprobar el estado de error.
 12. Revisar que no hay errores en consola ni peticiones duplicadas al entrar y salir.
 
+## Quinto trozo: actividad, perfil, ayuda y accesos rápidos
+
+### Archivos y cambios
+
+- `js/views/ActividadView.js`:
+  - Carga en paralelo `perfiles`, `canciones` y `playlists` con `obtenerTodos`.
+  - Usa el usuario de la sesión en la barra “Tú hoy”.
+  - Construye la línea temporal a partir de los estados de `perfiles`, excluyendo el perfil del usuario logueado si coincide.
+  - Busca el título citado en canciones o playlists y muestra su portada y datos.
+  - Deriva la etiqueta visual del estado (escuchando, guardada o reseña).
+  - Si un perfil no trae `estado`, usa un estado y contenido por defecto sin romper la vista.
+  - Gestiona carga y error con `ui.js` y comprueba que la vista siga montada tras los `await`.
+- `js/views/PerfilView.js`:
+  - Carga `perfiles`, `playlists` y `canciones`.
+  - Obtiene el usuario de la sesión y busca su perfil por `@usuario`, con respaldo en los datos de sesión.
+  - Rellena cabecera y estadísticas.
+  - Filtra playlists por `creador` y pinta el panel de playlists del usuario.
+  - Pinta “Escuchado recientemente” con los datos de `canciones`.
+  - Mantiene “Artistas favoritos” y “Último resumen semanal” como bloques visuales estáticos.
+  - Usa estados de carga y error de `ui.js`.
+- `js/views/AyudaView.js`:
+  - Carga las normas desde `assets/ayuda.txt` con `obtenerTexto` y mantiene un texto de respaldo.
+  - Filtra las preguntas frecuentes al escribir en el buscador.
+  - Actualiza el contador de caracteres con `actualizarContadorCaracteres`.
+  - Valida el formulario con `validarCampoContacto` y `mostrarError`.
+  - Guarda el borrador del contacto en `localStorage` con la clave `datosContacto` (`nombre`, `email`, `telefono`, `prefiereLlamada`, `motivo`, `mensaje`) y lo carga al montar aunque json-server esté apagado.
+  - Envía el mensaje con `crear('mensajes', ...)`.
+  - Si el envío va bien, muestra confirmación, resetea el formulario y limpia el borrador; si falla, conserva datos y borrador.
+- `js/views/MenuView.js`:
+  - Convierte las tarjetas de “Acceso rápido” en enlaces con `card--link`:
+    - Amigos → `#/actividad`
+    - Reproducciones recientes → `#/perfil`
+    - Playlists guardadas → `#/perfil`
+    - Actividad → `#/actividad`
+
+No se modifican `almacen.js`, `validacion.js`, `ui.js`, el router, la sesión, los layouts ni el CSS.
+
+### Fuera de este trozo
+
+- Reproducir canciones o playlists.
+- Guardar playlists.
+- Las tarjetas y funcionalidades excluidas del menú.
+- Persistencia en archivo de los mensajes enviados: se crean con `crear('mensajes', ...)` en json-server y no sobreviven a un reinicio del servidor; el borrador sí sobrevive porque está en `localStorage`.
+
+### Pruebas manuales del quinto trozo
+
+1. `npm run lint`.
+2. Menú: comprobar que las cuatro tarjetas de “Acceso rápido” navegan a las rutas indicadas.
+3. Actividad: comprobar perfiles, canciones, portadas, etiquetas, usuario de sesión y ausencia de errores si falta `estado`.
+4. Perfil: comprobar nombre, handle, estadísticas, playlists del usuario y canciones recientes.
+5. Ayuda: comprobar normas, buscador de preguntas y contador de caracteres.
+6. Ayuda: escribir datos, recargar y comprobar que el formulario se rellena desde `localStorage`.
+7. Ayuda: apagar json-server, recargar y comprobar que el borrador sigue disponible.
+8. Ayuda: enviar con errores de validación y comprobar que no se envía nada.
+9. Ayuda: enviar un mensaje válido, comprobar `POST /mensajes`, confirmación y limpieza del borrador.
+10. Probar las tres vistas con json-server apagado.
+11. Revisar que no hay errores en consola ni listeners duplicados al entrar y salir.
+
 ## Cierre posterior del proyecto
 
 Antes de dar el proyecto por terminado:

@@ -1,4 +1,40 @@
 import { View } from './View.js';
+import { crear, obtenerTexto } from '../almacen.js';
+import { validarCampoContacto } from '../validacion.js';
+import { mostrarError, actualizarContadorCaracteres } from '../ui.js';
+
+const CLAVE_CONTACTO = 'datosContacto';
+
+function leerDatosContacto() {
+    try {
+        const texto = localStorage.getItem(CLAVE_CONTACTO);
+
+        if (texto === null) {
+            return null;
+        }
+
+        const datos = JSON.parse(texto);
+        return datos && typeof datos === 'object' ? datos : null;
+    } catch {
+        return null;
+    }
+}
+
+function guardarDatosContacto(datos) {
+    try {
+        localStorage.setItem(CLAVE_CONTACTO, JSON.stringify(datos));
+    } catch {
+        // El formulario sigue funcionando aunque localStorage no esté disponible.
+    }
+}
+
+function borrarDatosContacto() {
+    try {
+        localStorage.removeItem(CLAVE_CONTACTO);
+    } catch {
+        // Sin cambios si localStorage no está disponible.
+    }
+}
 
 export class AyudaView extends View {
     mount(container) {
@@ -26,7 +62,7 @@ export class AyudaView extends View {
 
                     <h2 class="help-faq__title" id="titulo-preguntas-frecuentes">Preguntas más frecuentes</h2>
 
-                    <ul class="faq">
+                    <ul class="faq" id="lista-faq">
                         <li class="faq__item-wrap">
                             <details class="faq__item">
                                 <summary class="faq__question">¿Qué es MateBeat?</summary>
@@ -105,14 +141,191 @@ export class AyudaView extends View {
         `;
 
         const searchForm = container.querySelector('.search-bar');
+        const buscadorAyuda = container.querySelector('#buscador-ayuda');
+        const faqItems = Array.from(container.querySelectorAll('#lista-faq .faq__item-wrap'));
+        const contenidoAyuda = container.querySelector('#contenido-ayuda-txt');
         const contactForm = container.querySelector('#form-contacto');
+        const inputNombre = container.querySelector('#contacto-nombre');
+        const inputEmail = container.querySelector('#contacto-email');
+        const inputTelefono = container.querySelector('#contacto-telefono');
+        const llamarOno = container.querySelector('#contacto-llamar');
+        const selectMotivo = container.querySelector('#contacto-motivo');
+        const textareaMensaje = container.querySelector('#contacto-mensaje');
+        const contadorMensaje = container.querySelector('#contador-mensaje');
+        const estadoServidor = container.querySelector('#estado-servidor');
 
         if (searchForm) {
-            searchForm.addEventListener('submit', (event) => event.preventDefault());
+            searchForm.addEventListener('submit', (evento) => evento.preventDefault());
         }
 
-        if (contactForm) {
-            contactForm.addEventListener('submit', (event) => event.preventDefault());
+        if (buscadorAyuda) {
+            buscadorAyuda.addEventListener('input', () => {
+                const texto = buscadorAyuda.value.trim().toLowerCase();
+
+                for (const item of faqItems) {
+                    const coincide = texto === '' || item.textContent.toLowerCase().includes(texto);
+                    item.hidden = !coincide;
+                }
+            });
         }
+
+        const cargarNormas = async () => {
+            if (!contenidoAyuda) {
+                return;
+            }
+
+            try {
+                const texto = await obtenerTexto('assets/ayuda.txt');
+
+                if (this.container !== null && container.isConnected !== false) {
+                    contenidoAyuda.textContent = texto;
+                }
+            } catch {
+                // Se mantiene el texto de respaldo del HTML.
+            }
+        };
+
+        if (contactForm) {
+            const campos = [inputNombre, inputEmail, inputTelefono, selectMotivo, textareaMensaje];
+            const camposModificados = {};
+
+            const actualizarContador = () => {
+                if (textareaMensaje && contadorMensaje) {
+                    actualizarContadorCaracteres(textareaMensaje, contadorMensaje);
+                }
+            };
+
+            const leerFormulario = () => ({
+                nombre: inputNombre ? inputNombre.value : '',
+                email: inputEmail ? inputEmail.value : '',
+                telefono: inputTelefono ? inputTelefono.value : '',
+                prefiereLlamada: Boolean(llamarOno && llamarOno.checked),
+                motivo: selectMotivo ? selectMotivo.value : '',
+                mensaje: textareaMensaje ? textareaMensaje.value : ''
+            });
+
+            const guardarBorrador = () => {
+                guardarDatosContacto(leerFormulario());
+            };
+
+            const datosGuardados = leerDatosContacto();
+
+            if (datosGuardados) {
+                if (inputNombre && typeof datosGuardados.nombre === 'string') {
+                    inputNombre.value = datosGuardados.nombre;
+                }
+
+                if (inputEmail && typeof datosGuardados.email === 'string') {
+                    inputEmail.value = datosGuardados.email;
+                }
+
+                if (inputTelefono && typeof datosGuardados.telefono === 'string') {
+                    inputTelefono.value = datosGuardados.telefono;
+                }
+
+                if (llamarOno && typeof datosGuardados.prefiereLlamada === 'boolean') {
+                    llamarOno.checked = datosGuardados.prefiereLlamada;
+                }
+
+                if (selectMotivo && typeof datosGuardados.motivo === 'string') {
+                    const existeMotivo = Array.from(selectMotivo.options).some((opcion) => opcion.value === datosGuardados.motivo);
+
+                    if (existeMotivo) {
+                        selectMotivo.value = datosGuardados.motivo;
+                    }
+                }
+
+                if (textareaMensaje && typeof datosGuardados.mensaje === 'string') {
+                    textareaMensaje.value = datosGuardados.mensaje;
+                }
+            }
+
+            actualizarContador();
+
+            contactForm.addEventListener('input', () => {
+                guardarBorrador();
+                actualizarContador();
+            });
+
+            contactForm.addEventListener('change', guardarBorrador);
+
+            if (llamarOno) {
+                llamarOno.addEventListener('change', () => {
+                    camposModificados[inputTelefono.id] = true;
+                    mostrarError(inputTelefono, validarCampoContacto(inputTelefono, llamarOno.checked));
+                });
+            }
+
+            for (const campo of campos) {
+                campo.addEventListener('blur', () => {
+                    camposModificados[campo.id] = true;
+                    mostrarError(campo, validarCampoContacto(campo, Boolean(llamarOno && llamarOno.checked)));
+                });
+
+                campo.addEventListener('input', () => {
+                    if (camposModificados[campo.id]) {
+                        mostrarError(campo, validarCampoContacto(campo, Boolean(llamarOno && llamarOno.checked)));
+                    }
+                });
+            }
+
+            contactForm.addEventListener('submit', async (evento) => {
+                evento.preventDefault();
+
+                let primerError = null;
+
+                for (const campo of campos) {
+                    camposModificados[campo.id] = true;
+                    const error = validarCampoContacto(campo, Boolean(llamarOno && llamarOno.checked));
+                    mostrarError(campo, error);
+
+                    if (error !== null && primerError === null) {
+                        primerError = campo;
+                    }
+                }
+
+                if (primerError !== null) {
+                    primerError.focus();
+                    return;
+                }
+
+                const datosMensaje = {
+                    nombre: inputNombre.value.trim(),
+                    email: inputEmail.value.trim(),
+                    telefono: inputTelefono.value.trim(),
+                    prefiereLlamada: Boolean(llamarOno && llamarOno.checked),
+                    motivo: selectMotivo.value,
+                    motivoTexto: selectMotivo.options[selectMotivo.selectedIndex].textContent,
+                    mensaje: textareaMensaje.value.trim(),
+                    fecha: new Date().toLocaleDateString('es-ES')
+                };
+
+                if (estadoServidor) {
+                    estadoServidor.textContent = 'Enviando mensaje...';
+                }
+
+                try {
+                    await crear('mensajes', datosMensaje);
+
+                    if (this.container === null || container.isConnected === false) {
+                        return;
+                    }
+
+                    contactForm.reset();
+                    borrarDatosContacto();
+                    actualizarContador();
+
+                    if (estadoServidor) {
+                        estadoServidor.textContent = 'Mensaje enviado correctamente.';
+                    }
+                } catch {
+                    if (this.container !== null && container.isConnected !== false && estadoServidor) {
+                        estadoServidor.textContent = 'Error al enviar el mensaje. Tus datos siguen en el formulario.';
+                    }
+                }
+            });
+        }
+
+        cargarNormas();
     }
 }

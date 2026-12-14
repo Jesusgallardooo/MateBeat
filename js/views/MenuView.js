@@ -40,28 +40,28 @@ export class MenuView extends View {
 
                     <ul class="quick-access__grid" role="list">
                         <li class="quick-access__item">
-                            <article class="card card--action">
+                            <a class="card card--action card--link" href="#/actividad">
                                 <h3 class="card__title">Amigos</h3>
                                 <p class="card__text">Descubre qué está escuchando tu círculo.</p>
-                            </article>
+                            </a>
                         </li>
                         <li class="quick-access__item">
-                            <article class="card card--action">
+                            <a class="card card--action card--link" href="#/perfil">
                                 <h3 class="card__title">Reproducciones recientes</h3>
                                 <p class="card__text">Consulta los últimos temas que has escuchado.</p>
-                            </article>
+                            </a>
                         </li>
                         <li class="quick-access__item">
-                            <article class="card card--action">
+                            <a class="card card--action card--link" href="#/perfil">
                                 <h3 class="card__title">Playlists guardadas</h3>
                                 <p class="card__text">Accede rápidamente a tus listas favoritas.</p>
-                            </article>
+                            </a>
                         </li>
                         <li class="quick-access__item">
-                            <article class="card card--action">
+                            <a class="card card--action card--link" href="#/actividad">
                                 <h3 class="card__title">Actividad</h3>
                                 <p class="card__text">Mira lo que ha pasado recientemente en tu círculo.</p>
-                            </article>
+                            </a>
                         </li>
                     </ul>
                 </section>
