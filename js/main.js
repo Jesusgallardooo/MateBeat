@@ -86,8 +86,7 @@ let ordenSeleccionadoActual = '';
 const popUpDetalle = document.querySelector('#modal-detalle');
 const contenidoDetalle = document.querySelector('#contenido-detalle');
 
-// Diseño estático de respaldo y portadas originales
-const imagenesDiseno = new Map();
+// Diseño estático de respaldo
 const playlistsDiseno = [];
 
 if (contenedor) {
@@ -108,7 +107,6 @@ if (contenedor) {
         const canciones = metaTexto.match(/(\d+)\s+canciones/i);
         const autor = metaTexto.match(/Por\s+([^\s·]+)/i);
 
-        imagenesDiseno.set(tituloTexto, src);
         playlistsDiseno.push({
             titulo: tituloTexto,
             creador: autor ? autor[1] : '',
@@ -133,26 +131,10 @@ function obtenerNombreGenero(generoId) {
 }
 
 function normalizarPlaylists(playlists) {
-    const portadas = Array.from(imagenesDiseno.values());
-    const usadas = new Set();
-
-    return playlists.map((playlist, indice) => {
-        let imagen = playlist.imagen && !usadas.has(playlist.imagen) ? playlist.imagen : null;
-
-        if (!imagen) {
-            imagen = portadas.find((portada) => !usadas.has(portada)) || portadas[indice % portadas.length] || '';
-        }
-
-        if (imagen) {
-            usadas.add(imagen);
-        }
-
-        return {
-            ...playlist,
-            generoTexto: obtenerNombreGenero(playlist.generoId),
-            imagen
-        };
-    });
+    return playlists.map((playlist) => ({
+        ...playlist,
+        generoTexto: obtenerNombreGenero(playlist.generoId)
+    }));
 }
 
 function generosDesdePlaylists(playlists) {
@@ -204,11 +186,11 @@ async function consultarPlaylistsServidor() {
     try {
         const playlists = await obtenerTodos('playlists', construirParametrosPlaylists());
         playlistsActivas = normalizarPlaylists(playlists).slice(0, 9);
-        pintarListaPlaylists(contenedor, playlistsActivas, generosCargados, imagenesDiseno);
+        pintarListaPlaylists(contenedor, playlistsActivas, generosCargados);
     } catch {
         if (playlistsDiseno.length > 0) {
             playlistsActivas = playlistsDiseno.slice(0, 9);
-            pintarListaPlaylists(contenedor, playlistsActivas, generosCargados, imagenesDiseno);
+            pintarListaPlaylists(contenedor, playlistsActivas, generosCargados);
         } else {
             mostrarEstadoError(contenedor, 'No se pudieron cargar las playlists desde json-server.');
         }
@@ -273,6 +255,25 @@ if (contenedor) {
     }
 }
 
+async function cargarGeneros() {
+    try {
+        return await obtenerTodos('generosMusicales');
+    } catch {
+        try {
+            const respuesta = await fetch(new URL('../data/generos.json', import.meta.url));
+
+            if (!respuesta.ok) {
+                throw new Error(`Error ${respuesta.status}`);
+            }
+
+            const datos = await respuesta.json();
+            return Array.isArray(datos.generosMusicales) ? datos.generosMusicales : [];
+        } catch {
+            return generosDesdePlaylists(playlistsDiseno);
+        }
+    }
+}
+
 async function iniciarMenuPrincipal() {
     const tieneDisenoEstatico = contenedor.querySelector('.card--playlist') !== null;
 
@@ -280,11 +281,7 @@ async function iniciarMenuPrincipal() {
         mostrarEstadoCargando(contenedor, 'Cargando playlists...');
     }
 
-    try {
-        generosCargados = await obtenerTodos('generosMusicales');
-    } catch {
-        generosCargados = generosDesdePlaylists(playlistsDiseno);
-    }
+    generosCargados = await cargarGeneros();
 
     inicializarFiltros();
     await consultarPlaylistsServidor();

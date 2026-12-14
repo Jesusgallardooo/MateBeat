@@ -82,11 +82,15 @@ export function pintarSelectOrden(contenedor, alCambiar) {
     contenedor.appendChild(select);
 }
 
-function crearTarjetaPlaylist(playlist, generos, imagen) {
+function textoGenero(playlist, generos) {
+    return playlist.generoTexto || obtenerGenero(generos, playlist.generoId);
+}
+
+function crearTarjetaPlaylist(playlist, generos) {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'card card--playlist';
 
-    const portadaUrl = imagen || playlist.imagen;
+    const portadaUrl = playlist.imagen || playlist.portada;
 
     if (portadaUrl) {
         const portada = document.createElement('img');
@@ -102,9 +106,11 @@ function crearTarjetaPlaylist(playlist, generos, imagen) {
     const info = document.createElement('div');
     info.className = 'card__content card__content--compact';
 
+    const generoTexto = textoGenero(playlist, generos);
+
     const genero = document.createElement('span');
     genero.className = 'badge badge--compact';
-    genero.textContent = obtenerGenero(generos, playlist.generoId);
+    genero.textContent = generoTexto;
 
     const titulo = document.createElement('h3');
     titulo.className = 'card__title card__title--compact';
@@ -114,14 +120,14 @@ function crearTarjetaPlaylist(playlist, generos, imagen) {
     detalle.className = 'card__meta card__meta--compact';
     const autor = document.createElement('strong');
     autor.textContent = playlist.creador;
-    detalle.append('Por ', autor, ` · ${playlist.numCanciones} canciones`);
+    detalle.append('Por ', autor, ` · ${playlist.numCanciones} canciones · ${generoTexto}`);
 
     info.append(genero, titulo, detalle);
     tarjeta.appendChild(info);
     return tarjeta;
 }
 
-export function pintarListaPlaylists(contenedor, playlists, generos, imagenes = null) {
+export function pintarListaPlaylists(contenedor, playlists, generos) {
     limpiar(contenedor);
 
     if (playlists.length === 0) {
@@ -131,18 +137,9 @@ export function pintarListaPlaylists(contenedor, playlists, generos, imagenes = 
         return;
     }
 
-    const portadas = imagenes instanceof Map ? Array.from(imagenes.values()) : [];
-    let indice = 0;
-
     // El menú principal queda siempre en una cuadrícula simétrica de 3x3.
     for (const playlist of playlists.slice(0, 9)) {
-        let portada = playlist.imagen || null;
-
-        if (!portada && portadas.length > 0) {
-            portada = portadas[indice % portadas.length];
-        }
-
-        const tarjeta = crearTarjetaPlaylist(playlist, generos, portada);
+        const tarjeta = crearTarjetaPlaylist(playlist, generos);
         const elemento = contenedor.tagName === 'UL' || contenedor.tagName === 'OL'
             ? document.createElement('li')
             : tarjeta;
@@ -153,13 +150,12 @@ export function pintarListaPlaylists(contenedor, playlists, generos, imagenes = 
         }
 
         contenedor.appendChild(elemento);
-        indice += 1;
     }
 }
 
 function crearDetallesPlaylist(modal, playlist, generos) {
     const contenedorDetalles = document.createElement('div');
-    const genero = obtenerGenero(generos, playlist.generoId);
+    const genero = textoGenero(playlist, generos);
 
     const cabecera = document.createElement('div');
     cabecera.className = 'detalle-cabecera';
@@ -213,10 +209,12 @@ function crearDetallesPlaylist(modal, playlist, generos) {
 
     contenedorDetalles.appendChild(cabecera);
 
-    if (playlist.imagen) {
+    const portadaUrl = playlist.imagen || playlist.portada;
+
+    if (portadaUrl) {
         const portada = document.createElement('img');
         portada.className = 'detalle-portada';
-        portada.src = playlist.imagen;
+        portada.src = portadaUrl;
         portada.alt = `Portada de ${playlist.titulo}`;
         portada.loading = 'lazy';
         contenedorDetalles.appendChild(portada);
