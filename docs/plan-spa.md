@@ -119,6 +119,86 @@ No se modifican `almacen.js`, `validacion.js`, `ui.js` ni el CSS.
 9. Intentar guardar como ruta pendiente una ruta inexistente: no debe usarse como destino tras el login.
 10. Pasar `npm run lint`.
 
+## Tercer trozo: registro real de usuarios
+
+### Archivo y cambios
+
+- `js/views/RegistroView.js`: conecta el formulario real de registro.
+  - Reutiliza `validarCampoRegistro()` de `validacion.js` y `mostrarError()` de `ui.js`.
+  - Valida en `blur`, `input` y `submit`.
+  - Antes de crear el usuario, comprueba con `obtenerTodos('usuarios', ...)` si ya existe el mismo `usuario` o el mismo `email`.
+  - Si existe un duplicado, muestra el error en su campo y no crea el usuario.
+  - Si todo es válido, crea el usuario con `crear('usuarios', datosUsuario)` de `almacen.js`.
+  - Solo envía `usuario`, `email`, `fechaNacimiento` y `condiciones`; las contraseñas se validan pero no se guardan.
+  - Si la API falla, conserva los datos del formulario y muestra el error.
+  - Tras crear la cuenta correctamente, navega a `#/login`.
+- No se modifican `almacen.js`, `validacion.js`, `ui.js`, el router, la sesión ni el CSS.
+
+### Fuera de este trozo
+
+- No hay auto-login: después del registro se pasa por `#/login`.
+- El menú completo con playlists, filtros y modal.
+- El contenido definitivo de actividad, perfil y ayuda.
+
+### Pruebas manuales del tercer trozo
+
+1. Enviar el registro vacío y comprobar los errores de cada campo.
+2. Probar email inválido, contraseña débil, contraseñas distintas, fecha futura y condiciones sin marcar.
+3. Intentar registrar un usuario que ya existe: debe mostrar el error en el campo usuario.
+4. Intentar registrar un correo que ya existe: debe mostrar el error en el campo email.
+5. Registrar un usuario temporal válido:
+   - comprobar que se crea con `POST /usuarios`;
+   - comprobar que aparece en `GET /usuarios`;
+   - comprobar que se persiste en `data/usuarios.json`;
+   - comprobar que no se guarda contraseña;
+   - comprobar que redirige a `#/login`;
+   - iniciar sesión con ese usuario para verificar que registro y login encajan.
+6. Probar con json-server apagado y comprobar que se muestra el error sin perder el formulario.
+7. Borrar el usuario temporal de prueba de `data/usuarios.json` y verificar que el archivo vuelve a contener solo los usuarios originales.
+8. Pasar `npm run lint`.
+
+## Cuarto trozo: menú principal completo
+
+### Archivo y cambios
+
+- `js/views/MenuView.js`: monta el menú completo dentro de la SPA reutilizando `almacen.js`, `ui.js` y el CSS actual.
+  - Pinta el saludo con el usuario de la sesión.
+  - Mantiene el buscador global y la columna de “Acceso rápido” como contenido estático sin enlaces ni acciones.
+  - Añade `#filtro-genero` para los selectores de género y orden.
+  - Añade `#listado-musica` como cuadrícula de playlists.
+  - Añade `<dialog id="modal-detalle">` con `#contenido-detalle`.
+  - Carga géneros con `obtenerTodos('generosMusicales')` y los pinta con `pintarSelectGeneros()` y `pintarSelectOrden()`.
+  - Carga playlists con `obtenerTodos('playlists')`, normaliza `generoTexto` y muestra como máximo 9 con `pintarListaPlaylists()`, usando la portada propia de cada playlist.
+  - Filtro por género, orden y búsqueda lanzan peticiones HTTP reales con `URLSearchParams`: `generoId`, `_sort`, `_order` y `q`.
+  - Usa un contador de solicitudes para que una respuesta antigua no sobrescriba una más reciente.
+  - Abre el modal mediante delegación de eventos en `#listado-musica` usando `mostrarDetallesPlaylist()`, y lo cierra con su botón o pulsando fuera.
+  - Controla carga, lista vacía y error con `mostrarEstadoCargando()`, `pintarListaPlaylists()` y `mostrarEstadoError()` de `ui.js`.
+  - Sin listeners globales; después de cada `await` comprueba que la vista sigue montada.
+- No se modifican `almacen.js`, `validacion.js`, `ui.js`, el router, la sesión, los layouts ni el CSS.
+
+### Fuera de este trozo
+
+- Reproducir canciones o playlists.
+- Guardar playlists.
+- Enlaces, botones o acciones dentro de “Acceso rápido”.
+- Las vistas de actividad, perfil y ayuda.
+- El backend, los JSON, el store global, la carpeta de componentes y el borrado de los HTML antiguos.
+
+### Pruebas manuales del cuarto trozo
+
+1. Pasar `npm run lint`.
+2. Iniciar sesión y entrar en `#/menu`.
+3. Comprobar que se muestran 9 tarjetas, con sus imágenes y géneros, en cuadrícula 3×3.
+4. Filtrar por género y comprobar la petición con `generoId`.
+5. Ordenar por likes, canciones y título y comprobar `_sort` y `_order`.
+6. Buscar texto y comprobar la petición con `q`.
+7. Probar una búsqueda sin resultados.
+8. Abrir el modal en varias tarjetas y comprobar foto y datos.
+9. Cerrar el modal con su botón y pulsando fuera.
+10. Refrescar en `#/menu` y comprobar que la sesión y el layout se mantienen.
+11. Probar con json-server apagado y comprobar el estado de error.
+12. Revisar que no hay errores en consola ni peticiones duplicadas al entrar y salir.
+
 ## Cierre posterior del proyecto
 
 Antes de dar el proyecto por terminado:
