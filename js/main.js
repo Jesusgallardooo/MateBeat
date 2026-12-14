@@ -22,10 +22,6 @@ import {
 } from './almacen.js';
 import { validarCampoRegistro, validarCampoContacto, validarCampoLogin } from './validacion.js';
 
-// regex del archivo de validacion
-const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
 // Sesión simulada con sessionStorage
 const CLAVE_SESION = 'usuarioActivo';
 
@@ -67,14 +63,6 @@ function obtenerDatosContacto(){
     }catch{
         return null
     }
-}
-
-function guardarDatosContacto(nombre, email){
-    const datos =   {
-        nombre: nombre,
-        email: REGEX_EMAIL.test(email)
-    };
-    localStorage.setItem(USUARIO_CONTACTO, JSON.stringify(datos))
 }
 
 // Vista Principal: playlists y géneros desde data/playlist.json
