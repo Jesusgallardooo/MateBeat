@@ -1,4 +1,7 @@
 import { View } from './View.js';
+import { validarCampoRegistro } from '../validacion.js';
+import { mostrarError } from '../ui.js';
+import { obtenerTodos, crear } from '../almacen.js';
 
 export class RegistroView extends View {
     mount(container) {
@@ -10,7 +13,7 @@ export class RegistroView extends View {
                 <h1 class="auth-card__title" id="titulo-registro">Crear cuenta</h1>
                 <p class="auth-card__subtitle">Únete a MateBeat para compartir tu música</p>
 
-                <form class="auth-card__form" id="form-registro" action="#/menu" method="get" novalidate>
+                <form class="auth-card__form" id="form-registro" action="#/login" method="get" novalidate>
                     <p class="auth-card__footer" id="estado-servidor" role="status"></p>
 
                     <div class="field">
@@ -60,8 +63,128 @@ export class RegistroView extends View {
 
         const form = container.querySelector('#form-registro');
 
-        if (form) {
-            form.addEventListener('submit', (event) => event.preventDefault());
+        if (!form) {
+            return;
         }
+
+        const inputUsuario = container.querySelector('#registro-usuario');
+        const inputEmail = container.querySelector('#registro-email');
+        const inputPassword = container.querySelector('#registro-password');
+        const inputRepetir = container.querySelector('#registro-repetir-password');
+        const inputFecha = container.querySelector('#registro-fecha');
+        const inputCondiciones = container.querySelector('#registro-condiciones');
+        const estadoServidor = container.querySelector('#estado-servidor');
+
+        const campos = [
+            inputUsuario,
+            inputEmail,
+            inputPassword,
+            inputRepetir,
+            inputFecha,
+            inputCondiciones
+        ];
+        const camposModificados = {};
+
+        for (const campo of campos) {
+            campo.addEventListener('blur', () => {
+                camposModificados[campo.id] = true;
+                mostrarError(campo, validarCampoRegistro(campo, inputPassword.value, false));
+            });
+
+            campo.addEventListener('input', () => {
+                if (camposModificados[campo.id]) {
+                    mostrarError(campo, validarCampoRegistro(campo, inputPassword.value, false));
+                }
+            });
+        }
+
+        form.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            let primerError = null;
+
+            for (const campo of campos) {
+                camposModificados[campo.id] = true;
+                const error = validarCampoRegistro(campo, inputPassword.value, false);
+                mostrarError(campo, error);
+
+                if (error !== null && primerError === null) {
+                    primerError = campo;
+                }
+            }
+
+            if (primerError !== null) {
+                primerError.focus();
+                return;
+            }
+
+            const usuario = inputUsuario.value.trim();
+            const email = inputEmail.value.trim();
+
+            if (estadoServidor) {
+                estadoServidor.textContent = 'Comprobando disponibilidad...';
+            }
+
+            try {
+                const parametrosUsuario = new URLSearchParams();
+                parametrosUsuario.set('usuario', usuario);
+
+                const parametrosEmail = new URLSearchParams();
+                parametrosEmail.set('email', email);
+
+                const [usuariosConMismoNombre, usuariosConMismoEmail] = await Promise.all([
+                    obtenerTodos('usuarios', parametrosUsuario),
+                    obtenerTodos('usuarios', parametrosEmail)
+                ]);
+
+                if (this.container === null) {
+                    return;
+                }
+
+                if (usuariosConMismoNombre.length > 0) {
+                    mostrarError(inputUsuario, 'Ese nombre de usuario ya está registrado.');
+                    primerError = inputUsuario;
+                }
+
+                if (usuariosConMismoEmail.length > 0) {
+                    mostrarError(inputEmail, 'Ese correo electrónico ya está registrado.');
+                    if (primerError === null) {
+                        primerError = inputEmail;
+                    }
+                }
+
+                if (primerError !== null) {
+                    if (estadoServidor) {
+                        estadoServidor.textContent = '';
+                    }
+                    primerError.focus();
+                    return;
+                }
+
+                if (estadoServidor) {
+                    estadoServidor.textContent = 'Guardando usuario...';
+                }
+
+                const datosUsuario = {
+                    usuario,
+                    email,
+                    fechaNacimiento: inputFecha.value,
+                    condiciones: Boolean(inputCondiciones.checked)
+                };
+
+                await crear('usuarios', datosUsuario);
+
+                if (this.container === null) {
+                    return;
+                }
+
+                form.reset();
+                window.location.hash = '#/login';
+            } catch {
+                if (this.container !== null && estadoServidor) {
+                    estadoServidor.textContent = 'Error al guardar en el servidor. Tus datos siguen en el formulario.';
+                }
+            }
+        });
     }
 }
