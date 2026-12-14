@@ -5,6 +5,7 @@
 - [x] **Hito 1:** Maquetación base, listado dinámico de playlists desde datos en memoria y modal de detalle accesible (`<dialog>`).
 - [x] **Hito 2:** Formularios de registro/edición y contacto con validación personalizada en tiempo real (`blur`, `input`, `submit`), gestión de errores accesibles (`aria-invalid`) y persistencia CRUD inicial.
 - [x] **Hito 3:** Conexión con `json-server`, peticiones asíncronas con `fetch` y `async/await`, buscador y filtros desde servidor, inicio de sesión con `sessionStorage` y control de botones según sesión.
+- [x] **Hito 4:** Conversión de MateBeat en una SPA vanilla con router por hash, vistas con POO, layouts reutilizables, rutas protegidas, registro y login reales, menú completo con filtros y modal, vistas de actividad/perfil/ayuda y persistencia del borrador de contacto en `localStorage`.
 
 ---
 
@@ -18,12 +19,15 @@
 
 #### Mapa de pantallas:
 
-- [**bienvenida.html**](/html/bienvenida.html)
-- [**registro.html**](/html/registro.html)
-- [**inicioDeSesion.html**](/html/inicioDeSesion.html)
-- [**perfil.html**](/html/perfil.html)
-- [**ayuda.html**](/html/ayuda.html)
-- [**index.html**](/index.html) (menú principal y única página implementada con js en este hito)
+En el Hito 1 existían varias páginas HTML separadas. Durante el Hito 4 se unificaron en una SPA con un único `index.html`; las rutas actuales están en la tabla del Hito 4.
+
+- Bienvenida
+- Registro
+- Inicio de sesión
+- Menú principal
+- Actividad
+- Perfil
+- Ayuda
 
 ---
 
@@ -111,3 +115,59 @@ Cuando inicio sesión o busco en `menuPrincipal.html`, mi código hace una petic
 - **En la respuesta:** El servidor devuelve un estado `200 OK` y un array en formato JSON (`[{"id": "1", "usuario": "emm4", ...}]`, o `[]` si no encuentra nada).
 
 La diferencia frente a leer un fichero de texto es que con un fichero de texto te lo tienes que descargar entero y partir las líneas y las comas a mano con un `.split)()`, mientras que con la API en JSON le pides al servidor justo lo que necesitas por la URL y con `respuesta.json()` ya tienes directamente un array de objetos listo para recorrer.
+
+---
+
+### Hito 4:
+
+#### Funcionalidades:
+
+- **SPA vanilla con router por hash:** toda la aplicación se carga desde un único `index.html` y la navegación cambia la vista sin recargar el documento.
+- **Router como clase:** `Router` encapsula la tabla de rutas, el layout activo, la vista actual y la comprobación de `requiresAuth`.
+- **Vistas con herencia:** todas las vistas heredan de `View` y comparten el ciclo `mount()` / `unmount()`.
+- **Layouts reutilizables:** `PublicLayout` para bienvenida, login y registro; `AppLayout` con sidebar para menú, actividad, perfil y ayuda. Si dos rutas comparten layout, el router no lo repinta.
+- **Sesión y rutas protegidas:** login real contra json-server, sesión en `sessionStorage` con `usuarioActivo`, cierre de sesión, redirección a `#/login` y recuperación de la ruta privada pendiente tras iniciar sesión.
+- **Registro real:** creación de usuarios con validación, comprobación previa de usuario y correo duplicados y persistencia en `data/usuarios.json`.
+- **Menú completo:** 9 playlists en cuadrícula 3×3, imágenes propias, filtros por género, orden, búsqueda con `URLSearchParams`, control de peticiones obsoletas y modal de detalle.
+- **Actividad, perfil y ayuda:** vistas conectadas a `perfiles`, `canciones` y `playlists`; perfil personalizado con la sesión; normas, buscador de FAQ y formulario de contacto con borrador persistente en `localStorage`.
+- **Datos separados:** los JSON viven en `data/` y `data/index.js` los sirve con json-server programático, incluyendo la persistencia de usuarios.
+
+#### Cómo funciona la SPA:
+
+La aplicación arranca desde `index.html`, que solo contiene el contenedor `#app` y carga `js/app.js` como módulo. En `app.js` se define la tabla de rutas y se crea la instancia de `Router`.
+
+El router lee el hash de la URL, por ejemplo `#/perfil`, busca la ruta correspondiente y comprueba si necesita sesión (`requiresAuth`). Si no hay sesión, guarda la ruta solicitada como pendiente y redirige a `#/login`. Si la ruta es válida, elige su layout, desmonta la vista anterior con `unmount()`, monta la nueva con `mount()` y actualiza el enlace activo del sidebar. Cuando dos rutas seguidas usan el mismo layout, el router conserva el sidebar y solo cambia el contenido interior.
+
+Las vistas heredan de `js/views/View.js`. La clase base define `mount(container)` y `unmount()`; cada vista concreta pinta su HTML y engancha sus eventos dentro de `mount()`. Al salir, el router llama a `unmount()` y se limpia el contenido y los listeners asociados al DOM de la vista.
+
+Los datos se piden a json-server mediante `js/almacen.js` (`obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar` y `obtenerTexto`). Los filtros del menú generan peticiones reales con `URLSearchParams` (`q`, `generoId`, `_sort`, `_order`). La sesión se gestiona en `js/session.js` usando `sessionStorage`, y el borrador del formulario de contacto se guarda en `localStorage` con la clave `datosContacto`.
+
+#### Mapa de rutas:
+
+| Ruta | Vista | Layout | Acceso | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `#/` | `BienvenidaView` | `PublicLayout` | Público | Pantalla de bienvenida con accesos a registro e inicio de sesión. |
+| `#/login` | `LoginView` | `PublicLayout` | Público | Inicio de sesión con usuario y correo. Si ya hay sesión, redirige a `#/menu`. |
+| `#/registro` | `RegistroView` | `PublicLayout` | Público | Registro de usuario con validación y comprobación de duplicados. |
+| `#/menu` | `MenuView` | `AppLayout` | Privado | Menú principal con playlists, filtros, orden, búsqueda y modal de detalle. |
+| `#/actividad` | `ActividadView` | `AppLayout` | Privado | Actividad reciente de los perfiles del círculo. |
+| `#/perfil` | `PerfilView` | `AppLayout` | Privado | Perfil del usuario, playlists propias y canciones recientes. |
+| `#/ayuda` | `AyudaView` | `AppLayout` | Privado | Normas, preguntas frecuentes y formulario de contacto. |
+| Ruta inexistente | `NotFoundView` | `PublicLayout` | Público | Página no encontrada con enlace de vuelta a `#/`. |
+
+#### Qué he hecho:
+
+- **Shell y router:** sustituí las páginas HTML independientes por `index.html`, `js/app.js` y `js/router.js`, con navegación por hash, ruta 404 y reutilización de layouts.
+- **Vistas y POO:** creé `js/views/View.js` como clase base y una vista por ruta; el router trabaja con ellas de forma polimórfica mediante `mount()` y `unmount()`.
+- **Layouts:** separé `PublicLayout` y `AppLayout`; el sidebar y el bloque de sesión se mantienen al cambiar entre vistas privadas.
+- **Sesión y seguridad básica:** añadí `js/session.js`, guardas `requiresAuth`, login real, logout, ruta pendiente tras login y redirección de `#/login` a `#/menu` si ya hay sesión.
+- **Registro:** conecté `RegistroView` con `validarCampoRegistro()`, `mostrarError()`, `obtenerTodos()` y `crear()`, incluyendo la detección de usuario o correo duplicado.
+- **Menú:** migré la lógica de playlists, filtros, búsqueda, orden y modal a `MenuView`, con contador de peticiones para evitar respuestas obsoletas y 9 tarjetas con imágenes propias.
+- **Actividad, perfil y ayuda:** conecté las tres vistas a los datos de `data/`, personalicé el perfil con la sesión y añadí el borrador `datosContacto` en `localStorage`.
+- **Limpieza:** eliminé los HTML antiguos de `html/`, retiré el `main.js` obsoleto y dejé en `js/ui.js` solo las funciones que usa la SPA.
+
+#### Qué falta:
+
+- Reproducir canciones o playlists y guardar playlists.
+- Persistencia en archivo de los mensajes de contacto enviados; actualmente se crean en json-server y se pierden al reiniciar el servidor, aunque el borrador del formulario sí permanece en `localStorage`.
+- Autenticación real con contraseña cifrada y token de sesión en servidor.
