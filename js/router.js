@@ -1,5 +1,6 @@
 import { renderPublicLayout } from './layouts/PublicLayout.js';
 import { renderAppLayout } from './layouts/AppLayout.js';
+import { estaAutenticado, guardarRutaPendiente } from './session.js';
 
 const LAYOUTS = {
     public: renderPublicLayout,
@@ -61,6 +62,17 @@ export class Router {
         const route = this.routes.find((item) => item.path === path) || this.notFound;
 
         if (!route) {
+            return;
+        }
+
+        if (route.requiresAuth && !estaAutenticado()) {
+            guardarRutaPendiente(path);
+            window.location.hash = '#/login';
+            return;
+        }
+
+        if (path === '/login' && estaAutenticado()) {
+            window.location.hash = '#/menu';
             return;
         }
 

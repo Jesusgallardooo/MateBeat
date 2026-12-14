@@ -84,6 +84,41 @@ Las rutas de actividad, perfil y ayuda deberán quedar terminadas antes del cier
 10. Entrar y salir varias veces de las vistas y comprobar que no hay errores en consola ni eventos duplicados.
 11. Revisar que el CSS, las imágenes y la estructura visual se mantienen.
 
+## Segundo trozo: login, sesión, rutas protegidas y logout
+
+### Decisión de sesión
+
+El Hito 3 ya guarda la sesión en `sessionStorage` con la clave `usuarioActivo` y el objeto de usuario devuelto por la API, sin contraseña. Se mantiene exactamente ese mecanismo; no se cambia a `localStorage`.
+
+### Archivos y cambios
+
+- `js/session.js` (nuevo): centraliza `obtenerUsuarioSesion()`, `guardarUsuarioSesion()`, `cerrarSesion()` y `estaAutenticado()`, usando `sessionStorage` y la clave `usuarioActivo`.
+- `js/router.js`: aplica `requiresAuth`. Si una ruta privada se intenta abrir sin sesión, guarda esa ruta como destino pendiente y redirige a `#/login`. Solo se acepta como destino una ruta existente en la tabla de rutas. Si ya hay sesión y se entra en `#/login`, redirige a `#/menu`.
+- `js/views/LoginView.js`: login real reutilizando `validarCampoLogin()` de `validacion.js`, `mostrarError()` de `ui.js` y `obtenerTodos('usuarios', parametros)` de `almacen.js`. Si el login es correcto, guarda la sesión y navega a la ruta pendiente guardada o, si no existe, a `#/menu`.
+- `js/layouts/AppLayout.js`: añade el bloque de sesión del sidebar con usuario activo y botón de cerrar sesión. Al cerrar sesión se borra `usuarioActivo` y se navega a `#/login`.
+- `js/views/MenuView.js`: el saludo básico muestra el usuario de la sesión.
+
+No se modifican `almacen.js`, `validacion.js`, `ui.js` ni el CSS.
+
+### Fuera de este trozo
+
+- El registro real de usuarios. Queda anotado como **trozo 3**, inmediatamente después de este, reutilizando lo que ya hacía el Hito 2.
+- El menú completo con playlists, filtros y modal.
+- El contenido definitivo de actividad, perfil y ayuda.
+
+### Pruebas manuales del segundo trozo
+
+1. Abrir `#/perfil` sin sesión: debe redirigir a `#/login` y recordar `#/perfil`.
+2. Iniciar sesión con credenciales correctas: debe volver a `#/perfil`.
+3. Si no había ruta pendiente, el login debe llevar a `#/menu`.
+4. Estando autenticado, entrar en `#/login`: debe redirigir a `#/menu`.
+5. Refrescar en una ruta privada con sesión activa: debe mantenerse.
+6. Pulsar cerrar sesión: debe borrar la sesión y volver a `#/login`.
+7. Intentar volver atrás a una ruta privada tras logout: debe redirigir de nuevo a `#/login`.
+8. Probar credenciales incorrectas, campos vacíos y API apagada.
+9. Intentar guardar como ruta pendiente una ruta inexistente: no debe usarse como destino tras el login.
+10. Pasar `npm run lint`.
+
 ## Cierre posterior del proyecto
 
 Antes de dar el proyecto por terminado:

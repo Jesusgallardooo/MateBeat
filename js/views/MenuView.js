@@ -1,4 +1,5 @@
 import { View } from './View.js';
+import { obtenerUsuarioSesion } from '../session.js';
 
 export class MenuView extends View {
     mount(container) {
@@ -6,7 +7,7 @@ export class MenuView extends View {
 
         container.className = 'app-layout__main home';
         container.innerHTML = `
-            <h1 class="home__title">¡Hola, invitado!</h1>
+            <h1 class="home__title" id="saludo-menu">¡Hola!</h1>
 
             <form class="search-bar" action="#/menu" method="get">
                 <label class="visually-hidden" for="buscador-global">Buscar en MateBeat</label>
@@ -54,6 +55,13 @@ export class MenuView extends View {
                 </section>
             </div>
         `;
+
+        const saludo = container.querySelector('#saludo-menu');
+        const usuario = obtenerUsuarioSesion();
+
+        if (saludo) {
+            saludo.textContent = `¡Hola, ${usuario ? usuario.usuario : 'invitado'}!`;
+        }
 
         const searchForm = container.querySelector('.search-bar');
 

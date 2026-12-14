@@ -1,4 +1,8 @@
 import { View } from './View.js';
+import { validarCampoLogin } from '../validacion.js';
+import { mostrarError } from '../ui.js';
+import { obtenerTodos } from '../almacen.js';
+import { guardarUsuarioSesion, consumirRutaPendiente } from '../session.js';
 
 export class LoginView extends View {
     mount(container) {
@@ -33,9 +37,84 @@ export class LoginView extends View {
         `;
 
         const form = container.querySelector('#form-login');
+        const inputUsuario = container.querySelector('#login-usuario');
+        const inputEmail = container.querySelector('#login-email');
+        const estadoLogin = container.querySelector('#estado-login');
+        const campos = [inputUsuario, inputEmail];
+        const camposModificados = {};
 
-        if (form) {
-            form.addEventListener('submit', (event) => event.preventDefault());
+        if (!form) {
+            return;
         }
+
+        for (const campo of campos) {
+            campo.addEventListener('blur', () => {
+                camposModificados[campo.id] = true;
+                mostrarError(campo, validarCampoLogin(campo));
+            });
+
+            campo.addEventListener('input', () => {
+                if (camposModificados[campo.id]) {
+                    mostrarError(campo, validarCampoLogin(campo));
+                }
+            });
+        }
+
+        form.addEventListener('submit', async (evento) => {
+            evento.preventDefault();
+
+            let primerError = null;
+
+            for (const campo of campos) {
+                camposModificados[campo.id] = true;
+                const error = validarCampoLogin(campo);
+                mostrarError(campo, error);
+
+                if (error !== null && primerError === null) {
+                    primerError = campo;
+                }
+            }
+
+            if (primerError !== null) {
+                primerError.focus();
+                return;
+            }
+
+            if (estadoLogin) {
+                estadoLogin.textContent = 'Comprobando usuario...';
+            }
+
+            try {
+                const parametros = new URLSearchParams();
+                parametros.set('usuario', inputUsuario.value.trim());
+                parametros.set('email', inputEmail.value.trim());
+
+                const resultados = await obtenerTodos('usuarios', parametros);
+
+                if (this.container === null) {
+                    return;
+                }
+
+                if (resultados.length === 0) {
+                    if (estadoLogin) {
+                        estadoLogin.textContent = 'Usuario o correo incorrectos.';
+                    }
+                    return;
+                }
+
+                guardarUsuarioSesion(resultados[0]);
+
+                const rutaPendiente = consumirRutaPendiente();
+                const destino = rutaPendiente && rutaPendiente.startsWith('/') && rutaPendiente !== '/login'
+                    ? rutaPendiente
+                    : '/menu';
+
+                window.location.hash = `#${destino}`;
+            } catch {
+                if (this.container !== null && estadoLogin) {
+                    estadoLogin.textContent = 'Error al comprobar el usuario. Inténtalo de nuevo.';
+                }
+            }
+        });
     }
 }

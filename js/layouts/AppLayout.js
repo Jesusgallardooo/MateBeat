@@ -1,3 +1,5 @@
+import { obtenerUsuarioSesion, cerrarSesion } from '../session.js';
+
 const NAV_ITEMS = [
     { path: '/menu', label: 'Inicio' },
     { path: '/actividad', label: 'Actividad' },
@@ -28,7 +30,39 @@ export function renderAppLayout(root) {
     `;
 
     const outlet = root.querySelector('[data-outlet]');
+    const header = root.querySelector('header.sidebar');
     const enlaces = Array.from(root.querySelectorAll('[data-route]'));
+
+    const usuario = obtenerUsuarioSesion();
+    const bloqueSesion = document.createElement('div');
+    bloqueSesion.id = 'bloque-sesion-header';
+    bloqueSesion.className = 'bloque-sesion-header';
+
+    if (usuario) {
+        const nombre = document.createElement('span');
+        nombre.className = 'nombre-usuario-sesion';
+        nombre.textContent = `Sesión: ${usuario.usuario}`;
+
+        const btnCerrar = document.createElement('button');
+        btnCerrar.type = 'button';
+        btnCerrar.className = 'btn-cerrar-sesion';
+        btnCerrar.textContent = 'Cerrar sesión';
+        btnCerrar.addEventListener('click', () => {
+            cerrarSesion();
+            window.location.hash = '#/login';
+        });
+
+        bloqueSesion.append(nombre, btnCerrar);
+    } else {
+        const enlace = document.createElement('a');
+        enlace.href = '#/login';
+        enlace.textContent = 'Iniciar sesión';
+        bloqueSesion.appendChild(enlace);
+    }
+
+    if (header) {
+        header.appendChild(bloqueSesion);
+    }
 
     function updateActive(path) {
         for (const enlace of enlaces) {
