@@ -6,7 +6,7 @@ function limpiar(contenedor) {
 
 function obtenerGenero(generos, generoId) {
     for (const genero of generos) {
-        if (genero.id === generoId) {
+        if (String(genero.id) === String(generoId)) {
             return genero.nombre;
         }
     }
@@ -82,50 +82,78 @@ export function pintarSelectOrden(contenedor, alCambiar) {
     contenedor.appendChild(select);
 }
 
-function crearTarjetaPlaylist(playlist, generos) {
+function crearTarjetaPlaylist(playlist, generos, imagen) {
     const tarjeta = document.createElement('article');
-    tarjeta.className = 'tarjeta-playlist';
+    tarjeta.className = 'card card--playlist';
+
+    const portadaUrl = imagen || playlist.imagen;
+
+    if (portadaUrl) {
+        const portada = document.createElement('img');
+        portada.className = 'card__media card__media--compact';
+        portada.src = portadaUrl;
+        portada.alt = '';
+        portada.width = 400;
+        portada.height = 56;
+        portada.loading = 'lazy';
+        tarjeta.appendChild(portada);
+    }
 
     const info = document.createElement('div');
+    info.className = 'card__content card__content--compact';
+
+    const genero = document.createElement('span');
+    genero.className = 'badge badge--compact';
+    genero.textContent = obtenerGenero(generos, playlist.generoId);
 
     const titulo = document.createElement('h3');
+    titulo.className = 'card__title card__title--compact';
     titulo.textContent = playlist.titulo;
 
     const detalle = document.createElement('p');
+    detalle.className = 'card__meta card__meta--compact';
     const autor = document.createElement('strong');
     autor.textContent = playlist.creador;
-    detalle.append('Por ', autor, ` - ${playlist.numCanciones} canciones (${playlist.duracion})`);
+    detalle.append('Por ', autor, ` · ${playlist.numCanciones} canciones`);
 
-    info.append(titulo, detalle);
-
-    const genero = document.createElement('span');
-    genero.className = 'badge-genero';
-    genero.textContent = obtenerGenero(generos, playlist.generoId);
-
-    tarjeta.append(info, genero);
+    info.append(genero, titulo, detalle);
+    tarjeta.appendChild(info);
     return tarjeta;
 }
 
-export function pintarListaPlaylists(contenedor, playlists, generos, playlistPulsada) {
+export function pintarListaPlaylists(contenedor, playlists, generos, imagenes = null) {
     limpiar(contenedor);
 
     if (playlists.length === 0) {
-        const mensajeInfo = document.createElement('strong');
+        const mensajeInfo = document.createElement(contenedor.tagName === 'UL' || contenedor.tagName === 'OL' ? 'li' : 'strong');
         mensajeInfo.textContent = "No hay ninguna playlist que cumpla los requisitos de tu filtrado";
         contenedor.appendChild(mensajeInfo);
         return;
     }
 
-    for (const playlist of playlists) {
-        const tarjeta = crearTarjetaPlaylist(playlist, generos);
+    const portadas = imagenes instanceof Map ? Array.from(imagenes.values()) : [];
+    let indice = 0;
 
-        tarjeta.addEventListener('click', () => {
-            if (playlistPulsada) {
-                playlistPulsada(playlist);
-            }
-        });
+    // El menú principal queda siempre en una cuadrícula simétrica de 3x3.
+    for (const playlist of playlists.slice(0, 9)) {
+        let portada = playlist.imagen || null;
 
-        contenedor.appendChild(tarjeta);
+        if (!portada && portadas.length > 0) {
+            portada = portadas[indice % portadas.length];
+        }
+
+        const tarjeta = crearTarjetaPlaylist(playlist, generos, portada);
+        const elemento = contenedor.tagName === 'UL' || contenedor.tagName === 'OL'
+            ? document.createElement('li')
+            : tarjeta;
+
+        if (elemento !== tarjeta) {
+            elemento.className = 'playlist-grid__item';
+            elemento.appendChild(tarjeta);
+        }
+
+        contenedor.appendChild(elemento);
+        indice += 1;
     }
 }
 
@@ -157,13 +185,16 @@ function crearDetallesPlaylist(modal, playlist, generos) {
     const autor = document.createElement('strong');
     autor.textContent = playlist.creador;
 
+    const canciones = document.createElement('span');
+    canciones.textContent = `${playlist.numCanciones} canciones`;
+
     const duracion = document.createElement('span');
     duracion.textContent = playlist.duracion;
 
     const likes = document.createElement('p');
     likes.textContent = `${playlist.likes} me gusta <3`;
 
-    infoPlaylist.append(autor, duracion, likes);
+    infoPlaylist.append(autor, canciones, duracion, likes);
 
     const detalles = document.createElement('div');
     detalles.className = 'detalle-resena';
@@ -180,7 +211,18 @@ function crearDetallesPlaylist(modal, playlist, generos) {
 
     detalles.append(descripcion, listaCancionesIniciales);
 
-    contenedorDetalles.append(cabecera, etiquetaGenero, infoPlaylist, detalles);
+    contenedorDetalles.appendChild(cabecera);
+
+    if (playlist.imagen) {
+        const portada = document.createElement('img');
+        portada.className = 'detalle-portada';
+        portada.src = playlist.imagen;
+        portada.alt = `Portada de ${playlist.titulo}`;
+        portada.loading = 'lazy';
+        contenedorDetalles.appendChild(portada);
+    }
+
+    contenedorDetalles.append(etiquetaGenero, infoPlaylist, detalles);
     return contenedorDetalles;
 }
 
@@ -188,7 +230,10 @@ export function mostrarDetallesPlaylist(modal, contenedor, playlist, generos) {
     limpiar(contenedor);
     const detalleDOM = crearDetallesPlaylist(modal, playlist, generos);
     contenedor.appendChild(detalleDOM);
-    modal.showModal();
+
+    if (!modal.open) {
+        modal.showModal();
+    }
 }
 
 
@@ -435,7 +480,8 @@ export function pintarResumenGeneros(contenedor, generos, playlists){
 export function mostrarEstadoCargando(contenedor, texto = 'Cargando datos...') {
     if (!contenedor) return;
     limpiar(contenedor);
-    const p = document.createElement('p');
+    const esLista = contenedor.tagName === 'UL' || contenedor.tagName === 'OL';
+    const p = document.createElement(esLista ? 'li' : 'p');
     p.textContent = texto;
     contenedor.appendChild(p);
 }
@@ -443,7 +489,8 @@ export function mostrarEstadoCargando(contenedor, texto = 'Cargando datos...') {
 export function mostrarEstadoError(contenedor, mensaje) {
     if (!contenedor) return;
     limpiar(contenedor);
-    const p = document.createElement('p');
+    const esLista = contenedor.tagName === 'UL' || contenedor.tagName === 'OL';
+    const p = document.createElement(esLista ? 'li' : 'p');
     p.setAttribute('role', 'alert');
     p.textContent = mensaje;
     contenedor.appendChild(p);

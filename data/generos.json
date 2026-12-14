@@ -1,36 +1,44 @@
 {
   "generosMusicales": [
     {
-      "id": "1",
-      "nombre": "Urbana / Reguetón"
-    },
-    {
-      "id": "2",
-      "nombre": "Pop"
-    },
-    {
-      "id": "3",
+      "id": 1,
       "nombre": "Rap"
     },
     {
-      "id": "4",
-      "nombre": "Indie / Rock"
-    },
-    {
-      "id": "5",
-      "nombre": "Lo-Fi / Chill"
-    },
-    {
-      "id": "6",
+      "id": 2,
       "nombre": "Electrónica"
     },
     {
-      "id": "7",
+      "id": 3,
+      "nombre": "Pop"
+    },
+    {
+      "id": 4,
+      "nombre": "Rock"
+    },
+    {
+      "id": 5,
+      "nombre": "Urbana/Reguetón"
+    },
+    {
+      "id": 6,
       "nombre": "Flamenco"
     },
     {
-      "id": "8",
+      "id": 7,
       "nombre": "Country"
+    },
+    {
+      "id": 8,
+      "nombre": "Lo-fi"
+    },
+    {
+      "id": 9,
+      "nombre": "Clásica"
+    },
+    {
+      "id": 10,
+      "nombre": "R&B"
     }
   ]
 }

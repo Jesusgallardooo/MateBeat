@@ -37,6 +37,11 @@
 
         <div class="help__content">
             <section class="help-faq" aria-labelledby="titulo-preguntas-frecuentes">
+                <section aria-labelledby="titulo-normas-txt">
+                    <h2 class="help-faq__title" id="titulo-normas-txt">Guía rápida y normas de la comunidad</h2>
+                    <p class="faq__answer" id="contenido-ayuda-txt">Cargando normas de la comunidad...</p>
+                </section>
+
                 <h2 class="help-faq__title" id="titulo-preguntas-frecuentes">Preguntas más frecuentes</h2>
 
                 <ul class="faq">
@@ -65,18 +70,52 @@
             <section class="contact-card" aria-labelledby="titulo-contacto">
                 <h2 class="contact-card__title" id="titulo-contacto">Formulario de contacto</h2>
 
-                <form class="contact-card__form" action="#" method="post">
+                <p class="alert__text" id="estado-servidor" role="status"></p>
+
+                <form class="contact-card__form" id="form-contacto" action="#" method="post" novalidate>
 
                     <div class="field">
-                        <label class="field__label" for="contacto-asunto">Asunto:</label>
-                        <input class="field__input" type="text" name="asunto" id="contacto-asunto" placeholder="Escribe aquí tu asunto" aria-describedby="contacto-asunto-error" required>
-                        <p class="field__error" id="contacto-asunto-error">Indica un asunto para tu mensaje.</p>
+                        <label class="field__label" for="contacto-nombre">Nombre</label>
+                        <input class="field__input" type="text" name="nombre" id="contacto-nombre" placeholder="Pacopepe" autocomplete="name" minlength="3" maxlength="40" aria-describedby="contacto-nombre-error" required>
+                        <p class="field__error" id="contacto-nombre-error">El nombre es obligatorio.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="contacto-email">Correo electrónico</label>
+                        <input class="field__input" type="email" name="email" id="contacto-email" placeholder="tucorreo@gmail.com" autocomplete="email" aria-describedby="contacto-email-error" required>
+                        <p class="field__error" id="contacto-email-error">Introduce un correo electrónico válido.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="contacto-telefono">Teléfono (opcional)</label>
+                        <input class="field__input" type="tel" name="telefono" id="contacto-telefono" placeholder="ej: 676 676 676" autocomplete="tel" aria-describedby="contacto-telefono-error">
+                        <p class="field__error" id="contacto-telefono-error">Introduce un teléfono válido de 9 dígitos.</p>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="contacto-llamar">
+                            <input type="checkbox" name="llamar" id="contacto-llamar">
+                            Prefiero que me llaméis
+                        </label>
+                    </div>
+
+                    <div class="field">
+                        <label class="field__label" for="contacto-motivo">Motivo</label>
+                        <select class="field__input" name="motivo" id="contacto-motivo" aria-describedby="contacto-motivo-error" required>
+                            <option value="">Selecciona un motivo</option>
+                            <option value="cancion-faltante">Proponer canción o artista</option>
+                            <option value="incidencia-playlist">Incidencia con una playlist</option>
+                            <option value="problema-cuenta">Problema con mi cuenta</option>
+                            <option value="sugerencia">Sugerencia para MateBeat</option>
+                        </select>
+                        <p class="field__error" id="contacto-motivo-error">Debes seleccionar un motivo.</p>
                     </div>
 
                     <div class="field">
                         <label class="field__label" for="contacto-mensaje">Mensaje</label>
-                        <textarea class="field__input field__input--textarea" name="mensaje" id="contacto-mensaje" placeholder="Escribe aquí tu mensaje" aria-describedby="contacto-mensaje-error" required></textarea>
-                        <p class="field__error" id="contacto-mensaje-error">Escribe un mensaje antes de enviarlo.</p>
+                        <textarea class="field__input field__input--textarea" name="mensaje" id="contacto-mensaje" placeholder="Escribe aquí tu mensaje" minlength="15" maxlength="300" aria-describedby="contacto-mensaje-error" required></textarea>
+                        <small class="field__label" id="contador-mensaje">0 / 300</small>
+                        <p class="field__error" id="contacto-mensaje-error">Escribe un mensaje de al menos 15 caracteres.</p>
                     </div>
 
                     <button class="button button--primary" type="submit">Enviar mensaje</button>
@@ -86,5 +125,6 @@
 
     </main>
 
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>

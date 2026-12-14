@@ -1,46 +1,4 @@
 {
-  "generosMusicales": [
-    {
-      "id": 1,
-      "nombre": "Rap"
-    },
-    {
-      "id": 2,
-      "nombre": "Electrónica"
-    },
-    {
-      "id": 3,
-      "nombre": "Pop"
-    },
-    {
-      "id": 4,
-      "nombre": "Rock"
-    },
-    {
-      "id": 5,
-      "nombre": "Urbana/Reguetón"
-    },
-    {
-      "id": 6,
-      "nombre": "Flamenco"
-    },
-    {
-      "id": 7,
-      "nombre": "Country"
-    },
-    {
-      "id": 8,
-      "nombre": "Lo-fi"
-    },
-    {
-      "id": 9,
-      "nombre": "Clásica"
-    },
-    {
-      "id": 10,
-      "nombre": "R&B"
-    }
-  ],
   "playlists": [
     {
       "id": 101,
@@ -208,22 +166,5 @@
         "Soniquete - Faenna"
       ]
     }
-  ],
-  "usuarios": [
-    {
-      "usuario": "jesusgallardoo",
-      "email": "gadoje38@gmail.com",
-      "fechaNacimiento": "2005-01-07",
-      "condiciones": true,
-      "id": 1
-    },
-    {
-      "usuario": "jezus",
-      "email": "jezus@gmail.com",
-      "fechaNacimiento": "2010-11-11",
-      "condiciones": true,
-      "id": 2
-    }
-  ],
-  "mensajes": []
+  ]
 }

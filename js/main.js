@@ -8,7 +8,6 @@ import {
     pintarUsuarios,
     pintarMensajes,
     actualizarContadorCaracteres,
-    pintarResumenGeneros,
     mostrarEstadoCargando,
     mostrarEstadoError,
     pintarCabeceraSesion
@@ -78,7 +77,7 @@ function guardarDatosContacto(nombre, email){
     localStorage.setItem(USUARIO_CONTACTO, JSON.stringify(datos))
 }
 
-// Vista Principal: playlists y géneros desde json-server
+// Vista Principal: playlists y géneros desde data/playlist.json
 const contenedor = document.querySelector('#listado-musica');
 const contenedorFiltro = document.querySelector('#filtro-genero');
 const buscadorGlobal = document.querySelector('#buscador-global');
@@ -86,81 +85,218 @@ let generoSeleccionadoActual = '';
 let ordenSeleccionadoActual = '';
 const popUpDetalle = document.querySelector('#modal-detalle');
 const contenidoDetalle = document.querySelector('#contenido-detalle');
-const contenedorResumenGeneros = document.querySelector('#resumen-generos');
 
+// Diseño estático de respaldo y portadas originales
+const imagenesDiseno = new Map();
+const playlistsDiseno = [];
+
+if (contenedor) {
+    for (const tarjeta of contenedor.querySelectorAll('.card--playlist')) {
+        const imagen = tarjeta.querySelector('img');
+        const titulo = tarjeta.querySelector('.card__title');
+        const genero = tarjeta.querySelector('.badge');
+        const meta = tarjeta.querySelector('.card__meta');
+
+        if (!imagen || !titulo) {
+            continue;
+        }
+
+        const src = imagen.getAttribute('src');
+        const tituloTexto = titulo.textContent.trim();
+        const generoTexto = genero ? genero.textContent.trim() : 'Género desconocido';
+        const metaTexto = meta ? meta.textContent.trim() : '';
+        const canciones = metaTexto.match(/(\d+)\s+canciones/i);
+        const autor = metaTexto.match(/Por\s+([^\s·]+)/i);
+
+        imagenesDiseno.set(tituloTexto, src);
+        playlistsDiseno.push({
+            titulo: tituloTexto,
+            creador: autor ? autor[1] : '',
+            numCanciones: canciones ? Number(canciones[1]) : 0,
+            generoId: generoTexto,
+            generoTexto,
+            imagen: src,
+            duracion: '—',
+            likes: 0,
+            descripcion: 'Playlist de la comunidad MateBeat.',
+            cancionesIniciales: []
+        });
+    }
+}
 
 let generosCargados = [];
+let playlistsActivas = playlistsDiseno.slice();
+
+function obtenerNombreGenero(generoId) {
+    const genero = generosCargados.find((elemento) => String(elemento.id) === String(generoId));
+    return genero ? genero.nombre : 'Género desconocido';
+}
+
+function normalizarPlaylists(playlists) {
+    const portadas = Array.from(imagenesDiseno.values());
+    const usadas = new Set();
+
+    return playlists.map((playlist, indice) => {
+        let imagen = playlist.imagen && !usadas.has(playlist.imagen) ? playlist.imagen : null;
+
+        if (!imagen) {
+            imagen = portadas.find((portada) => !usadas.has(portada)) || portadas[indice % portadas.length] || '';
+        }
+
+        if (imagen) {
+            usadas.add(imagen);
+        }
+
+        return {
+            ...playlist,
+            generoTexto: obtenerNombreGenero(playlist.generoId),
+            imagen
+        };
+    });
+}
+
+function generosDesdePlaylists(playlists) {
+    const vistos = new Set();
+    const generos = [];
+
+    for (const playlist of playlists) {
+        if (!playlist.generoTexto || vistos.has(playlist.generoTexto)) {
+            continue;
+        }
+
+        vistos.add(playlist.generoTexto);
+        generos.push({ id: playlist.generoTexto, nombre: playlist.generoTexto });
+    }
+
+    return generos;
+}
 
 function abrirDetalle(playlistPulsada) {
     mostrarDetallesPlaylist(popUpDetalle, contenidoDetalle, playlistPulsada, generosCargados);
 }
 
+function construirParametrosPlaylists() {
+    const parametros = new URLSearchParams();
+    const texto = buscadorGlobal ? buscadorGlobal.value.trim() : '';
+
+    if (texto !== '') {
+        parametros.set('q', texto);
+    }
+
+    if (generoSeleccionadoActual !== '') {
+        parametros.set('generoId', generoSeleccionadoActual);
+    }
+
+    if (ordenSeleccionadoActual !== '') {
+        const [campo, direccion] = ordenSeleccionadoActual.split('-');
+        parametros.set('_sort', campo);
+        parametros.set('_order', direccion);
+    }
+
+    return parametros;
+}
+
 async function consultarPlaylistsServidor() {
-    mostrarEstadoCargando(contenedor, 'Buscando playlists...');
+    if (!contenedor) {
+        return;
+    }
 
     try {
-        const parametros = new URLSearchParams();
-        const texto = buscadorGlobal ? buscadorGlobal.value.trim() : '';
-
-        if (texto !== '') {
-            parametros.set('q', texto);
-        }
-
-        if (generoSeleccionadoActual !== '') {
-            parametros.set('generoId', generoSeleccionadoActual);
-        }
-
-        if (ordenSeleccionadoActual !== '') {
-            const [campo, direccion] = ordenSeleccionadoActual.split('-');
-            parametros.set('_sort', campo);
-            parametros.set('_order', direccion);
-        }
-
-        const filtradas = await obtenerTodos('playlists', parametros);
-        pintarListaPlaylists(contenedor, filtradas, generosCargados, abrirDetalle);
+        const playlists = await obtenerTodos('playlists', construirParametrosPlaylists());
+        playlistsActivas = normalizarPlaylists(playlists).slice(0, 9);
+        pintarListaPlaylists(contenedor, playlistsActivas, generosCargados, imagenesDiseno);
     } catch {
-        mostrarEstadoError(contenedor, 'Error al buscar o filtrar las playlists en el servidor.');
+        if (playlistsDiseno.length > 0) {
+            playlistsActivas = playlistsDiseno.slice(0, 9);
+            pintarListaPlaylists(contenedor, playlistsActivas, generosCargados, imagenesDiseno);
+        } else {
+            mostrarEstadoError(contenedor, 'No se pudieron cargar las playlists desde json-server.');
+        }
+    }
+}
+
+function inicializarFiltros() {
+    if (!contenedorFiltro) {
+        return;
+    }
+
+    const generosFiltro = generosCargados.length > 0
+        ? generosCargados
+        : generosDesdePlaylists(playlistsActivas);
+
+    pintarSelectGeneros(contenedorFiltro, generosFiltro, (generoSeleccionado) => {
+        generoSeleccionadoActual = generoSeleccionado;
+        consultarPlaylistsServidor();
+    });
+
+    pintarSelectOrden(contenedorFiltro, (ordenSeleccionado) => {
+        ordenSeleccionadoActual = ordenSeleccionado;
+        consultarPlaylistsServidor();
+    });
+}
+
+function buscarPlaylistPorTarjeta(tarjeta) {
+    const titulo = tarjeta.querySelector('.card__title');
+
+    if (!titulo) {
+        return null;
+    }
+
+    const tituloTexto = titulo.textContent.trim();
+
+    return playlistsActivas.find((playlist) => playlist.titulo === tituloTexto)
+        || playlistsDiseno.find((playlist) => playlist.titulo === tituloTexto)
+        || null;
+}
+
+if (contenedor) {
+    contenedor.addEventListener('click', (evento) => {
+        const tarjeta = evento.target.closest('.card--playlist');
+
+        if (!tarjeta || !contenedor.contains(tarjeta)) {
+            return;
+        }
+
+        const playlist = buscarPlaylistPorTarjeta(tarjeta);
+
+        if (playlist) {
+            abrirDetalle(playlist);
+        }
+    });
+
+    if (popUpDetalle) {
+        popUpDetalle.addEventListener('click', (evento) => {
+            if (evento.target === popUpDetalle) {
+                popUpDetalle.close();
+            }
+        });
     }
 }
 
 async function iniciarMenuPrincipal() {
-    mostrarEstadoCargando(contenedor, 'Cargando playlists...');
+    const tieneDisenoEstatico = contenedor.querySelector('.card--playlist') !== null;
+
+    if (!tieneDisenoEstatico) {
+        mostrarEstadoCargando(contenedor, 'Cargando playlists...');
+    }
 
     try {
-        const [generos, playlists] = await Promise.all([
-            obtenerTodos('generosMusicales'),
-            obtenerTodos('playlists')
-        ]);
-
-        generosCargados = generos;
-        pintarListaPlaylists(contenedor, playlists, generosCargados, abrirDetalle);
-
-        if (contenedorFiltro) {
-            pintarSelectGeneros(contenedorFiltro, generosCargados, (generoSeleccionado) => {
-                generoSeleccionadoActual = generoSeleccionado;
-                consultarPlaylistsServidor();
-            });
-
-            pintarSelectOrden(contenedorFiltro, (ordenSeleccionado) => {
-                ordenSeleccionadoActual = ordenSeleccionado;
-                consultarPlaylistsServidor();
-            });
-        }
-
-        if (buscadorGlobal) {
-            if (buscadorGlobal.form) {
-                buscadorGlobal.form.addEventListener('submit', (evento) => {
-                    evento.preventDefault();
-                });
-            }
-            buscadorGlobal.addEventListener('input', consultarPlaylistsServidor);
-        }
-
-        if (contenedorResumenGeneros) {
-            pintarResumenGeneros(contenedorResumenGeneros, generosCargados, playlists);
-        }
+        generosCargados = await obtenerTodos('generosMusicales');
     } catch {
-        mostrarEstadoError(contenedor, 'No se pudo conectar con el servidor. Comprueba que json-server está arrancado.');
+        generosCargados = generosDesdePlaylists(playlistsDiseno);
+    }
+
+    inicializarFiltros();
+    await consultarPlaylistsServidor();
+
+    if (buscadorGlobal) {
+        if (buscadorGlobal.form) {
+            buscadorGlobal.form.addEventListener('submit', (evento) => {
+                evento.preventDefault();
+            });
+        }
+
+        buscadorGlobal.addEventListener('input', consultarPlaylistsServidor);
     }
 }
 
@@ -210,7 +346,7 @@ if (formularioRegistro) {
                 }
             } catch {
                 if (estadoServidor) {
-                    estadoServidor.textContent = 'Error al cargar el usuario desde el servidor.';
+                    estadoServidor.textContent = 'Error al cargar el usuario.';
                 }
             }
         })();
@@ -265,10 +401,10 @@ if (formularioRegistro) {
             }
 
             formularioRegistro.reset();
-            window.location.href = 'usuarios.html';
+            window.location.href = 'menuPrincipal.html';
         } catch {
             if (estadoServidor) {
-                estadoServidor.textContent = 'Error al guardar en el servidor. Tus datos siguen en el formulario.';
+                estadoServidor.textContent = 'Error al guardar los datos. Tus datos siguen en el formulario.';
             }
         }
     });
@@ -339,7 +475,7 @@ if (formularioLogin) {
             window.location.href = 'menuPrincipal.html';
         } catch {
             if (estadoLogin) {
-                estadoLogin.textContent = 'Error al conectar con el servidor. Inténtalo de nuevo.';
+                estadoLogin.textContent = 'Error al comprobar el usuario. Inténtalo de nuevo.';
             }
         }
     });
@@ -364,7 +500,7 @@ async function cargarUsuarios() {
 
         pintarUsuarios(listaUsuarios, usuarios, haySesion);
     } catch {
-        mostrarEstadoError(listaUsuarios, 'No se pudieron cargar los usuarios. El servidor no responde.');
+        mostrarEstadoError(listaUsuarios, 'No se pudieron cargar los usuarios.');
     }
 }
 
@@ -401,7 +537,7 @@ if (listaUsuarios) {
                 await cargarUsuarios();
             } catch {
                 if (estadoServidor) {
-                    estadoServidor.textContent = 'Error al borrar el usuario en el servidor.';
+                    estadoServidor.textContent = 'Error al borrar el usuario.';
                 }
             }
         }
@@ -509,10 +645,10 @@ if (formularioContacto) {
             if (estadoServidor) estadoServidor.textContent = 'Enviando mensaje...';
             await crear('mensajes', datosMensaje);
             formularioContacto.reset();
-            window.location.href = 'mensajes.html';
+            window.location.href = 'ayuda.html';
         } catch {
             if (estadoServidor) {
-                estadoServidor.textContent = 'Error al enviar el mensaje. Comprueba que el servidor está encendido.';
+                estadoServidor.textContent = 'Error al enviar el mensaje.';
             }
         }
     });
@@ -537,7 +673,7 @@ async function cargarMensajes() {
 
         pintarMensajes(listaMensajes, mensajes, haySesion);
     } catch {
-        mostrarEstadoError(listaMensajes, 'No se pudieron cargar los mensajes desde el servidor.');
+        mostrarEstadoError(listaMensajes, 'No se pudieron cargar los mensajes.');
     }
 }
 
@@ -564,7 +700,7 @@ if (listaMensajes) {
                 await cargarMensajes();
             } catch {
                 if (estadoServidor) {
-                    estadoServidor.textContent = 'Error al borrar el mensaje en el servidor.';
+                    estadoServidor.textContent = 'Error al borrar el mensaje.';
                 }
             }
         }

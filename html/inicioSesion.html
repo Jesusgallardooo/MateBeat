@@ -17,19 +17,22 @@
             <h1 class="auth-card__title">Inicia sesión</h1>
             <p class="auth-card__subtitle">¡Disfruta la música como nunca antes!</p>
 
-            <form class="auth-card__form" action="menuPrincipal.html" method="get">
+            <form class="auth-card__form" id="form-login" action="menuPrincipal.html" method="get" novalidate>
+
                 <div class="field">
-                    <label class="field__label" for="login-usuario">Email/usuario</label>
-                    <input class="field__input" type="text" name="usuario" id="login-usuario" placeholder="tucorreo@gmail.com" autocomplete="username" aria-describedby="login-usuario-error" required>
-                    <p class="field__error" id="login-usuario-error">Introduce tu email o nombre de usuario.</p>
+                    <label class="field__label" for="login-usuario">Nombre de usuario</label>
+                    <input class="field__input" type="text" name="usuario" id="login-usuario" placeholder="pacopepe" autocomplete="username" minlength="3" maxlength="20" aria-describedby="login-usuario-error" required>
+                    <p class="field__error" id="login-usuario-error">Introduce tu nombre de usuario.</p>
                 </div>
 
                 <div class="field">
-                    <label class="field__label" for="login-password">Contraseña</label>
-                    <input class="field__input" type="password" name="password" id="login-password" placeholder="••••••••••" autocomplete="current-password" aria-describedby="login-password-error" required>
-                    <p class="field__error" id="login-password-error">Introduce tu contraseña para continuar.</p>
+                    <label class="field__label" for="login-email">Correo electrónico</label>
+                    <input class="field__input" type="email" name="email" id="login-email" placeholder="tucorreo@gmail.com" autocomplete="email" aria-describedby="login-email-error" required>
+                    <p class="field__error" id="login-email-error">Introduce tu correo electrónico.</p>
                 </div>
-            
+
+                <p class="auth-card__footer" id="estado-login" role="alert"></p>
+
                 <button class="button button--primary button--full" type="submit">¡Vamos!</button>
             </form>
 
@@ -38,5 +41,7 @@
         </section>
 
     </main>
+
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>

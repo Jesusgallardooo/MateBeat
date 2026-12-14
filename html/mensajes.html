@@ -8,34 +8,35 @@
     <meta name="description" content="Mensajes enviados desde el centro de ayuda de MateBeat.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body>
+<body class="app-layout">
 
-    <header>
-        <a href="menuPrincipal.html">
-            <img src="../assets/logo_m8beat.png" alt="MateBeat, Música y amigos" width="160" height="160">
+    <header class="sidebar">
+        <a class="sidebar__brand" href="menuPrincipal.html">
+            <img class="sidebar__logo" src="../assets/logo_m8beat.webp" alt="MateBeat, Música y amigos" width="160" height="160">
         </a>
 
-        <nav aria-label="navegación principal">
-            <ul>
-                <li><a href="menuPrincipal.html">Inicio</a></li>
-                <li><a href="perfil.html">Perfil</a></li>
-                <li><a href="ayuda.html">Ayuda</a></li>
-                <li><a href="usuarios.html">Usuarios</a></li>
-                <li><a href="mensajes.html" aria-label="pagina-actual">Mensajes</a></li>
+        <nav class="sidebar__nav" aria-label="navegación principal">
+            <ul class="sidebar__list">
+                <li class="sidebar__item"><a class="sidebar__link" href="menuPrincipal.html">Inicio</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="actividad.html">Actividad</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="perfil.html">Perfil</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="ayuda.html">Ayuda</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="usuarios.html">Usuarios</a></li>
+                <li class="sidebar__item"><a class="sidebar__link" href="mensajes.html" aria-current="page">Mensajes</a></li>
             </ul>
         </nav>
     </header>
 
-    <main>
+    <main class="app-layout__main">
         <h1>Mensajes enviados</h1>
 
         <section aria-labelledby="titulo-mensajes">
             <h2 id="titulo-mensajes">Historial de contacto</h2>
-            <a href="ayuda.html">Volver a ayuda</a>
+            <a class="button button--secondary" href="ayuda.html">Volver a ayuda</a>
 
-            <p id="estado-servidor" role="status"></p>
+            <p class="alert__text" id="estado-servidor" role="status"></p>
 
-            <ul id="lista-mensajes"></ul>
+            <ul class="track-list" id="lista-mensajes"></ul>
         </section>
     </main>
 

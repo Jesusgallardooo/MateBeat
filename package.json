@@ -5,7 +5,7 @@
     "type": "module",
     "scripts": {
         "lint": "eslint js/",
-        "api": "json-server --watch db.json"
+        "api": "node data/index.js"
     },
     "devDependencies": {
         "@eslint/js": "^9.39.4",

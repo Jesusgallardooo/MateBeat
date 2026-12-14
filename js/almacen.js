@@ -2,28 +2,44 @@
 
 const URL_API = 'http://localhost:3000';
 
-// GET /coleccion (con soporte opcional de URLSearchParams)
-export async function obtenerTodos(coleccion, parametros = null) {
+function construirUrl(coleccion, id = null, parametros = null) {
     let url = `${URL_API}/${coleccion}`;
+
+    if (id !== null && id !== undefined) {
+        url += `/${encodeURIComponent(id)}`;
+    }
 
     if (parametros && parametros.toString() !== '') {
         url += `?${parametros.toString()}`;
     }
 
-    const respuesta = await fetch(url, {
-        method: 'GET'
-    });
+    return url;
+}
 
+async function leerRespuesta(respuesta, mensaje) {
     if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al obtener ${coleccion}`);
+        throw new Error(`${mensaje} (${respuesta.status})`);
+    }
+
+    if (respuesta.status === 204) {
+        return null;
     }
 
     return respuesta.json();
 }
 
+// GET /coleccion (con soporte opcional de URLSearchParams)
+export async function obtenerTodos(coleccion, parametros = null) {
+    const respuesta = await fetch(construirUrl(coleccion, null, parametros), {
+        method: 'GET'
+    });
+
+    return leerRespuesta(respuesta, `Error al obtener ${coleccion}`);
+}
+
 // GET /coleccion/id
 export async function obtenerPorId(coleccion, id) {
-    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+    const respuesta = await fetch(construirUrl(coleccion, id), {
         method: 'GET'
     });
 
@@ -31,15 +47,11 @@ export async function obtenerPorId(coleccion, id) {
         return null;
     }
 
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al obtener el registro ${id} de ${coleccion}`);
-    }
-
-    return respuesta.json();
+    return leerRespuesta(respuesta, `Error al obtener ${coleccion}/${id}`);
 }
 
 export async function crear(coleccion, dato) {
-    const respuesta = await fetch(`${URL_API}/${coleccion}`, {
+    const respuesta = await fetch(construirUrl(coleccion), {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
@@ -47,16 +59,12 @@ export async function crear(coleccion, dato) {
         body: JSON.stringify(dato)
     });
 
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al crear en ${coleccion}`);
-    }
-
-    return respuesta.json();
+    return leerRespuesta(respuesta, `Error al crear en ${coleccion}`);
 }
 
 // PUT /coleccion/id (sustituye el registro entero)
 export async function actualizar(coleccion, id, dato) {
-    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+    const respuesta = await fetch(construirUrl(coleccion, id), {
         method: 'PUT',
         headers: {
             'Content-Type': 'application/json'
@@ -64,21 +72,17 @@ export async function actualizar(coleccion, id, dato) {
         body: JSON.stringify(dato)
     });
 
-    if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al actualizar en ${coleccion}`);
-    }
-
-    return respuesta.json();
+    return leerRespuesta(respuesta, `Error al actualizar ${coleccion}/${id}`);
 }
 
 // DELETE /coleccion/id
 export async function borrar(coleccion, id) {
-    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+    const respuesta = await fetch(construirUrl(coleccion, id), {
         method: 'DELETE'
     });
 
     if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} al borrar en ${coleccion}`);
+        throw new Error(`Error al borrar ${coleccion}/${id} (${respuesta.status})`);
     }
 
     return true;

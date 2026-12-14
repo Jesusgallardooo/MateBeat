@@ -41,7 +41,10 @@
                 <div class="home-panel__content">
                     <p class="home-panel__eyebrow">Para ti</p>
                     <h2 class="home-panel__title" id="titulo-recomendaciones">Música e interacciones que podrían interesarte</h2>
-                    <ul class="playlist-grid" role="list">
+
+                    <div id="filtro-genero" class="cluster"></div>
+
+                    <ul id="listado-musica" class="playlist-grid" role="list" aria-live="polite">
                         <li class="playlist-grid__item">
                             <article class="card card--playlist">
                                 <img class="card__media card__media--compact" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" width="400" height="56" loading="lazy">
@@ -133,6 +136,7 @@
                             </article>
                         </li>
                     </ul>
+
                 </div>
             </section>
 
@@ -246,5 +250,10 @@
 
     </main>
 
+    <dialog id="modal-detalle" class="modal-detalle">
+        <div id="contenido-detalle"></div>
+    </dialog>
+
+    <script type="module" src="../js/main.js"></script>
 </body>
 </html>
